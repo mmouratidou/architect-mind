@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adhd-focus-flow-app.netlify.app/sitemap.xml
