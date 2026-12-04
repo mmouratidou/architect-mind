@@ -4538,5 +4538,134 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
 })();
 </script>
 
+<!-- ARCHITECT MIND: Focus Sound (generated in-browser, no audio files) -->
+<style>
+#am-snd-btn{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;min-width:48px;min-height:48px;border-radius:32px;border:1px solid var(--border-hi,rgba(255,255,255,.18));background:rgba(10,13,20,.88);color:var(--text,#e8eef6);font:600 13px/1 var(--fS,system-ui);letter-spacing:.08em;text-transform:uppercase;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(8px)}
+#am-snd-btn .dot{width:8px;height:8px;border-radius:50%;background:#556}
+#am-snd-btn.on .dot{background:var(--teal,#00ffc8);box-shadow:0 0 10px var(--teal,#00ffc8);animation:amPulse 2.4s ease-in-out infinite}
+@keyframes amPulse{50%{opacity:.35}}
+#am-snd{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;justify-content:center;background:rgba(5,7,12,.6)}
+#am-snd.open{display:flex}
+#am-snd .sheet{background:var(--surface-1,#111622);border:1px solid var(--border-hi,rgba(255,255,255,.18));border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));color:var(--text,#e8eef6);font-size:14px;line-height:1.5}
+#am-snd h2{margin:0 0 2px;font:600 18px var(--fS,system-ui);color:#fff}
+#am-snd .sub{color:var(--text-dim,#8a93a8);font-size:12.5px;margin:0 0 12px}
+#am-snd .rec{border:1px solid var(--teal-line,rgba(0,255,200,.35));background:rgba(0,255,200,.06);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13px}
+#am-snd .modes{display:grid;gap:8px}
+#am-snd .mode{display:block;width:100%;text-align:left;border:1px solid var(--border,rgba(255,255,255,.08));background:rgba(255,255,255,.03);color:inherit;border-radius:12px;padding:11px 12px;cursor:pointer;font:inherit}
+#am-snd .mode b{display:block;color:#fff;font-size:14.5px}
+#am-snd .mode span{display:block;color:var(--text-dim,#8a93a8);font-size:12.5px}
+#am-snd .mode.sel{border-color:var(--teal,#00ffc8);background:rgba(0,255,200,.08)}
+#am-snd .mode .tag{display:inline-block;color:var(--text-dim,#8a93a8);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+#am-snd .row{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+#am-snd .row label{font-size:12.5px;color:var(--text-dim,#8a93a8);min-width:64px}
+#am-snd input[type=range]{flex:1;min-width:140px;accent-color:var(--teal,#00ffc8)}
+#am-snd select{background:#0a0d14;color:inherit;border:1px solid var(--border-hi,rgba(255,255,255,.18));border-radius:8px;padding:6px 8px;font:inherit}
+#am-snd .play{flex:1;min-height:46px;border-radius:24px;border:0;font:600 14px var(--fS,system-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:linear-gradient(135deg,var(--teal,#00ffc8),var(--purple,#8b5cf6));color:#041618}
+#am-snd .play.stop{background:#2a3042;color:#fff}
+#am-snd .x{background:none;border:1px solid var(--border-hi,rgba(255,255,255,.18));color:inherit;border-radius:24px;min-height:46px;padding:0 18px;cursor:pointer;font:inherit}
+#am-snd details{margin-top:14px;font-size:12.5px;color:var(--text-dim,#8a93a8)}
+#am-snd details summary{cursor:pointer;color:var(--text,#e8eef6)}
+#am-snd details p{margin:8px 0}
+</style>
+<button id="am-snd-btn" type="button" aria-haspopup="dialog" aria-controls="am-snd"><span class="dot"></span>Sound</button>
+<div id="am-snd" role="dialog" aria-modal="true" aria-labelledby="am-snd-h">
+ <div class="sheet">
+  <h2 id="am-snd-h">Focus sound</h2>
+  <p class="sub">Generated live in your browser. No files, no tracking, works offline.</p>
+  <div class="rec" id="am-snd-rec"></div>
+  <div class="modes" id="am-snd-modes"></div>
+  <div class="row"><label for="am-snd-vol">Volume</label><input type="range" id="am-snd-vol" min="0" max="100" step="1"></div>
+  <div class="row"><label for="am-snd-tmr">Stop after</label><select id="am-snd-tmr"><option value="0">No timer</option><option value="25">25 min</option><option value="50">50 min</option><option value="90">90 min</option></select>
+   <label style="min-width:0;display:flex;align-items:center;gap:6px;color:var(--text,#e8eef6)"><input type="checkbox" id="am-snd-auto"> Start with focus blocks</label></div>
+  <div class="row"><button class="play" id="am-snd-play" type="button">Play</button><button class="x" id="am-snd-close" type="button">Close</button></div>
+  <details><summary>What the research says</summary>
+   <p><b>Pink &amp; white noise.</b> A 2024 meta-analysis (Nigg et al., <i>JAACAP</i>, 13 studies) found a small benefit on attention tasks for people with ADHD or high ADHD symptoms (g ≈ 0.25), and a small <i>cost</i> for people without attention problems (g ≈ −0.21). The leading explanation is the moderate brain arousal model (Sikström &amp; Söderlund, 2007): noise nudges an under-aroused system toward its optimum through stochastic resonance. So try it, and turn it off if it makes things worse.</p>
+   <p><b>Brown noise.</b> Same family, more low-frequency weight, sounds like a waterfall. Studied far less; most people find it the gentlest.</p>
+   <p><b>Instrumental ambient.</b> No lyrics, on purpose: speech-like sound competes with verbal working memory (the irrelevant speech effect, Salamé &amp; Baddeley, 1982). Slow, calm music works mainly through arousal and mood (Thompson, Schellenberg &amp; Husain, 2001), so it suits winding down from a high-arousal state.</p>
+   <p><b>Binaural beats.</b> A meta-analysis (Garcia-Argibay et al., 2019, <i>Psychological Research</i>) reported a medium overall effect (g ≈ 0.45) across memory, attention, anxiety and pain, but later reviews find mixed results for attention. Treat as experimental. Needs headphones.</p>
+   <p><b>During recovery breaks</b> the sound stops on its own: rest works best as a genuine absence of input.</p>
+   <p>This is a focus aid, not a treatment, and makes no medical claim.</p>
+  </details>
+ </div>
+</div>
+<script>
+(function(){
+ var MODES={
+  pink:{n:'Pink noise',d:'Focus. Softer than white noise, like steady rain.'},
+  white:{n:'White noise',d:'Focus. The most-studied option; brighter, like static.'},
+  brown:{n:'Brown noise',d:'Gentle. Deep, like a distant waterfall.'},
+  ambient:{n:'Ambient music',d:'Calm, slow, no lyrics. For winding down or light work.'},
+  binaural:{n:'Binaural beta',d:'15 Hz beat under soft pink noise. Headphones only.',tag:'experimental'}
+ };
+ var KEY='am_sound_v1',S={mode:null,vol:45,tmr:0,auto:true};
+ try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)for(var k in r)S[k]=r[k];}catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+ var $=function(i){return document.getElementById(i);};
+ var ctx=null,master=null,nodes=[],timers=[],playing=false,stopAt=0,tmrHandle=null;
+
+ function rec(){
+  var last=null;try{var st=JSON.parse(localStorage.getItem('architect_mind_v1')||'null');if(st&&st.diagnostics&&st.diagnostics.length)last=st.diagnostics[st.diagnostics.length-1];}catch(e){}
+  if(!last)return{m:'pink',why:'No check-in yet, so pink noise is the default for focus. Run a state check-in for a tailored pick.'};
+  var ar=+last.arousal,va=+last.valence;
+  if(ar>=75||va<=30)return{m:'ambient',why:'Your last check-in showed high arousal or low mood (arousal '+ar+', valence '+va+'). Noise adds stimulation, so calm music fits better right now.'};
+  if(ar<=40)return{m:'pink',why:'Your last check-in showed low arousal ('+ar+'). Noise may lift an under-aroused system toward its focus sweet spot.'};
+  return{m:'brown',why:'Your last check-in is in the productive band (arousal '+ar+'). Gentle brown noise masks distractions without adding much stimulation.'};
+ }
+
+ function ac(){if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();return ctx;}
+ function noiseBuf(type,sec){var n=ctx.sampleRate*sec,b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(var c=0;c<2;c++){var d=b.getChannelData(c),b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+   for(var i=0;i<n;i++){var w=Math.random()*2-1;
+    if(type==='white')d[i]=w*0.35;
+    else if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926;}
+    else{last=(last+.02*w)/1.02;d[i]=last*3.2;}}
+   var f=Math.min(2000,n/4);for(var j=0;j<f;j++){var g=j/f;d[j]*=g;d[n-1-j]*=g;}}
+  return b;}
+ function playNoise(type,gain,dest){var s=ctx.createBufferSource();s.buffer=noiseBuf(type,10);s.loop=true;var g=ctx.createGain();g.gain.value=gain;s.connect(g);g.connect(dest||master);s.start();nodes.push(s,g);return g;}
+ function reverb(){var len=ctx.sampleRate*3.5,b=ctx.createBuffer(2,len,ctx.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}var cv=ctx.createConvolver();cv.buffer=b;return cv;}
+ function ambient(){
+  var bus=ctx.createGain();bus.gain.value=.9;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;var rv=reverb(),wet=ctx.createGain();wet.gain.value=.55;
+  bus.connect(lp);lp.connect(master);lp.connect(rv);rv.connect(wet);wet.connect(master);nodes.push(bus,lp,rv,wet);
+  var hz=function(m){return 440*Math.pow(2,(m-69)/12);};
+  var chords=[[45,57,60,64,67],[41,53,57,60,64],[48,55,59,64,67],[43,55,59,62,66]];
+  var pent=[69,72,74,76,79,81,84];var ci=0,DUR=9;
+  function chord(t){var ch=chords[ci++%chords.length];ch.forEach(function(m,k){['sine','triangle'].forEach(function(w,wi){var o=ctx.createOscillator(),g=ctx.createGain();o.type=w;o.frequency.value=hz(m);o.detune.value=(wi?7:-5)+(k%2?3:-3);var pk=(k===0?.11:.055)*(wi?.45:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+3.2);g.gain.setValueAtTime(pk,t+DUR-1);g.gain.linearRampToValueAtTime(0,t+DUR+2.5);o.connect(g);g.connect(bus);o.start(t);o.stop(t+DUR+2.6);});});
+   for(var p=0;p<3;p++){if(Math.random()<.65){var tt=t+1.5+p*2.4+Math.random()*.8,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(pent[Math.floor(Math.random()*pent.length)]);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.045,tt+.02);g.gain.exponentialRampToValueAtTime(.0005,tt+2.8);o.connect(g);g.connect(bus);o.start(tt);o.stop(tt+3);}}}
+  var next=ctx.currentTime+.1;(function loop(){while(next<ctx.currentTime+DUR*1.5){chord(next);next+=DUR;}timers.push(setTimeout(loop,3000));})();
+  playNoise('brown',.05);
+ }
+ function binaural(){var m=ctx.createChannelMerger(2);m.connect(master);nodes.push(m);[[0,200],[1,215]].forEach(function(p){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=p[1];g.gain.value=.16;o.connect(g);g.connect(m,0,p[0]);o.start();nodes.push(o,g);});playNoise('pink',.5);}
+
+ function volVal(){return Math.pow(S.vol/100,1.6)*.9;}
+ function start(mode){if(!ac())return;stop(true);S.mode=mode;save();
+  if(mode==='ambient')ambient();else if(mode==='binaural')binaural();else playNoise(mode,1);
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(volVal(),ctx.currentTime+2.5);
+  playing=true;if(S.tmr>0){stopAt=Date.now()+S.tmr*60000;clearTimeout(tmrHandle);tmrHandle=setTimeout(function(){stop();},S.tmr*60000);}ui();}
+ function stop(quick){timers.forEach(clearTimeout);timers=[];clearTimeout(tmrHandle);var old=nodes;nodes=[];
+  if(ctx&&master){var t=ctx.currentTime,f=quick?.25:2;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+f);setTimeout(function(){old.forEach(function(n){try{n.stop&&n.stop();}catch(e){}try{n.disconnect();}catch(e){}});},f*1000+80);}
+  if(!quick){playing=false;ui();}}
+
+ function ui(){var r=rec();$('am-snd-rec').innerHTML='<b>Suggested: '+MODES[r.m].n+'.</b> '+r.why;
+  var sel=S.mode||r.m,h='';for(var k in MODES){var M=MODES[k];h+='<button type="button" class="mode'+(k===sel?' sel':'')+'" data-m="'+k+'"><b>'+M.n+(k===r.m?'<span class="tag" style="color:var(--teal,#00ffc8)">suggested</span>':'')+(M.tag?'<span class="tag">'+M.tag+'</span>':'')+'</b><span>'+M.d+'</span></button>';}
+  $('am-snd-modes').innerHTML=h;$('am-snd-vol').value=S.vol;$('am-snd-tmr').value=String(S.tmr);$('am-snd-auto').checked=!!S.auto;
+  var p=$('am-snd-play');p.textContent=playing?'Stop':'Play '+MODES[sel].n.toLowerCase();p.classList.toggle('stop',playing);$('am-snd-btn').classList.toggle('on',playing);
+  $('am-snd-btn').lastChild.nodeValue=playing?MODES[S.mode].n.split(' ')[0]:'Sound';}
+
+ $('am-snd-btn').onclick=function(){ui();$('am-snd').classList.add('open');};
+ $('am-snd-close').onclick=function(){$('am-snd').classList.remove('open');};
+ $('am-snd').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');var b=e.target.closest&&e.target.closest('.mode');if(b){var m=b.getAttribute('data-m');if(playing)start(m);else{S.mode=m;save();ui();}}});
+ $('am-snd-play').onclick=function(){if(playing)stop();else start(S.mode||rec().m);};
+ $('am-snd-vol').oninput=function(){S.vol=+this.value;save();if(playing&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(volVal(),ctx.currentTime,.08);}};
+ $('am-snd-tmr').onchange=function(){S.tmr=+this.value;save();clearTimeout(tmrHandle);if(playing&&S.tmr>0)tmrHandle=setTimeout(function(){stop();},S.tmr*60000);};
+ $('am-snd-auto').onchange=function(){S.auto=this.checked;save();};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('am-snd').classList.remove('open');});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-action]');if(!a)return;var act=a.getAttribute('data-action');
+  if(S.auto&&!playing&&(act==='ultradian-start-block'||act==='begin-session'))start(S.mode||rec().m);
+  if(playing&&(act==='ultradian-start-recovery'||act==='nsdr-start'))stop();},true);
+ window.amSound={start:start,stop:stop,isPlaying:function(){return playing;}};
+ ui();
+})();
+</script>
+
 </body>
 </html>
