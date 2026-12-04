@@ -4579,6 +4579,7 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
    <label style="min-width:0;display:flex;align-items:center;gap:6px;color:var(--text,#e8eef6)"><input type="checkbox" id="am-snd-auto"> Start with focus blocks</label></div>
   <div class="row"><button class="play" id="am-snd-play" type="button">Play</button><button class="x" id="am-snd-close" type="button">Close</button></div>
   <details><summary>What the research says</summary>
+   <p><b>Focus beats.</b> Built on Woods et al. (2024, <i>Communications Biology</i>): driving electronic music with fast amplitude modulation added. Modulation in the beta range (around 16 Hz) helped sustained attention most for people with more ADHD symptoms, and increased activity in attention networks (fMRI) and brain-to-sound coupling (EEG). This track pulses at 16 Hz, at 120 BPM, with no lyrics. The study used commercial focus music, not this exact track, so treat it as built on the principle, not tested itself.</p>
    <p><b>Pink &amp; white noise.</b> A 2024 meta-analysis (Nigg et al., <i>JAACAP</i>, 13 studies) found a small benefit on attention tasks for people with ADHD or high ADHD symptoms (g ≈ 0.25), and a small <i>cost</i> for people without attention problems (g ≈ −0.21). The leading explanation is the moderate brain arousal model (Sikström &amp; Söderlund, 2007): noise nudges an under-aroused system toward its optimum through stochastic resonance. So try it, and turn it off if it makes things worse.</p>
    <p><b>Brown noise.</b> Same family, more low-frequency weight, sounds like a waterfall. Studied far less; most people find it the gentlest.</p>
    <p><b>Instrumental ambient.</b> No lyrics, on purpose: speech-like sound competes with verbal working memory (the irrelevant speech effect, Salamé &amp; Baddeley, 1982). Slow, calm music works mainly through arousal and mood (Thompson, Schellenberg &amp; Husain, 2001), so it suits winding down from a high-arousal state.</p>
@@ -4591,6 +4592,7 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
 <script>
 (function(){
  var MODES={
+  beats:{n:'Focus beats',d:'Driving electronic beat, deep bass, climbing synths, with 16 Hz pulsing built in.',tag:'research-based'},
   pink:{n:'Pink noise',d:'Focus. Softer than white noise, like steady rain.'},
   white:{n:'White noise',d:'Focus. The most-studied option; brighter, like static.'},
   brown:{n:'Brown noise',d:'Gentle. Deep, like a distant waterfall.'},
@@ -4605,11 +4607,11 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
 
  function rec(){
   var last=null;try{var st=JSON.parse(localStorage.getItem('architect_mind_v1')||'null');if(st&&st.diagnostics&&st.diagnostics.length)last=st.diagnostics[st.diagnostics.length-1];}catch(e){}
-  if(!last)return{m:'pink',why:'No check-in yet, so pink noise is the default for focus. Run a state check-in for a tailored pick.'};
+  if(!last)return{m:'beats',why:'No check-in yet, so focus beats are the default. Run a state check-in for a tailored pick.'};
   var ar=+last.arousal,va=+last.valence;
   if(ar>=75||va<=30)return{m:'ambient',why:'Your last check-in showed high arousal or low mood (arousal '+ar+', valence '+va+'). Noise adds stimulation, so calm music fits better right now.'};
-  if(ar<=40)return{m:'pink',why:'Your last check-in showed low arousal ('+ar+'). Noise may lift an under-aroused system toward its focus sweet spot.'};
-  return{m:'brown',why:'Your last check-in is in the productive band (arousal '+ar+'). Gentle brown noise masks distractions without adding much stimulation.'};
+  if(ar<=40)return{m:'beats',why:'Your last check-in showed low arousal ('+ar+'). A driving beat with fast 16 Hz pulsing adds the stimulation an under-aroused system is missing.'};
+  return{m:'beats',why:'Your last check-in is in the productive band (arousal '+ar+'). Focus beats keep you there; switch to brown noise if the beat feels like too much.'};
  }
 
  function ac(){if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();return ctx;}
@@ -4636,9 +4638,40 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
  }
  function binaural(){var m=ctx.createChannelMerger(2);m.connect(master);nodes.push(m);[[0,200],[1,215]].forEach(function(p){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=p[1];g.gain.value=.16;o.connect(g);g.connect(m,0,p[0]);o.start();nodes.push(o,g);});playNoise('pink',.5);}
 
+
+ function beats(){
+  var BPM=120,SPB=60/BPM/4; /* 16th note */
+  /* beta-range amplitude modulation (Woods et al., 2024): 16 Hz, moderate depth */
+  var am=ctx.createGain();am.gain.value=.72;var lfo=ctx.createOscillator(),ld=ctx.createGain();lfo.frequency.value=16;ld.gain.value=.28;lfo.connect(ld);ld.connect(am.gain);lfo.start();
+  var bus=ctx.createGain();bus.gain.value=.85;bus.connect(am);am.connect(master);
+  var comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(bus);
+  var dly=ctx.createDelay(1);dly.delayTime.value=SPB*3;var fb=ctx.createGain();fb.gain.value=.32;var dw=ctx.createGain();dw.gain.value=.25;dly.connect(fb);fb.connect(dly);dly.connect(dw);dw.connect(comp);
+  nodes.push(am,lfo,ld,bus,comp,dly,fb,dw);
+  var nb=noiseBuf('white',1);
+  var hz=function(m){return 440*Math.pow(2,(m-69)/12);};
+  var prog=[[45,57,60,64],[41,53,57,60],[43,55,59,62],[40,52,55,59]]; /* Am F G Em */
+  function kick(t){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(comp);o.start(t);o.stop(t+.36);}
+  function hat(t,open){var s=ctx.createBufferSource();s.buffer=nb;var f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=8000;var g=ctx.createGain();var d=open?.18:.045;g.gain.setValueAtTime(open?.13:.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(comp);s.start(t);s.stop(t+d+.01);}
+  function clap(t){var s=ctx.createBufferSource();s.buffer=nb;var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;var g=ctx.createGain();g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f);f.connect(g);g.connect(comp);s.start(t);s.stop(t+.17);}
+  function bass(t,m){var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=hz(m-12);f.type='lowpass';f.Q.value=6;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(160,t+SPB*1.8);g.gain.setValueAtTime(.24,t);g.gain.exponentialRampToValueAtTime(.001,t+SPB*1.9);o.connect(f);f.connect(g);g.connect(comp);o.start(t);o.stop(t+SPB*2);}
+  function arp(t,m,cut){var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type='square';o.frequency.value=hz(m+12);f.type='lowpass';f.frequency.value=cut;f.Q.value=3;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+SPB*.9);o.connect(f);f.connect(g);g.connect(comp);g.connect(dly);o.start(t);o.stop(t+SPB);}
+  function pad(t,ch){ch.forEach(function(m){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.8);g.gain.linearRampToValueAtTime(0,t+SPB*64);o.connect(g);g.connect(comp);o.start(t);o.stop(t+SPB*64+.1);});}
+  var step=0,next=ctx.currentTime+.1;
+  (function loop(){while(next<ctx.currentTime+.25){
+    var bar=Math.floor(step/16),b16=step%16,ch=prog[Math.floor(bar/4)%4],phrase=Math.floor(step/256)%2;
+    if(b16%4===0)kick(next);
+    if(b16%4===2)hat(next,true);else if(phrase||b16%2===1)hat(next,false);
+    if(b16===4||b16===12)clap(next);
+    if(b16%4===2||b16===15)bass(next,ch[0]);
+    if(b16===0&&bar%4===0)pad(next,ch);
+    var cut=700+1800*((step%256)/256); /* slow climbing filter sweep */
+    if(phrase||bar%8>=2)arp(next,ch[(b16*3)%4]+(b16>11?12:0),cut);
+    step++;next+=SPB;}
+   timers.push(setTimeout(loop,60));})();
+ }
  function volVal(){return Math.pow(S.vol/100,1.6)*.9;}
  function start(mode){if(!ac())return;stop(true);S.mode=mode;save();
-  if(mode==='ambient')ambient();else if(mode==='binaural')binaural();else playNoise(mode,1);
+  if(mode==='ambient')ambient();else if(mode==='beats')beats();else if(mode==='binaural')binaural();else playNoise(mode,1);
   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(volVal(),ctx.currentTime+2.5);
   playing=true;if(S.tmr>0){stopAt=Date.now()+S.tmr*60000;clearTimeout(tmrHandle);tmrHandle=setTimeout(function(){stop();},S.tmr*60000);}ui();}
  function stop(quick){timers.forEach(clearTimeout);timers=[];clearTimeout(tmrHandle);var old=nodes;nodes=[];
