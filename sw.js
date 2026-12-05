@@ -1,5 +1,5 @@
 /* ARCHITECT MIND service worker: offline app shell. Caches only this site's own files. */
-var CACHE = 'am-shell-v3';
+var CACHE = 'am-shell-v4';
 var SHELL = ['/', '/index.html', '/fonts/fonts.css', '/favicon.svg', '/manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
