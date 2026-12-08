@@ -9,4 +9,4 @@ A free, private focus and study app designed with ADHD brains in mind. Check in 
 
 **Not a medical device.** ARCHITECT MIND is a focus and study tool. It does not diagnose, treat or monitor ADHD or any other condition.
 
-Deployed on Netlify: https://adhd-focus-flow-app.netlify.app
+Deployed on Netlify: https://mind.architectlab.app

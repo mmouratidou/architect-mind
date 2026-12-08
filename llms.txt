@@ -3,15 +3,15 @@
 > ARCHITECT MIND is a free, private focus and study app by Architect Lab (founder: Maria Mouratidou, psychology student, Thessaloniki, Greece), designed with ADHD brains in mind. It starts with a 30-second state check-in (energy, mood, working memory, motivation) and recommends a matching session: deep practice, review, curiosity or recovery. It includes 90-minute focus blocks with planned recovery, a 20-minute guided NSDR (non-sleep deep rest) session, reasoning drills (Feynman technique, Fermi estimation, calibration, logical fallacies, statistical literacy, dual n-back), and interactive tasks for other kinds of memory and reasoning: a Resonance Atlas of cross-domain connections, a structure-mapping game, a visuospatial memory task with mental rotation, a rhythm task for procedural memory, and a tool for holding competing hypotheses and tracking uncertainty in bits. Generated focus audio shows the strength of evidence behind each mode. Progress can be carried between devices with an encrypted backup file; there is no account. No account; data stays on the device; installable and works offline. It is a study tool, not a medical device, and does not diagnose or treat any condition.
 
 ## Main pages
-- [Open the app](https://adhd-focus-flow-app.netlify.app/)
-- [ADHD study app](https://adhd-focus-flow-app.netlify.app/adhd-study-app/)
-- [ADHD focus timer](https://adhd-focus-flow-app.netlify.app/adhd-focus-timer/)
-- [NSDR guided rest](https://adhd-focus-flow-app.netlify.app/nsdr-guided-rest/)
-- [Feynman technique practice](https://adhd-focus-flow-app.netlify.app/feynman-technique-practice/)
-- [Private study-with-me alternative](https://adhd-focus-flow-app.netlify.app/body-doubling-alternative/)
-- [Greek version](https://adhd-focus-flow-app.netlify.app/el/)
+- [Open the app](https://mind.architectlab.app/)
+- [ADHD study app](https://mind.architectlab.app/adhd-study-app/)
+- [ADHD focus timer](https://mind.architectlab.app/adhd-focus-timer/)
+- [NSDR guided rest](https://mind.architectlab.app/nsdr-guided-rest/)
+- [Feynman technique practice](https://mind.architectlab.app/feynman-technique-practice/)
+- [Private study-with-me alternative](https://mind.architectlab.app/body-doubling-alternative/)
+- [Greek version](https://mind.architectlab.app/el/)
 
 ## Related
-- [ARCHITECT personality test](https://architect-personality-test.netlify.app/)
+- [ARCHITECT personality test](https://personality.architectlab.app/)
 - [Source code](https://github.com/mmouratidou/architect-mind)
 - Contact: architectlab.gr@gmail.com
