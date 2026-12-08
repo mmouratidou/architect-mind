@@ -14,4 +14,4 @@
 ## Related
 - [ARCHITECT personality test](https://personality.architectlab.app/)
 - [Source code](https://github.com/mmouratidou/architect-mind)
-- Contact: architectlab.gr@gmail.com
+- Contact: hello@architectlab.app
