@@ -894,6 +894,46 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 @media (min-width:900px){ .amf-body{ left:8vw; right:auto; margin:0; padding-bottom:9vh; } }
 @media (prefers-reduced-motion: reduce){ #am-flow.on, .amf-body, .amf-body > *{ animation:none; } }
 
+
+#am-flow[data-step="film"] .amf-scrim{ background:linear-gradient(180deg, rgba(8,9,12,.45) 0%, rgba(8,9,12,.25) 30%, rgba(8,9,12,.6) 60%, rgba(8,9,12,.9) 100%); }
+#am-flow[data-step="film"] .amf-body{ top:0; max-width:620px; justify-content:flex-end; }
+.fm-top{ position:absolute; top:0; left:0; right:0; padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0; display:flex; align-items:center; gap:14px; z-index:2; }
+.fm-bars{ flex:1; display:flex; gap:5px; }
+.fm-bars span{ flex:1; height:3px; border-radius:3px; background:rgba(243,239,231,.2); overflow:hidden; }
+.fm-bars i{ display:block; height:100%; width:0; background:#f3efe7; border-radius:3px; }
+.fm-bars span.done i{ width:100%; }
+.fm-bars span.now i{ animation:fmBar var(--ms) linear forwards; }
+#am-flow.amf-paused .fm-bars span.now i, #am-flow.amf-paused .fm-vis *{ animation-play-state:paused !important; }
+@keyframes fmBar{ to{ width:100%; } }
+.fm-skip{ font:500 14px/1 Inter, system-ui, sans-serif; color:#e8e3d9; background:rgba(14,15,19,.55); border:1px solid rgba(243,239,231,.18); border-radius:999px; padding:10px 14px; cursor:pointer; }
+.fm-stage{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:64px 20px 300px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.fm-vis{ width:min(520px, 92vw); pointer-events:none; }
+.fm-text{ position:relative; z-index:1; display:flex; flex-direction:column; gap:12px; pointer-events:none; }
+.fm-text .amf-row{ pointer-events:auto; }
+.fm-help{ opacity:.75; } .fm-foot{ margin-top:4px; }
+/* visuals */
+.fv-wave{ width:100%; overflow:visible; }
+.fv-wave text{ fill:#b9b4aa; font:500 12px Inter, sans-serif; text-anchor:middle; }
+.fv-line{ fill:none; stroke:var(--teal); stroke-width:3; stroke-linecap:round; stroke-dasharray:520; stroke-dashoffset:520; animation:fvDraw 3.2s cubic-bezier(.3,.7,.2,1) .3s forwards; }
+.fv-dot{ fill:#f3efe7; opacity:0; animation:fvFade .6s ease 3.3s forwards; }
+@keyframes fvDraw{ to{ stroke-dashoffset:0; } }
+@keyframes fvFade{ to{ opacity:1; } }
+.fv-paths{ display:grid; gap:10px; }
+.fv-card{ display:flex; flex-direction:column; gap:4px; padding:14px 18px; border-radius:16px; background:rgba(14,15,19,.6); border:1px solid rgba(243,239,231,.14); opacity:0; transform:translateY(10px); animation:fvIn .6s var(--d) cubic-bezier(.2,.8,.2,1) forwards; }
+.fv-card b{ font:600 18px/1.2 Inter, sans-serif; color:#f7f4ee; } .fv-card span{ font-size:14px; color:#b9b4aa; }
+.fv-pick{ animation:fvIn .6s var(--d) cubic-bezier(.2,.8,.2,1) forwards, fvPick .8s 2.6s ease forwards; }
+@keyframes fvIn{ to{ opacity:1; transform:none; } }
+@keyframes fvPick{ to{ border-color:var(--teal); background:color-mix(in srgb, var(--teal) 18%, rgba(14,15,19,.7)); transform:scale(1.03); } }
+.fv-chips, .fv-who{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.fv-chips span, .fv-who span{ font:500 16px/1.2 Inter, sans-serif; color:#f3efe7; padding:12px 16px; border-radius:999px; background:rgba(14,15,19,.6); border:1px solid rgba(243,239,231,.16); opacity:0; transform:translateY(8px); animation:fvIn .55s var(--d) cubic-bezier(.2,.8,.2,1) forwards; }
+.fv-who span{ border-radius:12px; }
+.fv-who span:nth-child(4){ border-color:var(--teal); }
+.fv-sci{ display:grid; gap:8px; }
+.fv-sci div{ padding:12px 16px; border-radius:14px; background:rgba(14,15,19,.62); border:1px solid rgba(243,239,231,.12); display:flex; flex-direction:column; gap:3px; opacity:0; transform:translateY(8px); animation:fvIn .55s var(--d) cubic-bezier(.2,.8,.2,1) forwards; }
+.fv-sci b{ font:600 16px/1.25 Inter, sans-serif; color:#f7f4ee; } .fv-sci span{ font-size:14px; line-height:1.4; color:#b9b4aa; }
+@media (max-width:600px){ .fm-stage{ padding:64px 16px 300px; align-items:flex-start; } .fv-sci span{ display:none; } .fv-sci div{ padding:11px 14px; } }
+@media (min-width:900px){ #am-flow[data-step="film"] .amf-body{ left:0; right:0; max-width:none; padding-left:8vw; padding-right:8vw; } .fm-text{ max-width:520px; } .fm-top{ padding-left:8vw; padding-right:8vw; } .fm-stage{ padding:80px 7vw 80px 50vw; } }
+@media (prefers-reduced-motion: reduce){ .fv-line{ stroke-dashoffset:0; animation:none; } .fv-dot, .fv-card, .fv-chips span, .fv-who span, .fv-sci div{ opacity:1; transform:none; animation:none; } .fv-pick{ border-color:var(--teal); } }
 .amf-hint{margin:-6px 0 18px;color:color-mix(in srgb,#f3efe7 70%,transparent);font-size:16px;line-height:1.5;max-width:34em}
 .amf-steps{font-size:16px;line-height:1.7}
 .amf-steps b{font-weight:600;margin-right:4px}
@@ -6275,6 +6315,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     render();
     raf = requestAnimationFrame(loop);
   }
+
   function render(){
     if(!ctx) return;
     ctx.clearRect(0,0,W,H);
@@ -9149,21 +9190,57 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if(step===0) return 'none';
     if(a>82||v<24) return 'dysreg'; if(w<38||v<42) return 'deplete'; if(a>=44&&a<=80&&v>=55&&w>=52) return 'flow'; return 'mid'; }
   function plan(){ var a=A.arousal, v=A.valence, w=A.wm, m=A.motivation;
-    if(a>=82||v<=22) return {name:'Guided rest', line:'Your system is running hot. Twenty minutes of guided rest first; studying will go better after.', what:'A calm voice talks you through lying still and breathing slowly. You don\u2019t need to do anything else. You can study afterwards.', time:'20 minutes', go:{route:'nsdr'}};
+    if(a>=82) return {name:'Quiet room', line:'Everything is turned up too high right now. Let\u2019s turn it down before anything else.', what:'The screen goes dark. Soft noise and a slow breathing circle, plus short body tips. On Android your phone can buzz a slow, calm beat.', time:'3 minutes', go:{fn:'quiet'}};
+    if(v<=22) return {name:'Guided rest', line:'Your system is running hot. Twenty minutes of guided rest first; studying will go better after.', what:'A calm voice talks you through lying still and breathing slowly. You don\u2019t need to do anything else. You can study afterwards.', time:'20 minutes', go:{route:'nsdr'}};
     if(w<=32) return {name:'Curiosity Forge', line:'Focus is thin today, so skip heavy new material. Shape one good question instead.', what:'Type the topic you keep getting pulled into. The app helps you turn it into one clear question and a small first step to explore it. Nothing new to memorise.', time:'About 5 minutes', go:{route:'forge'}};
     if(m==='avoidance') return {name:'Name the feeling', line:'You\u2019re here because you have to. Three minutes naming what is in the way makes starting easier.', what:'Five short boxes: a word for the feeling, a phrase, where it comes from, where you feel it in your body, and the thought behind it. Putting a feeling into words makes it smaller.', time:'About 3 minutes', go:{route:'practice-affect'}};
     if(w>=60&&a>=45&&a<=80) return {name:'Deep practice', line:'You have room to think. Try the problem first, then see the explanation.', what:'One topic in seven short steps. You meet the idea, try a problem before you see the answer, compare, learn the precise version, try a twist on it, then sum it up in your own words.', time:'Go at your own pace', go:{action:'begin-session'}};
     return {name:'Practice session', line:'A steady session at your current level: recall, then one new step.', what:'One topic in seven short steps. You meet the idea, try a problem before you see the answer, compare, learn the precise version, try a twist on it, then sum it up in your own words.', time:'Go at your own pace', go:{action:'begin-session'}};
   }
   var HEAD={none:'Architect Mind', flow:'You\u2019re ready.', mid:'You\u2019re steady.', deplete:'You\u2019re running low.', dysreg:'You\u2019re overloaded.'};
+  /* ---------- intro film: five short scenes, story style ---------- */
+  var FILM=[
+    {t:'Your focus is different every day.', s:'Most study apps act like it isn’t. This one starts there.', v:'wave'},
+    {t:'It asks how you are first.', s:'Four quick questions. Then it picks what you can really do today.', v:'paths'},
+    {t:'Built for minds that jump around.', s:'Small steps, quick wins, and nothing that punishes a bad day.', v:'chips'},
+    {t:'For curious people who connect topics.', s:'Especially if your attention comes in waves.', v:'who'},
+    {t:'Based on how learning actually works.', s:'Each step comes from well-tested research. Tap “Why this works” anywhere in the app to read it.', v:'science'}
+  ];
+  var FILM_MS=7000, fi=0, fT=null, fStart=0, fLeft=FILM_MS, fPaused=false;
+  function filmVisual(v){
+    if(v==='wave') return '<svg class="fv-wave" viewBox="0 0 320 120" aria-hidden="true"><path class="fv-line" d="M6 80 C 40 20, 70 20, 100 62 S 150 108, 182 54 S 240 14, 268 70 S 300 96, 314 40"/>'+
+      ['Mon','Tue','Wed','Thu','Fri'].map(function(d,i){return '<text x="'+(20+i*70)+'" y="116">'+d+'</text>';}).join('')+'<circle class="fv-dot" r="6" cx="314" cy="40"/></svg>';
+    if(v==='paths') return '<div class="fv-paths"><div class="fv-card" style="--d:0s"><b>Deep study</b><span>When your head is clear</span></div><div class="fv-card fv-pick" style="--d:.5s"><b>Something lighter</b><span>When focus is thin</span></div><div class="fv-card" style="--d:1s"><b>Rest first</b><span>When you are overloaded</span></div></div>';
+    if(v==='chips') return '<div class="fv-chips">'+['Short steps, one screen at a time','Try first, then see the answer','Ideas that link across subjects','Rest counts as progress'].map(function(c,i){return '<span style="--d:'+(i*.7)+'s">'+c+'</span>';}).join('')+'</div>';
+    if(v==='who') return '<div class="fv-who">'+['Students','Self-learners','Polymaths','ADHD-type focus','Career changers','Researchers','Night owls'].map(function(c,i){return '<span style="--d:'+(i*.35)+'s">'+c+'</span>';}).join('')+'</div>';
+    return '<div class="fv-sci">'+[
+      ['Try before you’re told','Struggling first makes answers stick. Kapur, productive failure.'],
+      ['Recall beats rereading','Pulling it from memory works better than rereading. Roediger and Karpicke, 2006.'],
+      ['Review at the right time','Topics come back just before you would forget them. Spaced repetition.'],
+      ['Rest is part of learning','Short guided rest helps the brain store what it learned.']
+    ].map(function(r,i){return '<div style="--d:'+(i*.6)+'s"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';
+  }
+  function filmTick(){ clearTimeout(fT); if(fPaused||fi>=FILM.length-1) return; fStart=Date.now(); fT=setTimeout(function(){ filmGo(fi+1); }, fLeft); }
+  function filmGo(n){ fi=Math.max(0,Math.min(FILM.length-1,n)); fLeft=FILM_MS; fPaused=false; render(); filmTick(); }
+  function filmPause(on){ if(step!==-1||fi>=FILM.length-1) return; if(on){ fPaused=true; clearTimeout(fT); fLeft=Math.max(400,fLeft-(Date.now()-fStart)); el.classList.add('amf-paused'); } else { fPaused=false; el.classList.remove('amf-paused'); filmTick(); } }
+  function filmHtml(){
+    var sc=FILM[fi], last=fi===FILM.length-1;
+    var bars=FILM.map(function(_,i){ return '<span class="'+(i<fi?'done':i===fi?'now':'')+'" style="--ms:'+FILM_MS+'ms"><i></i></span>'; }).join('');
+    return '<div class="fm-top"><div class="fm-bars" aria-hidden="true">'+bars+'</div><button class="fm-skip" data-amf="filmskip">Skip intro</button></div>'+
+      '<div class="fm-stage" data-amf="filmtap"><div class="fm-vis">'+filmVisual(sc.v)+'</div></div>'+
+      '<div class="fm-text" aria-live="polite"><p class="amf-small">'+(fi+1)+' of '+FILM.length+'</p><h1 id="amf-title">'+sc.t+'</h1><p class="amf-lead">'+sc.s+'</p>'+
+      (last?'<p class="amf-small fm-foot">Free. Private: your answers stay on this device. Not a medical tool.</p><div class="amf-row"><button class="amf-main" data-amf="filmdone">Start the 4 questions</button><button class="amf-quiet" data-amf="skip">Skip to the app</button></div>':
+       '<p class="amf-small fm-help">Tap to go on. Hold to pause.</p>')+'</div>';
+  }
   function render(){
     var c=el.querySelector('.amf-body'), total=Q.length;
-    el.setAttribute('data-step', step===0?'intro':step>total?'result':'q');
+    el.setAttribute('data-step', step===-1?'film':step===0?'intro':step>total?'result':'q');
+    if(step===-1){ document.documentElement.setAttribute('data-mood', 'none'); c.innerHTML=filmHtml(); var fb=c.querySelector('.amf-main'); if(fb) try{fb.focus({preventScroll:true});}catch(e){} return; }
     document.documentElement.setAttribute('data-mood', moodOf());
     var h='';
     if(step===0){
       h='<h1 id="amf-title">Architect Mind</h1><p class="amf-lead">A study app for minds that jump between topics. Your focus changes from day to day, so the app asks first, then picks what you can actually do today: deep study, something lighter, or rest.</p><p class="amf-lead amf-steps"><b>1.</b> Answer four quick questions about how you feel. About 30 seconds.<br><b>2.</b> See your result and what it means.<br><b>3.</b> Start the session it picks for you, or go to the app and choose yourself.</p>'+
-        '<div class="amf-row"><button class="amf-main" data-amf="next">Next</button><button class="amf-quiet" data-amf="skip">Skip to the app</button></div>'+
+        '<div class="amf-row"><button class="amf-main" data-amf="next">Next</button><button class="amf-quiet" data-amf="skip">Skip to the app</button><button class="amf-quiet" data-amf="film">Watch the 30-second intro</button></div>'+
         '<p class="amf-small">Private: your answers stay on this device. Not a medical tool.</p>';
     } else if(step<=total){
       var q=Q[step-1];
@@ -9189,27 +9266,39 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var b=document.querySelector('[data-action="capture-diagnostic"]'); if(b) b.click();
     if(window.AMSyncMood) window.AMSyncMood();
   }
-  function go(target){ var b=document.createElement('button'); b.type='button'; b.hidden=true;
+  function go(target){ if(target.fn==='quiet'){ if(window.AMQuiet) window.AMQuiet.open(); return; } var b=document.createElement('button'); b.type='button'; b.hidden=true;
     if(target.route) b.setAttribute('data-route',target.route); else b.setAttribute('data-action',target.action);
     document.body.appendChild(b); b.click(); b.remove(); }
   function close(){ el.classList.remove('on'); document.documentElement.classList.remove('amf-open'); if(window.AMSyncMood) window.AMSyncMood(); }
-  function open(){ A={}; step=0; el.classList.add('on'); document.documentElement.classList.add('amf-open'); render(); if(world) world.redraw(); }
+  function filmSeen(){ try{ return localStorage.getItem('am_intro_seen')==='1'; }catch(e){ return true; } }
+  function markFilm(){ try{ localStorage.setItem('am_intro_seen','1'); }catch(e){} }
+  function open(){ A={}; step=filmSeen()?0:-1; fi=0; fLeft=FILM_MS; el.classList.add('on'); document.documentElement.classList.add('amf-open'); render(); if(step===-1) filmTick(); if(world) world.redraw(); }
   window.AMOpenFlow=open;
   function onClick(e){ var b=e.target.closest('[data-amf]'); if(!b) return; var a=b.getAttribute('data-amf');
     if(a==='next'){ step=1; render(); }
-    else if(a==='skip'||a==='app'){ if(a==='app'&&step>Q.length) save(); close(); }
+    else if(a==='film'){ step=-1; filmGo(0); }
+    else if(a==='filmskip'){ clearTimeout(fT); markFilm(); step=0; render(); }
+    else if(a==='filmdone'){ clearTimeout(fT); markFilm(); step=1; render(); }
+    else if(a==='filmtap'){ if(e.__held) return; var r=el.getBoundingClientRect(); if(e.clientX < r.width*0.3) filmGo(fi-1); else filmGo(fi+1); }
+    else if(a==='skip'||a==='app'){ clearTimeout(fT); if(step===-1) markFilm(); if(a==='app'&&step>Q.length) save(); close(); }
     else if(a==='back'){ step=Math.max(0,step-1); render(); }
     else if(a==='pick'){ var q=Q[step-1]; A[q.k]=q.v[+b.getAttribute('data-i')]; render(); setTimeout(function(){ step++; render(); if(step>Q.length) save(); }, 220); }
     else if(a==='start'){ var p=plan(); close(); go(p.go); }
   }
   function onKey(e){ if(!el.classList.contains('on')) return;
-    if(e.key==='Escape'){ close(); return; }
+    if(e.key==='Escape'){ clearTimeout(fT); if(step===-1) markFilm(); close(); return; }
+    if(step===-1){ if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); filmGo(fi+1); } else if(e.key==='ArrowLeft'){ filmGo(fi-1); } return; }
     var n=+e.key; if(step>=1&&step<=Q.length&&n>=1&&n<=Q[step-1].o.length){ var btn=el.querySelectorAll('.amf-opt')[n-1]; if(btn) btn.click(); } }
   function initFlow(){
     el=document.createElement('div'); el.id='am-flow'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','amf-title');
     el.innerHTML='<canvas class="amf-cv" aria-hidden="true"></canvas><div class="amf-scrim"></div><div class="amf-body"></div>';
     document.body.appendChild(el);
     world=AMWorld(el, el.querySelector('canvas'), function(){ return {mood:moodOf(), a:A.arousal==null?50:A.arousal, w:A.wm==null?50:A.wm}; });
+    var holdT=null, held=false;
+    el.addEventListener('pointerdown', function(e){ if(step!==-1||!e.target.closest('.fm-stage,.fm-text')||e.target.closest('button')) return; held=false; holdT=setTimeout(function(){ held=true; filmPause(true); }, 260); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){ el.addEventListener(t, function(){ clearTimeout(holdT); if(held){ filmPause(false); setTimeout(function(){ held=false; },50); } }); });
+    el.addEventListener('click', function(e){ if(held){ e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener('visibilitychange', function(){ if(step===-1) filmPause(document.hidden); });
     el.addEventListener('click', onClick); document.addEventListener('keydown', onKey);
     // every route to the old check-in form opens the guided flow instead
     window.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('[data-route="diagnostic"]'); if(t && !el.contains(t)) open(); });
@@ -9241,6 +9330,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
    'Practice hub':'Short drills, each training one thinking skill',
    '90-minute rhythm':'A work timer: 90 minutes on, 20 minutes rest',
    'Guided rest':'20 minutes of guided rest to reset',
+   'Quiet room':'Too much noise, light or buzz? 3 minutes to calm down',
    'Flow guide':'How all the parts fit together',
    'Privacy & data':'Where your data lives and how to back it up'};
   var S={'Session':'Start here','Knowledge':'What you have learned','Modules':'Tools','Practices':'Practice','System':'Rest and help'};
@@ -9271,5 +9361,213 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
+<style>
+#am-quiet{position:fixed;inset:0;z-index:9750;display:none;background:#07080a;color:#e9e4da;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#am-quiet.on{display:block;animation:amqIn .6s ease both}
+@keyframes amqIn{from{opacity:0}to{opacity:1}}
+.amq-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
+.amq-pick{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.amq-pick h1{font:600 32px/1.15 Inter,sans-serif;letter-spacing:-.02em;margin:0;color:#f3efe7}
+.amq-pick p{margin:0;font-size:16px;line-height:1.55;color:#b9b4aa}
+.amq-opts{display:grid;gap:8px;margin-top:6px}
+.amq-opt{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;padding:15px 18px;border-radius:16px;background:#111216;border:1px solid rgba(243,239,231,.1);color:#f3efe7;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.amq-opt:hover,.amq-opt:focus-visible{border-color:rgba(243,239,231,.32);background:#16171c;outline:none}
+.amq-opt b{font-weight:600;font-size:17px}.amq-opt span{font-size:14px;color:#a7a297}
+.amq-toggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px;font-size:15px;color:#cfcac0}
+.amq-toggles label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.amq-toggles input{width:20px;height:20px;accent-color:#c9a98f}
+.amq-note{font-size:13px!important;color:#8d887e!important}
+.amq-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:3;background:none;border:1px solid rgba(243,239,231,.16);color:#bdb8ae;border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+/* session */
+.amq-room{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.amq-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent var(--r,70%),#030304 calc(var(--r,70%) + 18%));transition:--r 2s linear}
+.amq-orb{width:min(46vw,220px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#3a3229,#1c1814 70%);box-shadow:0 0 80px 10px rgba(201,169,143,.10);transform:scale(.62);will-change:transform}
+.amq-phase{margin-top:34px;font:500 18px/1 Inter,sans-serif;color:#9c968b;letter-spacing:.01em;min-height:20px;transition:opacity .6s}
+.amq-line{position:absolute;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:30em;padding:0 26px;text-align:center;font-size:19px;line-height:1.5;color:#d9d3c8;opacity:0;transition:opacity 1.2s ease}
+.amq-line.show{opacity:1}
+.amq-bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+.amq-time{width:120px;height:2px;background:rgba(243,239,231,.1);border-radius:2px;overflow:hidden}
+.amq-time i{display:block;height:100%;width:0;background:rgba(201,169,143,.55)}
+.amq-end{background:none;border:0;color:#7d786f;font:500 14px Inter,sans-serif;cursor:pointer;padding:10px;text-decoration:underline;text-underline-offset:4px}
+.amq-done{width:100%;max-width:480px;display:flex;flex-direction:column;gap:14px}
+.amq-done h1{font:600 28px/1.2 Inter,sans-serif;margin:0;color:#f3efe7}
+.amq-done p{margin:0;font-size:17px;line-height:1.55;color:#c8c2b7}
+.amq-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.amq-btn{min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgba(243,239,231,.18);background:#15161a;color:#f3efe7;font:500 16px Inter,sans-serif;cursor:pointer}
+.amq-btn.main{background:#c9a98f;color:#1b1612;border-color:transparent}
+.amq-why{margin-top:10px;font-size:14px;color:#a7a297}
+.amq-why summary{cursor:pointer;color:#bdb8ae}
+.amq-why p{font-size:14px!important;color:#a7a297!important;margin-top:8px!important}
+@media (prefers-reduced-motion:reduce){.amq-orb{transform:none!important;transition:opacity 4s ease}}
+</style>
+<script>
+(function(){
+  var MODES={
+    loud:{name:'Too loud', sub:'Noise, voices, people', noise:.34, lines:[
+      'If you can, cover your ears or put headphones in.',
+      'Let the soft noise sit on top of everything else.',
+      'Breathe with the circle. Out is longer than in.',
+      'Drop your shoulders away from your ears.',
+      'Unclench your jaw. Let your tongue rest.',
+      'You don’t have to answer anyone for the next few minutes.',
+      'Notice one sound that is far away. Just notice it.',
+      'Let the noise blur everything into one soft sound.',
+      'Each breath out, let your face go a little looser.',
+      'Nearly there. Keep the breath slow.']},
+    bright:{name:'Too bright or busy', sub:'Screens, lights, too much to look at', noise:.2, lines:[
+      'Turn your screen brightness all the way down.',
+      'Lower your eyes to the floor, or close them.',
+      'Let your eyes go soft and blurry.',
+      'Breathe with the circle. You can follow it with eyes closed: listen for the tone.',
+      'If there is a lamp nearby, turn it off or look away from it.',
+      'Rest your palms over your closed eyes. Feel the dark and the warmth.',
+      'The edges of the screen are fading. There is less and less to look at.',
+      'Drop your shoulders. Unclench your jaw.',
+      'Nothing to read. Nothing to do. Just the circle.',
+      'Nearly there. Keep the breath slow.']},
+    body:{name:'My body is buzzing', sub:'Restless, jittery, can’t sit still', noise:.24, beat:true, lines:[
+      'Lay your phone flat on your chest. Feel the slow beat.',
+      'Press your feet hard into the floor for five seconds. Now let go.',
+      'Breathe with the circle. Out is longer than in.',
+      'Push your palms together, hard, for five seconds. Release.',
+      'Cross your arms and give yourself a firm squeeze.',
+      'Let your breathing follow the slow beat on your chest.',
+      'Tense your whole body for three seconds. Then drop it all.',
+      'Later, cold water on your wrists or face can help too.',
+      'Notice your heart slowing down to meet the beat.',
+      'Nearly there. Stay heavy and slow.']},
+    thoughts:{name:'My thoughts are racing', sub:'Too many thoughts at once', noise:.22, lines:[
+      'You don’t need to solve anything right now.',
+      'Breathe with the circle. Out is longer than in.',
+      'Name five things you can see.',
+      'Four things you can touch. Feel each one.',
+      'Three things you can hear.',
+      'Two things you can smell, or like the smell of.',
+      'One slow breath out, as long as you can.',
+      'Thoughts can stay. You just stop chasing them for a minute.',
+      'Picture each thought as a car passing outside. Let it pass.',
+      'Nearly there. Keep the breath slow.']},
+    all:{name:'All of it', sub:'Everything is too much', noise:.3, beat:true, lines:[
+      'You did the right thing stopping. Nothing else to do now.',
+      'Turn your brightness down. Lower your eyes or close them.',
+      'Breathe with the circle. Out is longer than in.',
+      'Lay your phone on your chest if you like. Feel the slow beat.',
+      'Press your feet into the floor. Let go.',
+      'Drop your shoulders. Unclench your jaw.',
+      'Let the soft noise cover everything else.',
+      'Name three things you can see, slowly.',
+      'This feeling is loud, but it passes. It is already passing.',
+      'Nearly there. Keep the breath slow.']}
+  };
+  var IN=4000, OUT=6000, TOTAL=180000;
+  var ov, mode, t0=0, raf=null, lineT=null, beatT=null, ac=null, nodes=[], wake=null, opts={sound:true, buzz:true};
+  var canBuzz = typeof navigator!=='undefined' && 'vibrate' in navigator;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s){ return ov.querySelector(s); }
+  function build(){
+    if(ov) return;
+    ov=document.createElement('div'); ov.id='am-quiet'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Quiet room');
+    document.body.appendChild(ov);
+    ov.addEventListener('click', onClick);
+    document.addEventListener('keydown', function(e){ if(ov.classList.contains('on') && e.key==='Escape') stop(true); });
+    document.addEventListener('visibilitychange', function(){ if(ac){ if(document.hidden) ac.suspend(); else ac.resume(); } });
+  }
+  function pickHtml(){
+    var o=Object.keys(MODES).map(function(k){ return '<button class="amq-opt" data-q="'+k+'"><b>'+MODES[k].name+'</b><span>'+MODES[k].sub+'</span></button>'; }).join('');
+    return '<button class="amq-close" data-q="close">Close</button><div class="amq-wrap"><div class="amq-pick">'+
+      '<h1>Quiet room</h1><p>For when everything is too much. Three minutes, mostly dark, with soft sound and a slow breathing circle. Pick what feels the worst right now.</p>'+
+      '<div class="amq-opts">'+o+'</div>'+
+      '<div class="amq-toggles"><label><input type="checkbox" id="amq-sound" '+(opts.sound?'checked':'')+'> Soft sound</label>'+
+      (canBuzz?'<label><input type="checkbox" id="amq-buzz" '+(opts.buzz?'checked':'')+'> Gentle buzz</label>':'')+'</div>'+
+      '<p class="amq-note">'+(canBuzz?'Buzz: a slow, calm beat you can feel. ':'Buzz works on Android phones; iPhones don’t let websites use it. ')+'Sound works best quietly, with headphones. Not a medical tool.</p>'+
+      '<details class="amq-why"><summary>Why this works</summary><p>Long, slow breaths out calm the body’s alarm system; in a 2023 Stanford study (Balban et al.), five minutes a day of breathing with long exhales improved mood more than mindfulness meditation. Steady low noise masks sudden sounds, which are what startles an overloaded brain, though evidence on noise itself is mixed. A slow heartbeat-like vibration lowered anxiety during a stressful task in a lab study (Azevedo et al., 2017). Fewer things to see and hear gives the nervous system room to settle.</p></details>'+
+      '</div></div>';
+  }
+  function open(){ build(); stopAll(); ov.innerHTML=pickHtml(); ov.classList.add('on'); document.documentElement.classList.add('amf-open'); var f=$('.amq-opt'); if(f) try{f.focus({preventScroll:true});}catch(e){} }
+  function onClick(e){
+    var b=e.target.closest('[data-q]'); if(!b) return; var q=b.getAttribute('data-q');
+    if(MODES[q]){ var s=$('#amq-sound'), z=$('#amq-buzz'); opts.sound=!s||s.checked; opts.buzz=!!(z&&z.checked); start(q); }
+    else if(q==='close'){ stop(false); }
+    else if(q==='end'){ finish(); }
+    else if(q==='again'){ start(mode); }
+    else if(q==='pick'){ open(); }
+    else if(q==='rest'){ stop(false); var t=document.createElement('button'); t.hidden=true; t.setAttribute('data-route','nsdr'); document.body.appendChild(t); t.click(); t.remove(); }
+    else if(q==='rate'){ log(b.getAttribute('data-v')); doneScreen(b.getAttribute('data-v')); }
+  }
+  function sound(level){
+    try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+      var len=ac.sampleRate*6, buf=ac.createBuffer(2,len,ac.sampleRate);
+      for(var ch=0;ch<2;ch++){ var d=buf.getChannelData(ch), last=0; for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2; } }
+      var src=ac.createBufferSource(); src.buffer=buf; src.loop=true;
+      var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=700;
+      var g=ac.createGain(); g.gain.setValueAtTime(0,ac.currentTime); g.gain.linearRampToValueAtTime(level,ac.currentTime+5);
+      src.connect(lp); lp.connect(g); g.connect(ac.destination); src.start();
+      var osc=ac.createOscillator(); osc.type='sine'; osc.frequency.value=110;
+      var tg=ac.createGain(); tg.gain.value=0; osc.connect(tg); tg.connect(ac.destination); osc.start();
+      nodes=[src,osc,g,tg];
+    }catch(e){ nodes=[]; }
+  }
+  function toneFor(phaseIn, ms){ if(!nodes[3]||!ac) return; var g=nodes[3].gain, t=ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(phaseIn?0.045:0.008, t+ms/1000); }
+  function start(k){
+    mode=k; var M=MODES[k]; stopAll();
+    ov.innerHTML='<div class="amq-room"><div class="amq-vig"></div><div class="amq-orb" aria-hidden="true"></div><div class="amq-phase" aria-live="polite"></div></div>'+
+      '<p class="amq-line" aria-live="polite"></p><div class="amq-bar"><div class="amq-time" aria-hidden="true"><i></i></div><button class="amq-end" data-q="end">End</button></div>';
+    if(opts.sound) sound(M.noise);
+    try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ wake=w; }).catch(function(){}); }catch(e){}
+    t0=performance.now(); var li=0, lineEl=$('.amq-line');
+    function nextLine(){ var lines=M.lines.slice(); if(!(opts.buzz&&canBuzz)) lines=lines.filter(function(l){ return !/beat/.test(l); });
+      lineEl.classList.remove('show'); setTimeout(function(){ lineEl.textContent=lines[li%lines.length]; lineEl.classList.add('show'); li++; }, 900); }
+    nextLine(); lineT=setInterval(nextLine, 18000);
+    if(opts.buzz&&canBuzz&&M.beat){ beatT=setInterval(function(){ try{ navigator.vibrate([70,140,45]); }catch(e){} }, 1150); }
+    var lastPhase=null, orb=$('.amq-orb'), ph=$('.amq-phase'), vig=$('.amq-vig'), bar=$('.amq-time i');
+    (function loop(now){
+      var el=now-t0; if(el>=TOTAL){ finish(); return; }
+      var c=el%(IN+OUT), inhale=c<IN, p=inhale? c/IN : 1-(c-IN)/OUT;
+      var e=0.5-0.5*Math.cos(Math.PI*p);
+      if(reduce) orb.style.opacity=(0.45+0.55*e).toFixed(3); else orb.style.transform='scale('+(0.62+0.38*e).toFixed(4)+')';
+      var phase=inhale?'in':'out';
+      if(phase!==lastPhase){ lastPhase=phase; ph.textContent=inhale?'Breathe in':'Out, slowly'; toneFor(inhale, inhale?IN:OUT);
+        if(opts.buzz&&canBuzz&&!M.beat){ try{ navigator.vibrate(inhale?35:[20,80,20]); }catch(e){} } }
+      var f=el/TOTAL; vig.style.setProperty('--r', (72-38*f).toFixed(1)+'%'); bar.style.width=(f*100).toFixed(2)+'%';
+      if(el>40000) ph.style.opacity=Math.max(0, 1-(el-40000)/8000).toFixed(2);
+      raf=requestAnimationFrame(loop);
+    })(t0);
+  }
+  function finish(){
+    stopAll();
+    ov.innerHTML='<div class="amq-wrap"><div class="amq-done"><h1>How is it now?</h1><p>No right answer. Just check in with your body.</p><div class="amq-row">'+
+      '<button class="amq-btn" data-q="rate" data-v="better">Better</button><button class="amq-btn" data-q="rate" data-v="same">About the same</button><button class="amq-btn" data-q="rate" data-v="worse">Worse</button></div></div></div>';
+  }
+  function doneScreen(v){
+    var h, p, row;
+    if(v==='better'){ h='Good. Go gently.'; p='For the next 10 minutes, stay away from new or hard material. Something light, a drink of water, a short walk.'; row='<button class="amq-btn main" data-q="close">Back to the app</button><button class="amq-btn" data-q="rest">Guided rest, 20 min</button>'; }
+    else if(v==='same'){ h='That’s normal. It can take two rounds.'; p='Try one more, maybe with a different choice, or lie down for the longer guided rest.'; row='<button class="amq-btn main" data-q="again">One more round</button><button class="amq-btn" data-q="pick">Pick something else</button><button class="amq-btn" data-q="rest">Guided rest, 20 min</button>'; }
+    else { h='Okay. Step away from the screen.'; p='Find somewhere dim and quiet, lie down, have some water. Screens can add to overload. If this keeps happening, talk to someone you trust or a doctor.'; row='<button class="amq-btn main" data-q="close">Close</button>'; }
+    ov.innerHTML='<div class="amq-wrap"><div class="amq-done"><h1>'+h+'</h1><p>'+p+'</p><div class="amq-row">'+row+'</div></div></div>';
+  }
+  function log(v){ try{ var L=JSON.parse(localStorage.getItem('am_quiet_log')||'[]'); L.push({ts:Date.now(), mode:mode, result:v}); localStorage.setItem('am_quiet_log', JSON.stringify(L.slice(-200))); }catch(e){} }
+  function stopAll(){
+    cancelAnimationFrame(raf); raf=null; clearInterval(lineT); clearInterval(beatT);
+    try{ if(canBuzz) navigator.vibrate(0); }catch(e){}
+    if(ac&&nodes.length){ var t=ac.currentTime; try{ nodes[2].gain.cancelScheduledValues(t); nodes[2].gain.setValueAtTime(nodes[2].gain.value,t); nodes[2].gain.linearRampToValueAtTime(0,t+1.2); nodes[3].gain.linearRampToValueAtTime(0,t+0.5); }catch(e){}
+      var old=nodes; setTimeout(function(){ old.forEach(function(n){ try{ n.stop&&n.stop(); n.disconnect(); }catch(e){} }); }, 1400); }
+    nodes=[]; if(wake){ try{ wake.release(); }catch(e){} wake=null; }
+  }
+  function stop(){ stopAll(); if(ov){ ov.classList.remove('on'); ov.innerHTML=''; } document.documentElement.classList.remove('amf-open'); }
+  window.AMQuiet={open:open, close:stop};
+  // nav entry, next to Guided rest
+  function addNav(){
+    if(document.getElementById('nav-quiet')) return;
+    var rest=document.querySelector('.nav-item[data-route="nsdr"]'); if(!rest) return;
+    var li=document.createElement('li'); li.className='nav-item'; li.id='nav-quiet'; li.setAttribute('role','button'); li.tabIndex=0;
+    li.innerHTML='<span class="nav-dot"></span><span>Quiet room</span>';
+    li.addEventListener('click', open); li.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+    rest.parentNode.insertBefore(li, rest);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addNav); else addNav();
+})();
+</script>
+
 </body>
 </html>
