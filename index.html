@@ -894,6 +894,16 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 @media (min-width:900px){ .amf-body{ left:8vw; right:auto; margin:0; padding-bottom:9vh; } }
 @media (prefers-reduced-motion: reduce){ #am-flow.on, .amf-body, .amf-body > *{ animation:none; } }
 
+.amf-hint{margin:-6px 0 18px;color:color-mix(in srgb,#f3efe7 70%,transparent);font-size:16px;line-height:1.5;max-width:34em}
+.amf-steps{font-size:16px;line-height:1.7}
+.amf-steps b{font-weight:600;margin-right:4px}
+.amf-what{margin:4px 0 20px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(10,12,18,.42);max-width:34em}
+.amf-what p{margin:0;font-size:16px;line-height:1.55}
+.amf-what .amf-small{margin:0 0 6px}
+.nav-item{flex-wrap:wrap;row-gap:2px}
+.nav-desc{flex-basis:100%;font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;white-space:normal}
+.nav-item.active .nav-desc{color:color-mix(in srgb,var(--text) 72%,transparent)}
+.phase-why{margin:4px 0 14px;color:var(--muted);font-size:16px;line-height:1.5}
 /* ---------- living night scene + state orb ---------- */
 .sky{ position:relative; height:clamp(280px, 44vh, 470px); border-radius:20px; overflow:hidden; margin:4px 0 22px; background:#0c0e15; border:1px solid var(--border); isolation:isolate; }
 .sky canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
@@ -1193,7 +1203,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       <section class="view" id="view-practice-woop" aria-labelledby="prac-woop-h1"><h1 class="view-title" id="prac-woop-h1">WOOP <i>drill</i></h1><p class="view-subtitle">Wish, Outcome, Obstacle, Plan. Mental contrast applied to any non-research goal. Distinct from the Curiosity Forge's embedded WOOP step (which targets research questions); this one is for life-domain goals.</p><div id="woop-drill-shell"></div></section>
       <section class="view" id="view-practice-question" aria-labelledby="prac-qc-h1"><h1 class="view-title" id="prac-qc-h1">Question <i>construction</i></h1><p class="view-subtitle">Enter a topic. Generate five distinct question types about it: factual, causal, comparative, counterfactual, generative. Question-generation is a stronger learning intervention than question-answering; each type forces a different processing depth.</p><div id="question-construction-shell"></div></section>
       <section class="view" id="view-practice-teach" aria-labelledby="prac-t2l-h1"><h1 class="view-title" id="prac-t2l-h1">Teach to <i>learn</i></h1><p class="view-subtitle">Pick an audience (five-year-old, fifteen-year-old, domain expert, or sceptic) and a concept. Write a teaching script. Different audiences force different decompositions; the union is your representation.</p><div id="teach-to-learn-shell"></div></section>
-      <section class="view" id="view-practice-affect" aria-labelledby="prac-af-h1"><h1 class="view-title" id="prac-af-h1">Affect <i>labelling</i></h1><p class="view-subtitle">Five-field cascade: a one-word label, a phrase, the mechanism behind it, the physical correlate, the cognitive antecedent. Granular affect labelling produces measurable amygdala downregulation via right ventrolateral prefrontal cortex (Lieberman, Hariri).</p><div id="affect-label-shell"></div></section>
+      <section class="view" id="view-practice-affect" aria-labelledby="prac-af-h1"><h1 class="view-title" id="prac-af-h1">Name the feeling</h1><p class="view-subtitle">Put what you feel into words, in five short boxes: one word, a phrase, what caused it, where you feel it in your body, and the thought that came before it. Naming a feeling precisely makes it easier to start work.</p><details class="why"><summary>Why this works</summary><p>Granular affect labelling produces measurable amygdala downregulation via right ventrolateral prefrontal cortex (Lieberman, Hariri).</p></details><div id="affect-label-shell"></div></section>
       <section class="view" id="view-practice-interoception" aria-labelledby="prac-io-h1"><h1 class="view-title" id="prac-io-h1">Interoception</h1><p class="view-subtitle">Schandry heartbeat-counting task. Choose a window (30s, 45s, or 60s); during it, silently count perceived heartbeats without taking your pulse. Log the count. Repeated measurements over time produce a within-subject consistency signal.</p><div id="interoception-shell"></div></section>
       <section class="view" id="view-practice-linguistic" aria-labelledby="prac-ld-h1"><h1 class="view-title" id="prac-ld-h1">Linguistic <i>diversity</i></h1><p class="view-subtitle">A common word. Sixty seconds. Produce ten synonyms or near-synonyms. Trains lexical access fluency under time pressure: the bottleneck on writing and articulation.</p><div id="linguistic-diversity-shell"></div></section>
       <section class="view" id="view-practice-compression" aria-labelledby="prac-gc-h1"><h1 class="view-title" id="prac-gc-h1">Generative <i>compression</i></h1><p class="view-subtitle">A passage arrives. Produce successive compressions at 50%, 25%, 10%, and 5% of the original length, each preserving the core argument. The aggressive end of the ladder is the same primitive that powers your Synthesis Ledger.</p><div id="gen-compression-shell"></div></section>
@@ -2213,7 +2223,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
      BATCH 2: CONCEPTS, PROBLEMS, SESSION STATE MACHINE
      ============================================================ */
 
-  var PHASE_NAMES = ['Encounter', 'Generative Attempt', 'Comparison', 'Formalisation', 'Variant Challenge', 'Synthesis', 'Resolution'];
+  var PHASE_NAMES = ['Meet the idea', 'Try it yourself', 'Compare', 'Precise version', 'A twist', 'Sum it up', 'Wrap up'];
   var PHASE_TOTAL = 7;
 
   var CONCEPT_META = {
@@ -2893,7 +2903,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       var cls2 = 'phase-step';
       if (i < currentPhase) cls2 += ' done';
       else if (i === currentPhase) cls2 += ' active';
-      out += `<span class="${cls2}">S${i}</span>`;
+      out += `<span class="${cls2}" title="${PHASE_NAMES[i]||""}">${i+1}</span>`;
     }
     return out;
   }
@@ -2943,7 +2953,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 
   function phaseS0(problem) {
     var out = '';
-    out += '<div class="phase-label">S0 &middot; Encounter</div>';
+    out += '<div class="phase-label">Step 1 of 7: Meet the idea</div><p class="phase-why">Get a first feel for how it works. No right or wrong yet.</p>';
     out += '<div class="phase-title">Meet the concept as <i>meaning</i></div>';
     out += `<div class="narrative">${escapeHtml(problem.encounter)}</div>`;
     out += `<p class="rec-mech">${escapeHtml(problem.mechS0 || 'Encounter the concept as narrative meaning before symbol. The formula will arrive later, as relief.')}</p>`;
@@ -2958,16 +2968,16 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var attemptCount = (as.attempts || []).length;
     var canCompare = attemptCount >= 3;
     var traction = problem.traction || 'blank';
-    out += '<div class="phase-label">S1 &middot; Generative Probe</div>';
+    out += '<div class="phase-label">Step 2 of 7: Try it yourself</div><p class="phase-why">Have a go before you see the answer. A wrong guess is fine; it makes the real answer stick.</p>';
     out += '<div class="phase-title">Push on the model you just <i>built</i></div>';
     var bridge = (traction === 'traction')
       ? 'You have partial intuition for this already. Cold-start it: reach for the answer before the structure is fully settled, the reaching is the encoding.'
       : 'You just built the intuition in Encounter. This is not a test with a right answer waiting: it is you <b>extending that model</b>: run it forward, predict what it does, find where it would break. A wrong extension is exactly what differentiates the structure and primes the instruction. Productive failure (Kapur) needs a model to fail <i>from</i>: you now have one.';
-    out += '<div class="hint-box" style="border-color: var(--regime); background: color-mix(in srgb, var(--regime) 8%, transparent);"><span class="hint-label" style="color: var(--regime);">From your Encounter model</span>' + bridge + '</div>';
-    out += '<div class="challenge-box"><span class="challenge-label">' + (traction === 'traction' ? 'Probe' : 'Extend &amp; predict') + '</span>' + escapeHtml(problem.probe || problem.challenge) + '</div>';
+    out += '<div class="hint-box" style="border-color: var(--regime); background: color-mix(in srgb, var(--regime) 8%, transparent);"><span class="hint-label" style="color: var(--regime);">From your first look</span>' + bridge + '</div>';
+    out += '<div class="challenge-box"><span class="challenge-label">' + 'Your task' + '</span>' + escapeHtml(problem.probe || problem.challenge) + '</div>';
     var h;
     for (h = 0; h < as.hintsRevealed; h++) {
-      out += '<div class="hint-box"><span class="hint-label">Socratic hint &middot; level ' + (h + 1) + ' of 3</span>' + escapeHtml(problem.hints[h]) + '</div>';
+      out += '<div class="hint-box"><span class="hint-label">Hint ' + (h + 1) + ' of 3</span>' + escapeHtml(problem.hints[h]) + '</div>';
     }
     out += '<div class="field" style="margin-top: 6px;">';
     out += '<div class="field-label"><span class="field-label-text">Your attempt</span></div>';
@@ -3000,7 +3010,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 
   function phaseS2(problem, as) {
     var out = '';
-    out += '<div class="phase-label">S2 &middot; Comparison</div>';
+    out += '<div class="phase-label">Step 3 of 7: Compare</div><p class="phase-why">Put your attempt next to the real answer. Notice where they differ.</p>';
     out += '<div class="phase-title">Your attempts vs the <i>canonical</i></div>';
     out += '<div class="field-label"><span class="field-label-text">Your attempts</span></div>';
     out += '<div class="attempts-list">';
@@ -3012,14 +3022,14 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     out += `<div class="solution-box"><span class="solution-label">Worked solution</span>${escapeHtml(problem.worked)}</div>`;
     out += `<p class="rec-mech">${escapeHtml(problem.mechS2 || 'Comparison is where encoding happens.')}</p>`;
     out += '<div class="btn-row">';
-    out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="3">Continue &middot; Formalisation</button>';
+    out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="3">Next: the precise version</button>';
     out += '</div>';
     return out;
   }
 
   function phaseS3(problem) {
     var out = '';
-    out += '<div class="phase-label">S3 &middot; Formalisation</div>';
+    out += '<div class="phase-label">Step 4 of 7: The precise version</div><p class="phase-why">The proper terms or formula, now that you already get the idea.</p>';
     out += '<div class="phase-title">Notation as <i>relief</i></div>';
     if (problem.formalizationIsCode) {
       out += `<div class="code-box">${escapeHtml(problem.formalization)}</div>`;
@@ -3028,14 +3038,14 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     }
     out += `<p class="rec-mech">${escapeHtml(problem.mechS3 || 'Notation arrives only now, after the structure is felt.')}</p>`;
     out += '<div class="btn-row">';
-    out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="4">Continue &middot; Variant</button>';
+    out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="4">Next: a twist</button>';
     out += '</div>';
     return out;
   }
 
   function phaseS4(problem, as) {
     var out = '';
-    out += '<div class="phase-label">S4 &middot; Variant Challenge</div>';
+    out += '<div class="phase-label">Step 5 of 7: A twist</div><p class="phase-why">Same idea, different surface. Spot what stays the same underneath.</p>';
     out += '<div class="phase-title">Different surface, same <i>structure</i></div>';
     out += `<div class="challenge-box"><span class="challenge-label">Variant</span>${escapeHtml(problem.variant)}</div>`;
     if (!as.variantRevealed) {
@@ -3056,7 +3066,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       out += `<div class="solution-box"><span class="solution-label">Worked variant solution</span>${escapeHtml(problem.variantWorked)}</div>`;
       out += '<p class="rec-mech">If the structure carried across cleanly, the deep representation is in place.</p>';
       out += '<div class="btn-row">';
-      out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="5">Continue &middot; Synthesis</button>';
+      out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="5">Next: sum it up</button>';
       out += '</div>';
     }
     return out;
@@ -3065,7 +3075,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   function phaseS5(problem, as) {
     var out = '';
     var syn = as.synthesis || { describe: '', connect: '', compress: '' };
-    out += '<div class="phase-label">S5 &middot; Synthesis</div>';
+    out += '<div class="phase-label">Step 6 of 7: Sum it up</div><p class="phase-why">Explain it in a few lines of your own words. This is what you will review later.</p>';
     out += '<div class="phase-title">Describe, connect, <i>compress</i></div>';
     out += '<p class="rec-body">Three fields. Each closes a different encoding pathway.</p>';
     out += '<div class="field">';
@@ -3092,7 +3102,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 
   function phaseS6(problem, as) {
     var out = '';
-    out += '<div class="phase-label">S6 &middot; Resolution</div>';
+    out += '<div class="phase-label">Step 7 of 7: Wrap up</div><p class="phase-why">What you did, and when this topic comes back for review.</p>';
     out += '<div class="phase-title">Rate the <i>calibration</i></div>';
     out += '<p class="rec-body">The resolution dialog should be open. If it is not, reopen it below.</p>';
     out += '<div class="btn-row">';
@@ -7782,11 +7792,11 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       '<canvas id="atlas-cv" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;"></canvas>'+
       '<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 22px;pointer-events:none;z-index:2;">'+
         '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+CY+';">Resonance Atlas</div>'+
-        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,3vw,27px);color:#f3efe7;margin-top:2px;">The edges <i>are</i> the lessons</div></div>'+
-        '<div id="atlas-count" style="font-family:var(--fS);font-size:13px;color:#a29e94;text-align:right;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">edges resolved<br><b id="atlas-n" style="color:'+GO+';font-size:16px;">0 / '+EDGES.length+'</b></div>'+
+        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,3vw,27px);color:#f3efe7;margin-top:2px;">Find the hidden links between topics</div></div>'+
+        '<div id="atlas-count" style="font-family:var(--fS);font-size:13px;color:#a29e94;text-align:right;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">links learned<br><b id="atlas-n" style="color:'+GO+';font-size:16px;">0 / '+EDGES.length+'</b></div>'+
       '</div>'+
-      '<div id="atlas-hint" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;max-width:min(680px,92vw);text-align:center;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#e0dbd1;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:11px 18px;backdrop-filter:blur(12px);">Every glowing thread is an <b>isomorphism</b> between two domains: a lesson. <b style="color:'+GO+'">Tap a thread</b> to enter through the connection. Drag the field to explore.</div>'+
-      '<button id="atlas-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">exit atlas ✕</button>'+
+      '<div id="atlas-hint" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;max-width:min(680px,92vw);text-align:center;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#e0dbd1;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:11px 18px;backdrop-filter:blur(12px);">Each glowing line joins two topics from different fields that work the same way underneath, like a thermostat and hunger. Every line is a short lesson. <b style="color:'+GO+'">Tap a line</b> to start it. Drag to look around.</div>'+
+      '<button id="atlas-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button>'+
       '<div id="atlas-panel" style="position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:24px;"><div class="forge-card" id="atlas-card" style="max-width:680px;"></div></div>';
     document.body.appendChild(d);
   }
@@ -8089,10 +8099,10 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       '<canvas id="field-cv" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;"></canvas>'+
       '<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none;z-index:2;">'+
         '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+VI+';">Superposition Field</div>'+
-        '<div id="field-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,2.6vw,25px);color:#f3efe7;margin-top:2px;">Hold the parallel hypotheses</div></div>'+
+        '<div id="field-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,2.6vw,25px);color:#f3efe7;margin-top:2px;">Keep several answers in play until the evidence decides</div></div>'+
         '<div id="field-meter" style="pointer-events:auto;font-family:var(--fS);font-size:13px;color:#a29e94;text-align:right;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);min-width:150px;"></div>'+
       '</div>'+
-      '<button id="field-close" type="button" style="position:absolute;top:18px;right:22px;z-index:6;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">exit field ✕</button>'+
+      '<button id="field-close" type="button" style="position:absolute;top:18px;right:22px;z-index:6;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button>'+
       '<div id="field-ui" style="position:absolute;left:0;right:0;bottom:0;z-index:3;max-height:64vh;overflow:auto;padding:16px 22px 22px;"></div>'+
       '<div id="field-panel" style="position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:24px;"><div class="forge-card" id="field-card" style="max-width:640px;"></div></div>';
     document.body.appendChild(d);
@@ -8389,9 +8399,9 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     d.innerHTML=
       '<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 22px;z-index:2;pointer-events:none;">'+
         '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+GO+';">Sigil Codex</div>'+
-        '<div id="sigil-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,2.6vw,25px);color:#f6f0e4;margin-top:2px;">Your primitives, drawn</div></div>'+
+        '<div id="sigil-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,2.6vw,25px);color:#f6f0e4;margin-top:2px;">Draw a small symbol for each big idea, so it sticks</div></div>'+
       '</div>'+
-      '<button id="sigil-close" type="button" style="position:absolute;top:18px;right:22px;z-index:6;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(24,20,14,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">exit codex ✕</button>'+
+      '<button id="sigil-close" type="button" style="position:absolute;top:18px;right:22px;z-index:6;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(24,20,14,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button>'+
       '<div id="sigil-body" style="position:absolute;inset:72px 0 0 0;display:flex;flex-wrap:wrap;gap:16px;padding:10px 22px 22px;overflow:auto;align-content:flex-start;justify-content:center;"></div>'+
       '<div id="sigil-draw" style="position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,3,0.9);">'+
         '<div id="sigil-draw-head" style="font-family:var(--fS);font-weight:600;font-size:22px;color:#f6f0e4;margin-bottom:4px;"></div>'+
@@ -8714,8 +8724,8 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     d.innerHTML=
       '<div style="display:flex;justify-content:space-between;padding:18px 22px;position:sticky;top:0;z-index:2;background:linear-gradient(180deg,rgba(8,4,6,0.9),transparent);">'+
         '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+RO+';">Nucleus</div>'+
-        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,2.8vw,26px);color:#f6f0f2;margin-top:2px;">The organism, seeing itself</div></div>'+
-        '<button id="nuc-close" type="button" style="align-self:flex-start;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(24,14,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;height:fit-content;">exit ✕</button>'+
+        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,2.8vw,26px);color:#f6f0f2;margin-top:2px;">Your progress across everything, and one suggested next step</div></div>'+
+        '<button id="nuc-close" type="button" style="align-self:flex-start;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(24,14,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;height:fit-content;">Close</button>'+
       '</div>'+
       '<div id="nuc-body" style="max-width:900px;margin:0 auto;padding:4px 22px 40px;display:grid;gap:14px;"></div>';
     document.body.appendChild(d);
@@ -8754,7 +8764,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var html='';
     // directive card
     html+='<div class="card" style="padding:18px 20px;border-color:'+rgba(GO,0.5)+';">'+
-      '<div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+GO+';margin-bottom:8px;">ROUTING DIRECTIVE: output to recalibration</div>'+
+      '<div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+GO+';margin-bottom:8px;">Suggested next step</div>'+
       '<div style="font-family:var(--fS);font-weight:600;font-size:22px;color:#f6f0e4;">'+dir.act+'</div>'+
       '<div style="font-family:Inter,sans-serif;font-size:14px;color:#cbc6bc;line-height:1.6;margin-top:8px;">'+dir.why+'</div>'+
       '<button class="forge-btn gold" id="nuc-go" style="margin-top:14px;padding:10px 20px;font-size:14px;">Do it</button></div>';
@@ -9150,10 +9160,10 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 
   /* ---------- guided check-in: intro, five questions, result ---------- */
   var Q=[
-    {k:'wm', q:'How much can you hold in your head right now?', o:['Almost nothing','A little','Some','A good amount','Loads'], v:[12,30,50,70,88]},
-    {k:'arousal', q:'How much energy do you have?', o:['Drained','Low','Okay','Buzzing','Wired'], v:[12,30,52,72,90]},
-    {k:'valence', q:'How do you feel?', o:['Bad','Meh','Okay','Good','Great'], v:[12,32,52,70,88]},
-    {k:'motivation', q:'Why are you here right now?', o:['I want to learn something','I have to get something done','Not sure'], v:['approach','avoidance','neutral']}
+    {k:'wm', q:'How much can you hold in your head right now?', h:'Think of it as mental room. Following a long explanation easily is a good amount. Losing your train of thought mid-sentence is almost nothing.', o:['Almost nothing','A little','Some','A good amount','Loads'], v:[12,30,50,70,88]},
+    {k:'arousal', q:'How much energy do you have?', h:'Body energy, not mood. Wired means restless or jittery, too much to sit still.', o:['Drained','Low','Okay','Buzzing','Wired'], v:[12,30,52,72,90]},
+    {k:'valence', q:'How do you feel?', h:'Your mood, separate from energy. You can be tired and still feel fine.', o:['Bad','Meh','Okay','Good','Great'], v:[12,32,52,70,88]},
+    {k:'motivation', q:'Why are you here right now?', h:'Wanting to learn and having to finish something call for different sessions.', o:['I want to learn something','I have to get something done','Not sure'], v:['approach','avoidance','neutral']}
   ];
   function timeOfDay(){ var h=new Date().getHours(); return h<5?'late-night':h<12?'morning':h<17?'afternoon':h<22?'evening':'late-night'; }
   var TOD={'morning':'morning','afternoon':'afternoon','evening':'evening','late-night':'late night'};
@@ -9162,11 +9172,11 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if(step===0) return 'none';
     if(a>82||v<24) return 'dysreg'; if(w<38||v<42) return 'deplete'; if(a>=44&&a<=80&&v>=55&&w>=52) return 'flow'; return 'mid'; }
   function plan(){ var a=A.arousal, v=A.valence, w=A.wm, m=A.motivation;
-    if(a>=82||v<=22) return {name:'Guided rest', line:'Your system is running hot. Twenty minutes of guided rest first; studying will go better after.', go:{route:'nsdr'}};
-    if(w<=32) return {name:'Curiosity Forge', line:'Focus is thin today, so skip heavy new material. Shape one good question instead.', go:{route:'forge'}};
-    if(m==='avoidance') return {name:'Name the feeling', line:'You\u2019re here because you have to. Three minutes naming what is in the way makes starting easier.', go:{route:'practice-affect'}};
-    if(w>=60&&a>=45&&a<=80) return {name:'Deep practice', line:'You have room to think. Try the problem first, then see the explanation.', go:{action:'begin-session'}};
-    return {name:'Practice session', line:'A steady session at your current level: recall, then one new step.', go:{action:'begin-session'}};
+    if(a>=82||v<=22) return {name:'Guided rest', line:'Your system is running hot. Twenty minutes of guided rest first; studying will go better after.', what:'A calm voice talks you through lying still and breathing slowly. You don\u2019t need to do anything else. You can study afterwards.', time:'20 minutes', go:{route:'nsdr'}};
+    if(w<=32) return {name:'Curiosity Forge', line:'Focus is thin today, so skip heavy new material. Shape one good question instead.', what:'Type the topic you keep getting pulled into. The app helps you turn it into one clear question and a small first step to explore it. Nothing new to memorise.', time:'About 5 minutes', go:{route:'forge'}};
+    if(m==='avoidance') return {name:'Name the feeling', line:'You\u2019re here because you have to. Three minutes naming what is in the way makes starting easier.', what:'Five short boxes: a word for the feeling, a phrase, where it comes from, where you feel it in your body, and the thought behind it. Putting a feeling into words makes it smaller.', time:'About 3 minutes', go:{route:'practice-affect'}};
+    if(w>=60&&a>=45&&a<=80) return {name:'Deep practice', line:'You have room to think. Try the problem first, then see the explanation.', what:'One topic in seven short steps. You meet the idea, try a problem before you see the answer, compare, learn the precise version, try a twist on it, then sum it up in your own words.', time:'Go at your own pace', go:{action:'begin-session'}};
+    return {name:'Practice session', line:'A steady session at your current level: recall, then one new step.', what:'One topic in seven short steps. You meet the idea, try a problem before you see the answer, compare, learn the precise version, try a twist on it, then sum it up in your own words.', time:'Go at your own pace', go:{action:'begin-session'}};
   }
   var HEAD={none:'Architect Mind', flow:'You\u2019re ready.', mid:'You\u2019re steady.', deplete:'You\u2019re running low.', dysreg:'You\u2019re overloaded.'};
   function render(){
@@ -9175,18 +9185,18 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     document.documentElement.setAttribute('data-mood', moodOf());
     var h='';
     if(step===0){
-      h='<h1 id="amf-title">Architect Mind</h1><p class="amf-lead">Four quick questions about how you feel. Then we start the session that fits you right now.</p>'+
+      h='<h1 id="amf-title">Architect Mind</h1><p class="amf-lead">A study app for minds that jump between topics. Your focus changes from day to day, so the app asks first, then picks what you can actually do today: deep study, something lighter, or rest.</p><p class="amf-lead amf-steps"><b>1.</b> Answer four quick questions about how you feel. About 30 seconds.<br><b>2.</b> See your result and what it means.<br><b>3.</b> Start the session it picks for you, or go to the app and choose yourself.</p>'+
         '<div class="amf-row"><button class="amf-main" data-amf="next">Next</button><button class="amf-quiet" data-amf="skip">Skip to the app</button></div>'+
         '<p class="amf-small">Private: your answers stay on this device. Not a medical tool.</p>';
     } else if(step<=total){
       var q=Q[step-1];
       h='<div class="amf-prog" aria-label="Question '+step+' of '+total+'">'+Q.map(function(_,i){ return '<span'+(i<step?' class="on"':'')+'></span>'; }).join('')+'</div>'+
-        '<h1 id="amf-title">'+q.q+'</h1><div class="amf-opts" role="group" aria-labelledby="amf-title">'+
+        '<h1 id="amf-title">'+q.q+'</h1><p class="amf-hint">'+q.h+'</p><div class="amf-opts" role="group" aria-labelledby="amf-title">'+
         q.o.map(function(o,i){ var sel=A[q.k]===q.v[i]; return '<button class="amf-opt'+(sel?' sel':'')+'" data-amf="pick" data-i="'+i+'"><span class="amf-k">'+(i+1)+'</span>'+o+'</button>'; }).join('')+
         '</div><div class="amf-row"><button class="amf-quiet" data-amf="back">Back</button></div>';
     } else {
       var m=moodOf(), p=plan();
-      h='<p class="amf-small">Your state this '+TOD[timeOfDay()]+'</p><h1 id="amf-title">'+HEAD[m]+'</h1><p class="amf-lead">'+p.line+'</p>'+
+      h='<p class="amf-small">Your state this '+TOD[timeOfDay()]+'</p><h1 id="amf-title">'+HEAD[m]+'</h1><p class="amf-lead">'+p.line+'</p><div class="amf-what"><p class="amf-small">Next: '+p.name+' \u00b7 '+p.time+'</p><p>'+p.what+'</p></div>'+
         '<div class="amf-row"><button class="amf-main" data-amf="start">Start '+p.name.toLowerCase()+'</button><button class="amf-quiet" data-amf="app">Go to the app</button></div>'+
         '<button class="amf-quiet amf-back2" data-amf="back">Change an answer</button>';
     }
@@ -9232,6 +9242,45 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if(!recent) open();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initFlow); else initFlow();
+})();
+</script>
+
+<script>
+(function(){
+  var D={'Guide: start here':'A two-minute tour of the app',
+   'Resonance Atlas':'Hidden links between topics in different fields. Tap one to learn it.',
+   'Superposition Field':'Keep several possible answers to a question and weigh them',
+   'Sigil Codex':'Draw a small symbol for each big idea, so it sticks',
+   'Nucleus':'Your progress across everything, plus one next step',
+   'Today':'Home: how you are right now and what to do next',
+   'State check-in':'Four quick questions. Picks the right session for you.',
+   'Resume session':'Pick up where you left off',
+   'Resume paused':'Continue a session you paused',
+   'Concept library':'Every topic you are learning, and when to review it',
+   'Knowledge graph':'A map of your topics and how they connect',
+   'Synthesis ledger':'All the summaries you have written, searchable',
+   'Curiosity Forge':'Turn a rabbit hole into one clear question',
+   'Journals':'Sleep, decisions, and a free page for your thoughts',
+   'Practice hub':'Short drills, each training one thinking skill',
+   '90-minute rhythm':'A work timer: 90 minutes on, 20 minutes rest',
+   'Guided rest':'20 minutes of guided rest to reset',
+   'Flow guide':'How all the parts fit together',
+   'Privacy & data':'Where your data lives and how to back it up'};
+  var S={'Session':'Start here','Knowledge':'What you have learned','Modules':'Tools','Practices':'Practice','System':'Rest and help'};
+  function run(){
+    var sb=document.getElementById('sidebar'); if(!sb) return;
+    sb.querySelectorAll('.nav-section').forEach(function(x){ var t=x.textContent.trim(); if(S[t]) x.textContent=S[t]; });
+    sb.querySelectorAll('.nav-item').forEach(function(li){
+      if(li.querySelector('.nav-desc')) return;
+      var spans=li.querySelectorAll(':scope > span'), lab=spans[spans.length-1]; if(!lab) return;
+      var d=D[lab.textContent.trim()]; if(!d) return;
+      var e=document.createElement('span'); e.className='nav-desc'; e.textContent=d; li.appendChild(e);
+    });
+    var first=sb.querySelector('.nav .nav-item'); var prev=first&&first.previousElementSibling;
+    if(first && !(prev&&prev.classList.contains('nav-section'))){ var h=document.createElement('li'); h.className='nav-section'; h.textContent='Explore'; first.parentNode.insertBefore(h,first); }
+  }
+  function boot(){ run(); var sb=document.getElementById('sidebar'); if(sb&&window.MutationObserver){ var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,60); }).observe(sb,{childList:true,subtree:true}); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
 </body>
