@@ -949,6 +949,29 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 .lsn-list{margin:4px 0 12px;padding-left:20px}.lsn-list li{margin:4px 0;line-height:1.55}
 .narrative.lsn{font-size:18px;line-height:1.6;max-width:36em}
 .lsn-why{margin-top:14px}
+
+/* ===== ADHD simplification pass ===== */
+/* one sound control, one way to start */
+#aud-dock, #fab{ display:none !important; }
+/* Today: one next step, nothing competing */
+#view-today .path-grid, #view-today .section-header, #am-today-reso, #am-nuc-card, #view-today .sky-breath{ display:none !important; }
+#view-today > details.why{ display:none; }
+/* sidebar: five places, the rest behind More */
+.am-primary{ margin:6px 0 4px; }
+.am-primary .nav-item{ font-size:16px; padding-top:12px; padding-bottom:12px; }
+.am-primary .nav-desc{ font-size:13px; }
+#sidebar:not(.more-open) .nav.am-orig{ display:none; }
+#sidebar .nav.am-orig .am-dup{ display:none !important; }
+.am-more{ display:flex; align-items:center; justify-content:space-between; width:100%; margin:10px 0 0; padding:12px; border-radius:10px; background:none; border:1px solid var(--border); color:var(--muted); font:500 14px Inter, system-ui, sans-serif; cursor:pointer; }
+.am-more:hover{ color:var(--text); border-color:var(--border-hi, var(--border)); }
+.am-more svg{ transition:transform .2s ease; }
+#sidebar.more-open .am-more svg{ transform:rotate(180deg); }
+/* every section looks like home: solid page, same type, close never covers content */
+#atlas-overlay, #field-overlay, #sigil-overlay, #nuc-overlay, #vault-overlay, #echo-overlay, #forge-overlay, #prog-overlay{ background:var(--bg, #0d0e12) !important; }
+#atlas-overlay [style*="clamp("], #field-overlay [style*="clamp("], #sigil-overlay [style*="clamp("], #nuc-overlay [style*="clamp("], #vault-overlay [style*="clamp("], #echo-overlay [style*="clamp("], #prog-overlay [style*="clamp("]{ font-family:Inter, system-ui, sans-serif !important; font-size:clamp(26px,4vw,36px) !important; letter-spacing:-.02em !important; font-weight:600 !important; color:var(--text, #f3efe7) !important; }
+#atlas-count, #field-meter{ margin-right:96px; }
+#atlas-close, #field-close, #sigil-close, #nuc-close, [id$="-overlay"] button[id$="-close"]{ font:500 14px Inter, system-ui, sans-serif !important; color:var(--text, #f3efe7) !important; background:var(--surface, #15161a) !important; border:1px solid var(--border-hi, rgba(255,255,255,.16)) !important; border-radius:999px !important; padding:10px 16px !important; }
+[id$="-overlay"] .forge-card{ background:var(--surface, #15161a) !important; border:1px solid var(--border, rgba(255,255,255,.1)) !important; box-shadow:none !important; }
 /* ---------- living night scene + state orb ---------- */
 .sky{ position:relative; height:clamp(280px, 44vh, 470px); border-radius:20px; overflow:hidden; margin:4px 0 22px; background:#0c0e15; border:1px solid var(--border); isolation:isolate; }
 .sky canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
@@ -1200,7 +1223,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       </section>
 
       <section class="view" id="view-library" aria-labelledby="library-h1">
-        <h1 class="view-title" id="library-h1">Concept <i>library</i></h1>
+        <h1 class="view-title" id="library-h1">Learn</h1>
         <p class="view-subtitle">Every topic you've added: how well you know it, when it's due for review, and a button to start a session on it.</p><details class="why"><summary>Why this works</summary><p>All seeded concepts, grouped by domain. Per-card stats, rating histogram, FSRS-lite review window, audio cue, and a direct session entry-point that bypasses the rotation picker.</p></details>
         <div id="library-shell"></div>
       </section>
@@ -1229,7 +1252,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       </section>
 
       <section class="view" id="view-practices" aria-labelledby="practices-h1">
-        <h1 class="view-title" id="practices-h1">Practice <i>hub</i></h1>
+        <h1 class="view-title" id="practices-h1">Practice</h1>
         <p class="view-subtitle">Short drills, each training one thinking skill, with instant feedback and your progress over time.</p><details class="why"><summary>Why this works</summary><p>Targeted drills. Each module isolates one cognitive primitive and exercises it under deliberate-practice conditions: clear performance target, immediate feedback, log per attempt, and tracked progress over time.</p></details>
         <div id="practices-shell"></div>
       </section>
@@ -1844,35 +1867,35 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var primaryLabel = '';
 
     if (ar >= 82 || va <= 22) {
-      suggestionTitle = 'State protocol';
-      suggestionBody = 'Downregulate before content engagement. The system surfaces no calibrated session in this band: content under high arousal or low valence reliably fails to encode.';
+      suggestionTitle = 'Calm down first';
+      suggestionBody = 'You are running hot or feeling low. Studying now would not stick. Take three minutes to settle, then check in again.';
       mechanism = `Arousal at ${ar} or valence at ${va} predicts amygdala-led processing that suppresses dlPFC executive function (Arnsten alpha1-NE / D1-DA cascade). Three minutes of affect labelling, two physiological sighs, or 90 seconds of cold exposure before re-running the check-in. State protocols arrive in a later batch: for now the loop honours the limit and routes you back.`;
-      primaryAction = 'diagnostic';
-      primaryLabel = 'Re-run check-in';
+      primaryAction = 'calm';
+      primaryLabel = 'Open Calm';
     } else if (wm <= 32) {
-      suggestionTitle = 'Low-load review';
-      suggestionBody = 'Working memory is depleted. Defer novel acquisition. Use the Curiosity Forge to structure existing curiosity rather than build new infrastructure.';
+      suggestionTitle = 'Something light';
+      suggestionBody = 'Your head is full today. Skip new material. Turn one thing you are curious about into a clear question instead. About 5 minutes.';
       mechanism = `WM at ${wm}. Heavy load tasks under depleted WM produce shallow encoding without consolidation (Sweller, cognitive load theory). The Forge is low-WM-cost because it organises existing material rather than encoding new material.`;
       primaryAction = 'open-forge';
-      primaryLabel = 'Open Curiosity Forge';
+      primaryLabel = 'Start Curiosity Forge';
     } else if (wm >= 60 && ar >= 45 && ar <= 80 && (mo === 'approach' || mo === 'neutral')) {
       suggestionTitle = 'Deep practice';
-      suggestionBody = 'Begin a calibrated session. The concept is selected by rotation (least-recently practiced); difficulty matches your current tier for that concept.';
+      suggestionBody = 'Good day for something new. One topic, seven short steps. You try first, then see the answer.';
       mechanism = `WM ${wm}, arousal in the Yerkes-Dodson productive band (${ar}), ${prettyMotivation(mo).toLowerCase()} motivation. Conditions for a phasic-dopamine flow injection are met. Productive failure transfer effect g ~ 0.36 (rising to 0.58 at high design fidelity, Kapur).`;
       primaryAction = 'begin-session';
-      primaryLabel = 'Begin calibrated session';
+      primaryLabel = 'Start session';
     } else if (mo === 'avoidance') {
-      suggestionTitle = 'Affect labelling, then route';
-      suggestionBody = 'Avoidance-dominant orientation. Three minutes of granular labelling of the avoided state, then re-run the check-in. Routing into content under avoidance reliably produces shallow encoding and aversive association with the material.';
+      suggestionTitle = 'Name the feeling';
+      suggestionBody = 'You are here because you have to be. Spend three minutes putting what is in the way into words. Starting gets easier after.';
       mechanism = 'Affect labelling produces measurable amygdala downregulation via right vlPFC engagement (Lieberman, Hariri). The label must be granular ("frustrated about the slowness of this proof" beats "bad").';
-      primaryAction = 'diagnostic';
-      primaryLabel = 'Re-run check-in';
+      primaryAction = 'affect';
+      primaryLabel = 'Name the feeling';
     } else {
-      suggestionTitle = 'Synthesis or review';
-      suggestionBody = 'Mid-band state. Use the Curiosity Forge to structure a question, or begin a calibrated session at the current tier.';
+      suggestionTitle = 'A steady session';
+      suggestionBody = 'An ordinary day. Do one topic at your usual level. Seven short steps.';
       mechanism = `WM ${wm}, arousal ${ar}. Sufficient for retrieval-strengthening and structured exploration; not optimal for the deepest novel-acquisition push. Either path engages the loop.`;
       primaryAction = 'begin-session';
-      primaryLabel = 'Begin calibrated session';
+      primaryLabel = 'Start session';
     }
 
     var stateGrid = '';
@@ -1893,6 +1916,10 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var primaryButton = '';
     if (primaryAction === 'begin-session') {
       primaryButton = `<button class="btn btn-primary" type="button" data-action="begin-session">${escapeHtml(primaryLabel)}</button>`;
+    } else if (primaryAction === 'calm') {
+      primaryButton = `<button class="btn btn-primary" type="button" onclick="window.AMQuiet&&window.AMQuiet.open()">${escapeHtml(primaryLabel)}</button>`;
+    } else if (primaryAction === 'affect') {
+      primaryButton = `<button class="btn btn-primary" type="button" data-route="practice-affect">${escapeHtml(primaryLabel)}</button>`;
     } else if (primaryAction === 'open-forge') {
       primaryButton = `<button class="btn btn-primary" type="button" data-route="forge">${escapeHtml(primaryLabel)}</button>`;
     } else {
@@ -1904,15 +1931,13 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var titleRest = escapeHtml(titleParts.slice(1).join(' '));
 
     var html2 = '';
-    html2 += `<div class="rec-label">State captured ${escapeHtml(timeAgo(last.ts))} &middot; recommendation</div>`;
-    html2 += `<h2 class="rec-title">${titleFirst}${(titleRest ? ' <i>' + titleRest + '</i>' : '')}</h2>`;
-    html2 += stateGrid;
+    html2 += `<div class="rec-label">Your next step &middot; checked in ${escapeHtml(timeAgo(last.ts))}</div>`;
+    html2 += `<h2 class="rec-title">${escapeHtml(suggestionTitle)}</h2>`;
     html2 += `<p class="rec-body">${escapeHtml(suggestionBody)}</p>`;
-    html2 += `<p class="rec-mech">${escapeHtml(mechanism)}</p>`;
-    html2 += intentLine;
+    html2 += '<details class="why"><summary>Why this step</summary><p>' + escapeHtml(mechanism) + '</p></details>';
     html2 += '<div class="btn-row">';
     html2 += primaryButton;
-    html2 += '<button class="btn btn-ghost" type="button" data-route="diagnostic">Re-run check-in</button>';
+    html2 += '<button class="btn btn-ghost" type="button" data-route="diagnostic">Check in again</button>';
     html2 += '</div>';
     rec.innerHTML = html2;
   }
@@ -3756,13 +3781,12 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var stabilityText = (r.stabilityDays > 0) ? (r.stabilityDays.toFixed(1) + 'd stability') : '';
     var html = '';
     html += `<div class="card concept-card" style="border:1px solid color-mix(in srgb, ${escapeHtml(meta.color)} 40%, transparent);">`;
-    html += `<div class="rec-label">${escapeHtml(meta.shortDomain)} &middot; tier ${c.difficultyTier} &middot; ${totalSess} session${(totalSess === 1 ? '' : 's')}</div>`;
+    html += `<div class="rec-label">${escapeHtml(meta.shortDomain)} &middot; level ${c.difficultyTier} &middot; ${totalSess} session${(totalSess === 1 ? '' : 's')}</div>`;
     html += `<h3 class="rec-title" style="font-size: 22px;">${escapeHtml(meta.name)}</h3>`;
     html += '<div class="concept-stats">';
     html += `<div class="stat-cell"><div class="stat-k">Last session</div><div class="stat-v">${escapeHtml(lastSess)}</div></div>`;
-    html += `<div class="stat-cell"><div class="stat-k">Review</div><div class="stat-v">${escapeHtml(dueText)}</div></div>`;
-    if (stabilityText) html += `<div class="stat-cell"><div class="stat-k">FSRS</div><div class="stat-v">${escapeHtml(stabilityText)}</div></div>`;
-    html += `<div class="stat-cell"><div class="stat-k">Audio cue</div><div class="stat-v">${cue.freq} Hz</div></div>`;
+    html += `<div class="stat-cell"><div class="stat-k">Next review</div><div class="stat-v">${escapeHtml(dueText)}</div></div>`;
+
     html += '</div>';
     if (totalSess > 0) {
       html += '<div class="rating-histogram">';
@@ -3773,10 +3797,11 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     }
     html += '<div class="btn-row" style="margin-top: 12px;">';
     html += `<button class="btn btn-primary" type="button" data-action="lib-begin" data-concept="${escapeHtml(conceptId)}">Begin session</button>`;
-    html += `<button class="btn btn-ghost" type="button" data-action="audio-play" data-concept="${escapeHtml(conceptId)}">Play cue</button>`;
-    var pairLabel = cue.paired ? 'Unpair from TMR' : 'Pair for TMR';
+    html += '</div><details class="why"><summary>Sleep memory cue (optional)</summary><p>A short tone for this topic. Play it while studying and quietly during sleep to help memory.</p><div class="btn-row">';
+    html += `<button class="btn btn-ghost" type="button" data-action="audio-play" data-concept="${escapeHtml(conceptId)}">Play tone</button>`;
+    var pairLabel = cue.paired ? 'Stop using during sleep' : 'Use during sleep';
     html += `<button class="btn btn-ghost" type="button" data-action="audio-pair" data-concept="${escapeHtml(conceptId)}">${escapeHtml(pairLabel)}</button>`;
-    html += '</div>';
+    html += '</div></details>';
     if (cue.paired) {
       html += '<p class="rec-mech">Paired for TMR. Mechanism: Rasch, Buchel, Gais &amp; Born (2007) showed that odor and sound cues presented during slow-wave sleep, when paired with daytime declarative learning, increased subsequent memory by ~10\u201315%.</p>';
     }
@@ -8693,25 +8718,25 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     // ONE routing recommendation, mechanism-cited, priority-ordered
     var today=new Date().toDateString();
     var dxToday=D.dx.some(function(d){ return d.ts && new Date(d.ts).toDateString()===today; });
-    if (!D.dx.length) return {act:'Do your first check-in', why:'No check-in yet, so any suggestion would be a guess. Ninety seconds fixes that.', go:'diagnostic'};
-    if (!dxToday && D.dx.length && D.dx[D.dx.length-1].ts) return {act:'Run today\u2019s State Pad', why:'No state input yet today. Every downstream call (challenge level, audio, task class) keys off this reading (Yerkes\u2013Dodson calibration).', go:'diagnostic'};
+    if (!D.dx.length) return {act:'Do your first check-in', why:'Four quick questions, 30 seconds. Then the app can suggest something that fits you.', go:'diagnostic'};
+    if (!dxToday && D.dx.length && D.dx[D.dx.length-1].ts) return {act:'Check in for today', why:'No check-in yet today. Everything the app suggests depends on how you feel right now. Takes 30 seconds.', go:'diagnostic'};
     var vSpan=trend(D.vault.map(function(r){return r.n;}));
     var vAcc=trend(D.vault.map(function(r){return r.acc;}));
     var eAcc=trend(D.echo.map(function(r){return r.acc;}));
     var fSys=trend(D.forge.map(function(r){return r.systematicity;}));
     if (!vSpan.thin && vSpan.dir<=0 && vAcc.dir<=0)
-      return {act:'Vault: force the rotation variant', why:'Span and accuracy both plateaued. A plateau at fixed task-structure means the chunking strategy saturated; rotation forces re-encoding of the chunk as a transformable object (Shepard\u2013Metzler), which is where the next gain lives.', go:null, open:'vault'};
+      return {act:'Memory grid: try the rotated version', why:'Your score has stopped climbing. The rotated version makes you hold the pattern in a new way, and that is where the next jump comes from.', go:null, open:'vault'};
     if (!eAcc.thin && eAcc.dir<0)
-      return {act:'Echo: shorter sequences, deep-work beat', why:'Timing accuracy is declining, which in a procedural task usually signals arousal drift, not skill loss. Drop sequence length one notch and let the 124\u2009bpm scaffold re-entrain before climbing.', go:null, open:'echo'};
+      return {act:'Rhythm: go one step easier', why:'Your timing is slipping. That usually means you are tired or wound up, not that you lost the skill. Use shorter sequences for a bit.', go:null, open:'echo'};
     if (!fSys.thin && fSys.dir<0)
-      return {act:'Forge: one deliberate surface-bait round', why:'Systematicity slipped: the attribute pull is winning again. One round played specifically to notice-and-refuse the bait re-sharpens the relation/attribute discrimination (Gentner).', go:null, open:'forge'};
+      return {act:'Mapping: one slow, careful round', why:'You are matching things by how they look, not how they work. Play one round slowly and look for the deeper link.', go:null, open:'forge'};
     var bitsWk=D.field.filter(function(x){return x.kind==='evidence' && (Date.now()-x.ts)<7*86400000;}).length;
     if (bitsWk===0 && D.field.length>=0)
-      return {act:'Field: discharge bits on one open question', why:'Zero evidence events this week: your hypothesis distributions haven\u2019t moved. Entropy that never moves isn\u2019t held tension, it\u2019s neglect. One question, three evidence updates.', go:null, open:'field'};
+      return {act:'Update one open question', why:'Your open questions have not moved this week. Add one new piece of evidence to one of them. Two minutes.', go:null, open:'field'};
     var remaining=11-(D.atlas.length||0);
     if (remaining>0)
-      return {act:'Atlas: resolve today\u2019s edge', why:remaining+' isomorphisms still unresolved. Edge-entry front-loads the dopamine (structure arrives first), and each lock feeds the primitive registry via stamps.', go:null, open:'atlas'};
-    return {act:'Add your own questions and connections', why:'All instruments trending or complete. The next gain is content: your real edges and questions replacing the seed set.', go:null, open:'atlas'};
+      return {act:'Learn today\u2019s hidden link', why:remaining+' links between topics are still waiting. One takes about five minutes.', go:null, open:'atlas'};
+    return {act:'Add your own questions and links', why:'You have done everything here. Next: add topics and questions of your own.', go:null, open:'atlas'};
   }
 
   /* ---- launcher ---- */
@@ -8741,8 +8766,8 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     d.style.cssText='position:fixed;inset:0;z-index:9000;display:none;background:radial-gradient(1500px 1050px at 50% 38%, rgba(14,7,10,0.88), rgba(5,3,4,0.98));overflow:auto;';
     d.innerHTML=
       '<div style="display:flex;justify-content:space-between;padding:18px 22px;position:sticky;top:0;z-index:2;background:linear-gradient(180deg,rgba(8,4,6,0.9),transparent);">'+
-        '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+RO+';">Nucleus</div>'+
-        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,2.8vw,26px);color:#f6f0f2;margin-top:2px;">Your progress across everything, and one suggested next step</div></div>'+
+        '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+RO+';">Progress</div>'+
+        '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,2.8vw,26px);color:#f6f0f2;margin-top:2px;">Your progress</div></div>'+
         '<button id="nuc-close" type="button" style="align-self:flex-start;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(24,14,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;height:fit-content;">Close</button>'+
       '</div>'+
       '<div id="nuc-body" style="max-width:900px;margin:0 auto;padding:4px 22px 40px;display:grid;gap:14px;"></div>';
@@ -8764,7 +8789,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     var lx=8+(w-16), ly=h-8-(h-16)*(last-mn)/(mx-mn);
     g.beginPath(); g.arc(lx,ly,3.4,0,6.28); g.fillStyle=col; g.fill();
   }
-  function arrow(t){ return t.thin?'<span style="color:#6a675f;">: thin data</span>': t.dir>0?'<span style="color:'+GR+';">improving</span>': t.dir<0?'<span style="color:'+RO+';">declining</span>':'<span style="color:'+GO+';">plateau</span>'; }
+  function arrow(t){ return t.thin?'<span style="color:#6a675f;">not enough data yet</span>': t.dir>0?'<span style="color:'+GR+';">improving</span>': t.dir<0?'<span style="color:'+RO+';">declining</span>':'<span style="color:'+GO+';">steady</span>'; }
   function panel(title, sub, canvasId, trendHtml, col){
     return '<div class="card" style="padding:15px 17px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">'+
@@ -8787,20 +8812,23 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       '<div style="font-family:Inter,sans-serif;font-size:14px;color:#cbc6bc;line-height:1.6;margin-top:8px;">'+dir.why+'</div>'+
       '<button class="forge-btn gold" id="nuc-go" style="margin-top:14px;padding:10px 20px;font-size:14px;">Do it</button></div>';
     // instrument panels
-    html+=panel('Vault: span','visuospatial WM','nuc-c1',arrow(trend(vSpan)),VI);
-    html+=panel('Vault: accuracy','% per round','nuc-c2',arrow(trend(vAcc)),VI);
-    html+=panel('Echo: accuracy','procedural timing','nuc-c3',arrow(trend(eAcc)),GO);
-    html+=panel('Forge: systematicity','relation vs attribute','nuc-c4',arrow(trend(fSys)),CY);
-    html+=panel('Field: entropy trace','bits, per event','nuc-c5', fH.length?'<span style="color:'+VI+';">'+(D.field.filter(function(x){return x.kind==='evidence'&&(Date.now()-x.ts)<7*86400000;}).length)+' evidence events / 7d</span>':'<span style="color:#6a675f;">: thin data</span>', BL);
+    var anyData=vSpan.length||eAcc.length||fSys.length||fH.length;
+    html+='<details class="why nuc-charts"'+(anyData?' open':'')+'><summary>'+(anyData?'Your charts':'Charts appear here once you use the drills')+'</summary>';
+    html+=panel('Memory grid: how much you hold','items remembered','nuc-c1',arrow(trend(vSpan)),VI);
+    html+=panel('Memory grid: accuracy','% right per round','nuc-c2',arrow(trend(vAcc)),VI);
+    html+=panel('Rhythm: timing','how close to the beat','nuc-c3',arrow(trend(eAcc)),GO);
+    html+=panel('Mapping: deep links','how often you spot the real link','nuc-c4',arrow(trend(fSys)),CY);
+    html+=panel('Open questions: certainty','changes as you add evidence','nuc-c5', fH.length?'<span style="color:'+VI+';">'+(D.field.filter(function(x){return x.kind==='evidence'&&(Date.now()-x.ts)<7*86400000;}).length)+' new evidence this week</span>':'<span style="color:#6a675f;">not enough data yet</span>', BL);
+    html+='</details>';
     // counters row
     html+='<div class="card" style="padding:15px 17px;display:flex;gap:22px;flex-wrap:wrap;font-family:var(--fS);font-size:13px;color:#cbc6bc;">'+
-      '<span>Atlas <b style="color:'+CY+';">'+D.atlas.length+'/11</b> edges</span>'+
-      '<span>Stamps <b style="color:'+GO+';">'+D.stamps.length+'</b></span>'+
-      '<span>Diagnostics <b style="color:'+GR+';">'+D.dx.length+'</b></span>'+
-      '<span>Inbox <b style="color:'+PK+';">'+D.inbox.length+'</b> captured</span></div>';
+      '<span>Links learned <b style="color:'+CY+';">'+D.atlas.length+' of 11</b></span>'+
+      
+      '<span>Check-ins <b style="color:'+GR+';">'+D.dx.length+'</b></span>'+
+      '<span>Thoughts saved <b style="color:'+PK+';">'+D.inbox.length+'</b></span></div>';
     // inbox
     if (D.inbox.length){
-      html+='<div class="card" style="padding:15px 17px;"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+PK+';margin-bottom:10px;">INBOX: captured fragments</div>';
+      html+='<div class="card" style="padding:15px 17px;"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+PK+';margin-bottom:10px;">Thoughts you saved</div>';
       D.inbox.slice(-8).reverse().forEach(function(it,i){
         html+='<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);align-items:baseline;">'+
           '<span style="font-family:var(--fS);font-size:13px;color:#a29e94;white-space:nowrap;">'+it.dest+', '+it.context+'</span>'+
@@ -9270,8 +9298,8 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if(target.route) b.setAttribute('data-route',target.route); else b.setAttribute('data-action',target.action);
     document.body.appendChild(b); b.click(); b.remove(); }
   function close(){ el.classList.remove('on'); document.documentElement.classList.remove('amf-open'); if(window.AMSyncMood) window.AMSyncMood(); }
-  function filmSeen(){ try{ return localStorage.getItem('am_intro_seen')==='1'; }catch(e){ return true; } }
-  function markFilm(){ try{ localStorage.setItem('am_intro_seen','1'); }catch(e){} }
+  function filmSeen(){ try{ return localStorage.getItem('am_intro_v2')==='1'; }catch(e){ return true; } }
+  function markFilm(){ try{ localStorage.setItem('am_intro_v2','1'); }catch(e){} }
   function open(){ A={}; step=filmSeen()?0:-1; fi=0; fLeft=FILM_MS; el.classList.add('on'); document.documentElement.classList.add('amf-open'); render(); if(step===-1) filmTick(); if(world) world.redraw(); }
   window.AMOpenFlow=open;
   function onClick(e){ var b=e.target.closest('[data-amf]'); if(!b) return; var a=b.getAttribute('data-amf');
@@ -9305,7 +9333,9 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     // open on arrival unless there is a check-in from the last 3 hours
     var recent=false;
     try{ var dx=(window.__amLastDxTs&&window.__amLastDxTs())||0; recent = dx && (Date.now()-dx < 3*3600*1000); }catch(e){}
-    if(!recent) open();
+    var filmDue=false; try{ filmDue=localStorage.getItem('am_intro_v2')!=='1'; }catch(e){}
+    if(!recent||filmDue) open();
+    window.AMPlayIntro=function(){ open(); step=-1; filmGo(0); };
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initFlow); else initFlow();
 })();
@@ -9343,7 +9373,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       var d=D[lab.textContent.trim()]; if(!d) return;
       var e=document.createElement('span'); e.className='nav-desc'; e.textContent=d; li.appendChild(e);
     });
-    var first=sb.querySelector('.nav .nav-item'); var prev=first&&first.previousElementSibling;
+    var first=sb.querySelector('.nav.am-orig .nav-item')||sb.querySelector('.nav:not(.am-primary) .nav-item'); var prev=first&&first.previousElementSibling;
     if(first && !(prev&&prev.classList.contains('nav-section'))){ var h=document.createElement('li'); h.className='nav-section'; h.textContent='Explore'; first.parentNode.insertBefore(h,first); }
   }
   function boot(){ run(); var sb=document.getElementById('sidebar'); if(sb&&window.MutationObserver){ var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,60); }).observe(sb,{childList:true,subtree:true}); } }
@@ -9372,7 +9402,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 .amq-opts{display:grid;gap:8px;margin-top:6px}
 .amq-opt{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;padding:15px 18px;border-radius:16px;background:#111216;border:1px solid rgba(243,239,231,.1);color:#f3efe7;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
 .amq-opt:hover,.amq-opt:focus-visible{border-color:rgba(243,239,231,.32);background:#16171c;outline:none}
-.amq-opt b{font-weight:600;font-size:17px}.amq-opt span{font-size:14px;color:#a7a297}
+.amq-opt b{font-weight:600;font-size:17px}.amq-rest{background:none;border-style:dashed}.amq-opt span{font-size:14px;color:#a7a297}
 .amq-toggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px;font-size:15px;color:#cfcac0}
 .amq-toggles label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
 .amq-toggles input{width:20px;height:20px;accent-color:#c9a98f}
@@ -9475,8 +9505,9 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   function pickHtml(){
     var o=Object.keys(MODES).map(function(k){ return '<button class="amq-opt" data-q="'+k+'"><b>'+MODES[k].name+'</b><span>'+MODES[k].sub+'</span></button>'; }).join('');
     return '<button class="amq-close" data-q="close">Close</button><div class="amq-wrap"><div class="amq-pick">'+
-      '<h1>Quiet room</h1><p>For when everything is too much. Three minutes, mostly dark, with soft sound and a slow breathing circle. Pick what feels the worst right now.</p>'+
+      '<h1>Calm</h1><p>For when everything is too much. Three minutes, mostly dark, with soft sound and a slow breathing circle. Pick what feels the worst right now.</p>'+
       '<div class="amq-opts">'+o+'</div>'+
+      '<button class="amq-opt amq-rest" data-q="rest"><b>Lie down and rest instead</b><span>20 minutes of guided rest, with a voice</span></button>'+
       '<div class="amq-toggles"><label><input type="checkbox" id="amq-sound" '+(opts.sound?'checked':'')+'> Soft sound</label>'+
       (canBuzz?'<label><input type="checkbox" id="amq-buzz" '+(opts.buzz?'checked':'')+'> Gentle buzz</label>':'')+'</div>'+
       '<p class="amq-note">'+(canBuzz?'Buzz: a slow, calm beat you can feel. ':'Buzz works on Android phones; iPhones don’t let websites use it. ')+'Sound works best quietly, with headphones. Not a medical tool.</p>'+
@@ -9569,5 +9600,55 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 })();
 </script>
 
+
+<script>
+(function(){
+  var PRIMARY=[
+    {label:'Today', desc:'Check in and get your next step', route:'today'},
+    {label:'Learn', desc:'Your topics, one short session at a time', route:'library'},
+    {label:'Practice', desc:'Quick drills for one skill each', route:'practices'},
+    {label:'Calm', desc:'Overloaded? 3 minutes, or 20 to rest', fn:function(){ if(window.AMQuiet) window.AMQuiet.open(); }},
+    {label:'Progress', desc:'How you are doing, and what next', fn:function(){ var n=document.querySelector('.nuc-nav'); if(n) n.click(); }}
+  ];
+  var DUP=['Today','State check-in','Concept library','Practice hub','Nucleus','Quiet room','Guide: start here'];
+  function build(){
+    var sb=document.getElementById('sidebar'); if(!sb||sb.querySelector('.am-primary')) return;
+    var orig=sb.querySelector('ul.nav'); if(!orig) return;
+    orig.classList.add('am-orig');
+    var ul=document.createElement('ul'); ul.className='nav am-primary'; ul.setAttribute('role','list');
+    PRIMARY.forEach(function(it){
+      var li=document.createElement('li'); li.className='nav-item'; li.setAttribute('role','button'); li.tabIndex=0;
+      if(it.route) li.setAttribute('data-route', it.route);
+      li.innerHTML='<span class="nav-dot"></span><span>'+it.label+'</span><span class="nav-desc">'+it.desc+'</span>';
+      if(it.fn){ li.addEventListener('click', it.fn); li.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); it.fn(); } }); }
+      ul.appendChild(li);
+    });
+    // resume shortcuts stay in reach when they apply
+    ['nav-resume','nav-resume-paused'].forEach(function(id){ var o=document.getElementById(id); if(o) ul.appendChild(o); });
+    orig.parentNode.insertBefore(ul, orig);
+    var more=document.createElement('button'); more.type='button'; more.className='am-more'; more.setAttribute('aria-expanded','false');
+    more.innerHTML='<span>More tools</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    more.addEventListener('click', function(){ var o=sb.classList.toggle('more-open'); more.setAttribute('aria-expanded', o?'true':'false'); });
+    orig.parentNode.insertBefore(more, orig);
+    var replay=document.createElement('li'); replay.className='nav-item'; replay.setAttribute('role','button'); replay.tabIndex=0;
+    replay.innerHTML='<span class="nav-dot"></span><span>Watch the intro</span>';
+    replay.addEventListener('click', function(){ if(window.AMPlayIntro) window.AMPlayIntro(); });
+    orig.appendChild(replay);
+  }
+  function tidy(){
+    build();
+    var sb=document.getElementById('sidebar'); if(!sb) return;
+    sb.querySelectorAll('.nav.am-orig .nav-item').forEach(function(li){
+      var spans=li.querySelectorAll(':scope > span'), lab=(spans[1]||spans[0]||{}).textContent||''; lab=lab.trim();
+      li.classList.toggle('am-dup', DUP.indexOf(lab)>=0);
+    });
+    // backup nudge sits under the main card, never above it
+    var nud=document.getElementById('am-backup-nudge'), rec=document.getElementById('today-recommendation');
+    if(nud&&rec&&rec.nextElementSibling!==nud) rec.parentNode.insertBefore(nud, rec.nextSibling);
+  }
+  function boot(){ tidy(); if(window.MutationObserver){ var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(tidy,80); }).observe(document.body,{childList:true,subtree:true}); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
 </body>
 </html>
