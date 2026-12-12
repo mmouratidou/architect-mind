@@ -979,6 +979,19 @@ button, [role="button"], .nav-item, .chip, .amf-opt, .amq-opt{ touch-action:mani
 #am-flow, #am-quiet, #sidebar, [id$="-overlay"]{ overscroll-behavior:contain; }
 .view-title, .phase-title, .rec-title, #amf-title{ text-wrap:balance; }
 p, .narrative{ text-wrap:pretty; }
+
+/* the check-in page is now a doorway to the guided check-in */
+#view-diagnostic > *:not(.am-dx-card):not(h1){ display:none !important; }
+.am-dx-card{ max-width:560px; padding:22px; border-radius:18px; background:var(--surface); border:1px solid var(--border); }
+.am-dx-card p{ margin:0 0 14px; color:var(--muted); font-size:16px; line-height:1.55; }
+.am-dx-card .am-dx-last{ font-size:14px; }
+
+@media (max-width:600px){ #atlas-count, #field-meter, #forge-score, #vault-score{ display:none !important; } }
+/* tools use the same buttons as the rest of the app */
+.forge-btn{ background:var(--teal) !important; color:#16120e !important; border:1px solid transparent !important; box-shadow:none !important; font:600 15px/1 Inter, system-ui, sans-serif !important; letter-spacing:0 !important; border-radius:999px !important; padding:13px 20px !important; }
+.forge-btn.ghost{ background:transparent !important; color:var(--text) !important; border-color:var(--border-hi, rgba(255,255,255,.18)) !important; }
+.forge-btn.gold{ background:var(--teal) !important; }
+.eyebrow{ text-transform:none !important; letter-spacing:0 !important; }
 /* ---------- living night scene + state orb ---------- */
 .sky{ position:relative; height:clamp(280px, 44vh, 470px); border-radius:20px; overflow:hidden; margin:4px 0 22px; background:#0c0e15; border:1px solid var(--border); isolation:isolate; }
 .sky canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
@@ -1081,7 +1094,7 @@ p, .narrative{ text-wrap:pretty; }
         <span class="nav-dot"></span><span>Guided rest</span>
       </li>
       <li class="nav-item" data-route="welcome" role="button" tabindex="0">
-        <span class="nav-dot"></span><span>Flow guide</span>
+        <span class="nav-dot"></span><span>How it works</span>
       </li>
       <li class="nav-item" id="nav-privacy" role="button" tabindex="0" onclick="amOpenPrivacy()" onkeydown="if(event.key==='Enter')amOpenPrivacy()">
         <span class="nav-dot"></span><span>Privacy &amp; data</span>
@@ -1146,7 +1159,7 @@ p, .narrative{ text-wrap:pretty; }
       </section>
 
       <section class="view" id="view-diagnostic" aria-labelledby="diag-h1">
-        <h1 class="view-title" id="diag-h1">State <i>check-in</i></h1>
+        <h1 class="view-title" id="diag-h1">Check in</h1><div class="am-dx-card"><p>Four quick questions about how you feel right now. About 30 seconds. The app uses your answers to pick what to do next.</p><p class="am-dx-last" id="am-dx-last"></p><button class="btn btn-primary" type="button" onclick="window.AMOpenFlow&&window.AMOpenFlow()">Start check-in</button></div>
         <p class="view-subtitle">Five quick questions about your energy, mood and focus. Your answers shape the next session and build your own record of what works.</p><details class="why"><summary>Why this works</summary><p>Five-input snapshot of current cognitive and affective state. Captured values route the next session and accumulate into your longitudinal dataset.</p></details>
 
         <div class="card" id="diagnostic-card">
@@ -1216,7 +1229,7 @@ p, .narrative{ text-wrap:pretty; }
           <div class="field">
             <div class="field-label"><span class="field-label-text">Your rabbit hole</span></div>
             <input type="text" id="forge-input" placeholder="A topic, a thread you can't stop pulling, something half-formed…" autocomplete="off">
-            <p class="field-help">Or tap a suggestion to fill the input. Suggestions are seeded from consciousness science, cognition, and philosophy of mind.</p>
+            <p class="field-help">Or tap one of these to start.</p>
           </div>
           <div class="chip-group" id="forge-suggestions" aria-label="Suggested topics"></div>
           <div class="btn-row" style="margin-top: 14px;">
@@ -1264,24 +1277,24 @@ p, .narrative{ text-wrap:pretty; }
         <div id="practices-shell"></div>
       </section>
 
-      <section class="view" id="view-practice-feynman" aria-labelledby="prac-feynman-h1"><h1 class="view-title" id="prac-feynman-h1">Feynman <i>protocol</i></h1><p class="view-subtitle">Explain a concept in plain language as if to a smart twelve-year-old. Where you have to skip, define, or hand-wave, your understanding has a gap. The gaps are the entire point.</p><div id="feynman-shell"></div></section>
-      <section class="view" id="view-practice-fermi" aria-labelledby="prac-fermi-h1"><h1 class="view-title" id="prac-fermi-h1">Fermi <i>estimation</i></h1><p class="view-subtitle">Order-of-magnitude reasoning from first principles. Decompose into a chain of independent estimates, multiply, compare to the canonical answer. The diff in orders of magnitude is the calibration signal.</p><div id="fermi-shell"></div></section>
-      <section class="view" id="view-practice-calibration" aria-labelledby="prac-cal-h1"><h1 class="view-title" id="prac-cal-h1">Calibration <i>drill</i></h1><p class="view-subtitle">Provide a 90% confidence interval. The true answer should fall inside about 90 times in 100. Lifetime hit rate is the cleanest single metric of metacognitive accuracy.</p><div id="calibration-shell"></div></section>
-      <section class="view" id="view-practice-adversarial" aria-labelledby="prac-adv-h1"><h1 class="view-title" id="prac-adv-h1">Adversarial <i>question</i></h1><p class="view-subtitle">State a belief. Then construct the strongest case against it, name the evidence that would change your mind, and price the cost of being wrong. Pre-commitment to falsification criteria is the single most durable intervention against belief calcification.</p><div id="adversarial-shell"></div></section>
-      <section class="view" id="view-practice-articulation" aria-labelledby="prac-art-h1"><h1 class="view-title" id="prac-art-h1">Articulation <i>drill</i></h1><p class="view-subtitle">Ninety seconds. Random open prompt. Write a structured answer under the clock. The constraint forces compression; the compression forces clarity. Cognitive load is the training stimulus, not the obstacle.</p><div id="articulation-shell"></div></section>
-      <section class="view" id="view-practice-pattern" aria-labelledby="prac-pat-h1"><h1 class="view-title" id="prac-pat-h1">Pattern <i>recognition</i></h1><p class="view-subtitle">Five families: numeric, linguistic, visual, structural, temporal. Identify the rule, then check. Cross-domain pattern fluency is what makes structural analogy across fields possible.</p><div id="pattern-shell"></div></section>
-      <section class="view" id="view-practice-fallacies" aria-labelledby="prac-fal-h1"><h1 class="view-title" id="prac-fal-h1">Logical <i>fallacies</i></h1><p class="view-subtitle">Real-world arguments. Identify the structural failure. Per-fallacy struggle is tracked so the system surfaces the ones you miss most often. Fallacy detection is the lower bound of adversarial-environment cognitive defence.</p><div id="fallacies-shell"></div></section>
-      <section class="view" id="view-practice-nback" aria-labelledby="prac-nb-h1"><h1 class="view-title" id="prac-nb-h1">N-Back <i>working memory</i></h1><p class="view-subtitle">Dual N-back: visual position plus auditory letter. Hit either match button when the current stimulus matches the one N steps back. Adaptive difficulty: 80%+ across a round bumps N up; below 60% drops N down. Trains the active maintenance loop in dlPFC and posterior parietal cortex.</p><div id="nback-shell"></div></section>
-      <section class="view" id="view-practice-time-perception" aria-labelledby="prac-tp-h1"><h1 class="view-title" id="prac-tp-h1">Time <i>perception</i></h1><p class="view-subtitle">Estimate a target interval without a clock. The system picks an interval between 30s and 180s; you start the timer and tap Stop when you think the target has elapsed. Delta is logged. The supplementary motor area / basal ganglia interval-timing loop is the substrate; ADHD is associated with larger and more variable timing errors.</p><div id="time-perception-shell"></div></section>
-      <section class="view" id="view-practice-source-eval" aria-labelledby="prac-se-h1"><h1 class="view-title" id="prac-se-h1">Source <i>evaluation</i></h1><p class="view-subtitle">A claim arrives with its source metadata: publication, author credentials, date, funding. You rate credibility 1–5 and list the three strongest reasons. The canonical evaluation reveals what the metadata should have told you. Lateral reading is the most effective filter against misinformation.</p><div id="source-eval-shell"></div></section>
-      <section class="view" id="view-practice-stat-lit" aria-labelledby="prac-sl-h1"><h1 class="view-title" id="prac-sl-h1">Statistical <i>literacy</i></h1><p class="view-subtitle">A real-world claim is shown. Identify the statistical error from a list of eight common error types. Per-error accuracy is tracked so practice concentrates where you are weakest.</p><div id="stat-lit-shell"></div></section>
-      <section class="view" id="view-practice-woop" aria-labelledby="prac-woop-h1"><h1 class="view-title" id="prac-woop-h1">WOOP <i>drill</i></h1><p class="view-subtitle">Wish, Outcome, Obstacle, Plan. Mental contrast applied to any non-research goal. Distinct from the Curiosity Forge's embedded WOOP step (which targets research questions); this one is for life-domain goals.</p><div id="woop-drill-shell"></div></section>
-      <section class="view" id="view-practice-question" aria-labelledby="prac-qc-h1"><h1 class="view-title" id="prac-qc-h1">Question <i>construction</i></h1><p class="view-subtitle">Enter a topic. Generate five distinct question types about it: factual, causal, comparative, counterfactual, generative. Question-generation is a stronger learning intervention than question-answering; each type forces a different processing depth.</p><div id="question-construction-shell"></div></section>
-      <section class="view" id="view-practice-teach" aria-labelledby="prac-t2l-h1"><h1 class="view-title" id="prac-t2l-h1">Teach to <i>learn</i></h1><p class="view-subtitle">Pick an audience (five-year-old, fifteen-year-old, domain expert, or sceptic) and a concept. Write a teaching script. Different audiences force different decompositions; the union is your representation.</p><div id="teach-to-learn-shell"></div></section>
+      <section class="view" id="view-practice-feynman" aria-labelledby="prac-feynman-h1"><h1 class="view-title" id="prac-feynman-h1">Explain It Simply</h1><p class="view-subtitle">Explain a topic as if to a curious 12-year-old. Wherever you have to skip a step or use a fancy word, you have found a gap. Finding gaps is the goal.</p><details class="why"><summary>Why this works</summary><p>Explain a concept in plain language as if to a smart twelve-year-old. Where you have to skip, define, or hand-wave, your understanding has a gap. The gaps are the entire point.</p></details><div id="feynman-shell"></div></section>
+      <section class="view" id="view-practice-fermi" aria-labelledby="prac-fermi-h1"><h1 class="view-title" id="prac-fermi-h1">Smart Guessing</h1><p class="view-subtitle">Guess a big number by breaking it into small guesses you can make, then multiply. Being within a factor of 10 counts as good.</p><details class="why"><summary>Why this works</summary><p>Order-of-magnitude reasoning from first principles. Decompose into a chain of independent estimates, multiply, compare to the canonical answer. The diff in orders of magnitude is the calibration signal.</p></details><div id="fermi-shell"></div></section>
+      <section class="view" id="view-practice-calibration" aria-labelledby="prac-cal-h1"><h1 class="view-title" id="prac-cal-h1">How Sure Are You?</h1><p class="view-subtitle">Give a low and a high number you are 90% sure the answer falls between. Over time, about 9 in 10 should be right. If fewer are, you are overconfident.</p><details class="why"><summary>Why this works</summary><p>Provide a 90% confidence interval. The true answer should fall inside about 90 times in 100. Lifetime hit rate is the cleanest single metric of metacognitive accuracy.</p></details><div id="calibration-shell"></div></section>
+      <section class="view" id="view-practice-adversarial" aria-labelledby="prac-adv-h1"><h1 class="view-title" id="prac-adv-h1">Argue Against Yourself</h1><p class="view-subtitle">Write down something you believe. Then find the strongest reason it could be wrong, what would prove it wrong, and what it would cost you to be wrong.</p><details class="why"><summary>Why this works</summary><p>State a belief. Then construct the strongest case against it, name the evidence that would change your mind, and price the cost of being wrong. Pre-commitment to falsification criteria is the single most durable intervention against belief calcification.</p></details><div id="adversarial-shell"></div></section>
+      <section class="view" id="view-practice-articulation" aria-labelledby="prac-art-h1"><h1 class="view-title" id="prac-art-h1">Say It in 90 Seconds</h1><p class="view-subtitle">Answer an open question in 90 seconds with a simple shape: your point, one reason, one example.</p><details class="why"><summary>Why this works</summary><p>Ninety seconds. Random open prompt. Write a structured answer under the clock. The constraint forces compression; the compression forces clarity. Cognitive load is the training stimulus, not the obstacle.</p></details><div id="articulation-shell"></div></section>
+      <section class="view" id="view-practice-pattern" aria-labelledby="prac-pat-h1"><h1 class="view-title" id="prac-pat-h1">Spot the Pattern</h1><p class="view-subtitle">Pick what comes next. Then see the rule that made the pattern.</p><details class="why"><summary>Why this works</summary><p>Five families: numeric, linguistic, visual, structural, temporal. Identify the rule, then check. Cross-domain pattern fluency is what makes structural analogy across fields possible.</p></details><div id="pattern-shell"></div></section>
+      <section class="view" id="view-practice-fallacies" aria-labelledby="prac-fal-h1"><h1 class="view-title" id="prac-fal-h1">Spot the Bad Argument</h1><p class="view-subtitle">Read a short argument and pick the trick it uses.</p><details class="why"><summary>Why this works</summary><p>Real-world arguments. Identify the structural failure. Per-fallacy struggle is tracked so the system surfaces the ones you miss most often. Fallacy detection is the lower bound of adversarial-environment cognitive defence.</p></details><div id="fallacies-shell"></div></section>
+      <section class="view" id="view-practice-nback" aria-labelledby="prac-nb-h1"><h1 class="view-title" id="prac-nb-h1">Memory Workout</h1><p class="view-subtitle">Squares light up and letters play. Tap when one matches what came a few steps back. It gets harder as you improve.</p><details class="why"><summary>Why this works</summary><p>Dual N-back: visual position plus auditory letter. Hit either match button when the current stimulus matches the one N steps back. Adaptive difficulty: 80%+ across a round bumps N up; below 60% drops N down. Trains the active maintenance loop in dlPFC and posterior parietal cortex.</p></details><div id="nback-shell"></div></section>
+      <section class="view" id="view-practice-time-perception" aria-labelledby="prac-tp-h1"><h1 class="view-title" id="prac-tp-h1">Time Sense</h1><p class="view-subtitle">The app picks a length of time. Press start, and press stop when you think that much time has passed. No clock. Many people with ADHD find time slips; this shows you how much.</p><details class="why"><summary>Why this works</summary><p>Estimate a target interval without a clock. The system picks an interval between 30s and 180s; you start the timer and tap Stop when you think the target has elapsed. Delta is logged. The supplementary motor area / basal ganglia interval-timing loop is the substrate; ADHD is associated with larger and more variable timing errors.</p></details><div id="time-perception-shell"></div></section>
+      <section class="view" id="view-practice-source-eval" aria-labelledby="prac-se-h1"><h1 class="view-title" id="prac-se-h1">Can You Trust It?</h1><p class="view-subtitle">You see a claim and where it came from. Rate how trustworthy it is from 1 to 5, then see what the details should have told you.</p><details class="why"><summary>Why this works</summary><p>A claim arrives with its source metadata: publication, author credentials, date, funding. You rate credibility 1–5 and list the three strongest reasons. The canonical evaluation reveals what the metadata should have told you. Lateral reading is the most effective filter against misinformation.</p></details><div id="source-eval-shell"></div></section>
+      <section class="view" id="view-practice-stat-lit" aria-labelledby="prac-sl-h1"><h1 class="view-title" id="prac-sl-h1">Spot the Number Trick</h1><p class="view-subtitle">Each claim uses a number in a misleading way. Find the trick.</p><details class="why"><summary>Why this works</summary><p>A real-world claim is shown. Identify the statistical error from a list of eight common error types. Per-error accuracy is tracked so practice concentrates where you are weakest.</p></details><div id="stat-lit-shell"></div></section>
+      <section class="view" id="view-practice-woop" aria-labelledby="prac-woop-h1"><h1 class="view-title" id="prac-woop-h1">Wish to Plan</h1><p class="view-subtitle">Four short boxes: your wish, the best outcome, what is in the way, and your plan for when it shows up.</p><details class="why"><summary>Why this works</summary><p>Wish, Outcome, Obstacle, Plan. Mental contrast applied to any non-research goal. Distinct from the Curiosity Forge's embedded WOOP step (which targets research questions); this one is for life-domain goals.</p></details><div id="woop-drill-shell"></div></section>
+      <section class="view" id="view-practice-question" aria-labelledby="prac-qc-h1"><h1 class="view-title" id="prac-qc-h1">Ask Better Questions</h1><p class="view-subtitle">Write five different kinds of question about one topic.</p><details class="why"><summary>Why this works</summary><p>Enter a topic. Generate five distinct question types about it: factual, causal, comparative, counterfactual, generative. Question-generation is a stronger learning intervention than question-answering; each type forces a different processing depth.</p></details><div id="question-construction-shell"></div></section>
+      <section class="view" id="view-practice-teach" aria-labelledby="prac-t2l-h1"><h1 class="view-title" id="prac-t2l-h1">Teach It</h1><p class="view-subtitle">Explain a topic to someone you pick: a 10-year-old, a friend, an expert. Each one needs a different explanation.</p><details class="why"><summary>Why this works</summary><p>Pick an audience (five-year-old, fifteen-year-old, domain expert, or sceptic) and a concept. Write a teaching script. Different audiences force different decompositions; the union is your representation.</p></details><div id="teach-to-learn-shell"></div></section>
       <section class="view" id="view-practice-affect" aria-labelledby="prac-af-h1"><h1 class="view-title" id="prac-af-h1">Name the feeling</h1><p class="view-subtitle">Put what you feel into words, in five short boxes: one word, a phrase, what caused it, where you feel it in your body, and the thought that came before it. Naming a feeling precisely makes it easier to start work.</p><details class="why"><summary>Why this works</summary><p>Granular affect labelling produces measurable amygdala downregulation via right ventrolateral prefrontal cortex (Lieberman, Hariri).</p></details><div id="affect-label-shell"></div></section>
-      <section class="view" id="view-practice-interoception" aria-labelledby="prac-io-h1"><h1 class="view-title" id="prac-io-h1">Interoception</h1><p class="view-subtitle">Schandry heartbeat-counting task. Choose a window (30s, 45s, or 60s); during it, silently count perceived heartbeats without taking your pulse. Log the count. Repeated measurements over time produce a within-subject consistency signal.</p><div id="interoception-shell"></div></section>
-      <section class="view" id="view-practice-linguistic" aria-labelledby="prac-ld-h1"><h1 class="view-title" id="prac-ld-h1">Linguistic <i>diversity</i></h1><p class="view-subtitle">A common word. Sixty seconds. Produce ten synonyms or near-synonyms. Trains lexical access fluency under time pressure: the bottleneck on writing and articulation.</p><div id="linguistic-diversity-shell"></div></section>
-      <section class="view" id="view-practice-compression" aria-labelledby="prac-gc-h1"><h1 class="view-title" id="prac-gc-h1">Generative <i>compression</i></h1><p class="view-subtitle">A passage arrives. Produce successive compressions at 50%, 25%, 10%, and 5% of the original length, each preserving the core argument. The aggressive end of the ladder is the same primitive that powers your Synthesis Ledger.</p><div id="gen-compression-shell"></div></section>
+      <section class="view" id="view-practice-interoception" aria-labelledby="prac-io-h1"><h1 class="view-title" id="prac-io-h1">Feel Your Heartbeat</h1><p class="view-subtitle">Sit still. When you press start, count your heartbeats without touching your pulse. It trains your sense of what is going on in your body.</p><details class="why"><summary>Why this works</summary><p>Schandry heartbeat-counting task. Choose a window (30s, 45s, or 60s); during it, silently count perceived heartbeats without taking your pulse. Log the count. Repeated measurements over time produce a within-subject consistency signal.</p></details><div id="interoception-shell"></div></section>
+      <section class="view" id="view-practice-linguistic" aria-labelledby="prac-ld-h1"><h1 class="view-title" id="prac-ld-h1">Word Sprint</h1><p class="view-subtitle">One common word, sixty seconds. Write as many words that mean nearly the same as you can.</p><details class="why"><summary>Why this works</summary><p>A common word. Sixty seconds. Produce ten synonyms or near-synonyms. Trains lexical access fluency under time pressure: the bottleneck on writing and articulation.</p></details><div id="linguistic-diversity-shell"></div></section>
+      <section class="view" id="view-practice-compression" aria-labelledby="prac-gc-h1"><h1 class="view-title" id="prac-gc-h1">Shrink It</h1><p class="view-subtitle">Rewrite a passage shorter and shorter while keeping its main point.</p><details class="why"><summary>Why this works</summary><p>A passage arrives. Produce successive compressions at 50%, 25%, 10%, and 5% of the original length, each preserving the core argument. The aggressive end of the ladder is the same primitive that powers your Synthesis Ledger.</p></details><div id="gen-compression-shell"></div></section>
 
       <section class="view" id="view-ultradian" aria-labelledby="ultradian-h1">
         <h1 class="view-title" id="ultradian-h1">90-minute <i>rhythm</i></h1>
@@ -1296,59 +1309,44 @@ p, .narrative{ text-wrap:pretty; }
       </section>
 
       <section class="view" id="view-welcome" aria-labelledby="welcome-h1">
-        <h1 class="view-title" id="welcome-h1">Flow <i>guide</i></h1>
-        <p class="view-subtitle">How the app works, on one screen.</p>
+        <h1 class="view-title" id="welcome-h1">How it works</h1>
+        <p class="view-subtitle">The whole app in four steps.</p>
         <div class="card primary">
-          <div class="rec-label">Central design principle</div>
-          <h2 class="rec-title">The <i>closed loop</i></h2>
-          <p class="rec-body">Every interaction begins with state, not content. The system takes neurological and affective state as input, applies an intervention calibrated to that state, captures the output, and recalibrates. There are no open ends. If a feature does not feed back into the loop, it does not belong.</p>
-          <div class="loop-diagram">
-            <div class="loop-cell"><div class="loop-cell-k">State</div><div class="loop-cell-v">Working memory, arousal, valence, motivation, circadian phase</div></div>
-            <div class="loop-cell"><div class="loop-cell-k">Intervention</div><div class="loop-cell-v">Calibrated problem, protocol, or structured exploration</div></div>
-            <div class="loop-cell"><div class="loop-cell-k">Output</div><div class="loop-cell-v">Attempts, synthesis, rating: the encoding signal</div></div>
-            <div class="loop-cell"><div class="loop-cell-k">Recalibration</div><div class="loop-cell-v">Difficulty tier updates; next problem selection shifts</div></div>
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="rec-title" style="font-size: 22px;">The seven phases</h2>
-          <p class="rec-body" style="margin-bottom: 8px;">Every learning session follows the Productive Failure sequence (Kapur). Generation before instruction produces deeper, more transferable understanding than instructed-first delivery: even when attempts are entirely wrong. Transfer effect g ≈ 0.36, rising to 0.58 at high design fidelity.</p>
-          <ol class="phase-list">
-            <li><b>Encounter.</b> The concept arrives as narrative meaning. No notation yet: the symbol is recruited only after the structure is felt.</li>
-            <li><b>Generative Attempt.</b> Minimum three attempts before any instruction. Three Socratic hints escalate from open question to explicit answer.</li>
-            <li><b>Comparison.</b> Your attempts placed beside the canonical worked solution. The contrast is where encoding happens.</li>
-            <li><b>Formalisation.</b> Notation or code introduced as relief: precise language for something already understood.</li>
-            <li><b>Variant Challenge.</b> Different surface, same deep structure. Forces structure-mapping (Gentner) rather than surface memorisation.</li>
-            <li><b>Synthesis.</b> Describe, connect, compress. Three fields. Output here becomes part of your compression library.</li>
-            <li><b>Resolution.</b> Too hard / Just right / Too easy. The rating updates the difficulty tier for this concept; the next problem is selected accordingly.</li>
+          <div class="rec-label">The loop</div>
+          <h2 class="rec-title">Check in, do one thing, rate it, repeat</h2>
+          <ol class="lsn-list" style="font-size:16px;line-height:1.6">
+            <li><b>Check in.</b> Four quick questions about your focus, energy, mood and why you are here.</li>
+            <li><b>Do one thing.</b> The app picks a study session, a short drill, or rest, based on your answers.</li>
+            <li><b>Rate it.</b> Too hard, just right, or too easy. Next time adjusts to that.</li>
+            <li><b>Come back.</b> Topics return just before you would forget them.</li>
           </ol>
-          <p class="rec-mech">The seven phases are one loop, not seven practices. Skipping any of them collapses the encoding signal. The hardest discipline is S1: attempting before being instructed, especially when the instinct is to read first.</p>
         </div>
         <div class="card">
-          <h2 class="rec-title" style="font-size: 22px;">Why this fits phasic-dominant cognition</h2>
-          <p class="rec-body">One influential model (Sagvolden et al. 2005) proposes that ADHD involves low tonic and comparatively strong phasic dopamine signalling. It is a hypothesis, not settled fact, but it motivates these design choices:</p>
-          <ul style="padding-left: 20px; color: var(--text); font-size: 14px; line-height: 1.65; margin-bottom: 8px;">
-            <li>Challenge sits at the edge of capability: novelty plus precise difficulty produces phasic bursts that cut through low tonic dopamine.</li>
-            <li>State diagnostic externalises the prefrontal monitoring that working memory cannot reliably hold.</li>
-            <li>Hyperfocus is treated as the flow state, not a bug. Sessions are designed to invite it, not interrupt it.</li>
-            <li>Variable difficulty by rating creates desirable difficulty (Bjork) within the ~85% retrieval-success band (Wilson et al. 2019).</li>
-            <li>Curiosity Forge converts novelty-lock into structured exploration with DMN-primable question syntax.</li>
+          <div class="rec-label">A study session</div>
+          <h2 class="rec-title">Seven short steps, one screen each</h2>
+          <ol class="lsn-list" style="font-size:16px;line-height:1.6">
+            <li><b>Meet the idea</b> in plain words, with an everyday example.</li>
+            <li><b>Try it yourself</b> before you see the answer. One try is enough; hints are there if you need them.</li>
+            <li><b>Compare</b> your try with the answer.</li>
+            <li><b>See the official version</b>: the formula or code, now that the idea makes sense.</li>
+            <li><b>Try a twist</b>: same idea, new costume.</li>
+            <li><b>Sum it up</b> in a few lines of your own.</li>
+            <li><b>Rate it</b>, and the app plans your next review.</li>
+          </ol>
+          <details class="why"><summary>Why this works</summary><p>Trying before being taught (productive failure, Kapur) leads to deeper, more flexible understanding than being taught first, even when the tries are wrong. Seeing the same idea in a new setting (Gentner) helps you recognise it anywhere. Summing up in your own words and spaced review make it last.</p></details>
+        </div>
+        <div class="card">
+          <div class="rec-label">Where things are</div>
+          <ul class="lsn-list" style="font-size:16px;line-height:1.6">
+            <li><b>Today:</b> your check-in and next step.</li>
+            <li><b>Learn:</b> your topics and when each is due.</li>
+            <li><b>Practice:</b> three short drills picked for today.</li>
+            <li><b>Calm:</b> three minutes to settle, or twenty to rest.</li>
+            <li><b>Progress:</b> how you are doing, and one suggestion.</li>
+            <li><b>More tools:</b> extras like the hidden links map and journals.</li>
           </ul>
         </div>
-        <div class="card gold">
-          <div class="rec-label">Quick start</div>
-          <h2 class="rec-title">Run the <i>loop</i></h2>
-          <ol style="padding-left: 20px; color: var(--text); font-size: 14px; line-height: 1.7; margin-bottom: 14px;">
-            <li>Tap Today: run the state check-in (≈30s, five inputs).</li>
-            <li>Today surfaces a calibrated recommendation with mechanism cited.</li>
-            <li>Begin a session: pass through all seven phases.</li>
-            <li>Rate at S6. Difficulty tier for that concept updates. Next problem differs.</li>
-            <li>If a rabbit hole is pulling, take it to the Curiosity Forge instead.</li>
-          </ol>
-          <div class="btn-row">
-            <button class="btn btn-primary" type="button" data-route="diagnostic">Run state check-in</button>
-            <button class="btn" type="button" data-route="today">Back to Today</button>
-          </div>
-        </div>
+        <div class="btn-row"><button class="btn btn-primary" type="button" onclick="window.AMOpenFlow&&window.AMOpenFlow()">Check in now</button></div>
       </section>
 
     </main>
@@ -1627,7 +1625,7 @@ p, .narrative{ text-wrap:pretty; }
     'session': 'Active session',
     'paused-resume': 'Resume paused session',
     'forge': 'Curiosity Forge',
-    'welcome': 'Flow guide',
+    'welcome': 'How it works',
     'library': 'Concept library',
     'graph': 'Knowledge graph',
     'ledger': 'Synthesis ledger',
@@ -1850,12 +1848,12 @@ p, .narrative{ text-wrap:pretty; }
     if (!last) {
       var html = '';
       
-      html += '<h2 class="rec-title">Begin with <i>state</i></h2>';
-      html += '<p class="rec-body">You haven\'t checked in yet. It takes about 90 seconds, and it lets the app suggest a session that fits how you feel today instead of guessing.</p>';
-      html += '<details class="why"><summary>Why start here</summary><p>phasic-dominant dopamine architecture demands precise challenge calibration. The check-in indexes working-memory availability, arousal, valence, motivational orientation, and circadian phase: the five variables that determine which intervention class will encode rather than slip off the surface.</p></details>';
+      html += '<h2 class="rec-title">Start with a check-in</h2>';
+      html += '<p class="rec-body">You haven\'t checked in yet. It takes about 30 seconds, and it lets the app suggest a session that fits how you feel today instead of guessing.</p>';
+      html += '<details class="why"><summary>Why start here</summary><p>An ADHD brain works best when the challenge fits the moment: too easy and it drifts, too hard and it shuts down. Your focus, energy and mood change a lot from day to day, so the app asks first.</p></details>';
       html += '<div class="btn-row">';
-      html += '<button class="btn btn-primary" type="button" data-route="diagnostic">Run state check-in</button>';
-      html += '<button class="btn btn-ghost" type="button" data-route="welcome">Read the flow guide</button>';
+      html += '<button class="btn btn-primary" type="button" data-route="diagnostic">Check in</button>';
+      html += '<button class="btn btn-ghost" type="button" data-route="welcome">How it works</button>';
       html += '</div>';
       rec.innerHTML = html;
       return;
@@ -2317,30 +2315,31 @@ p, .narrative{ text-wrap:pretty; }
   var PHASE_TOTAL = 7;
 
   var CONCEPT_META = {
-    'recursion':              { name: 'Recursion',              domain: 'Python', shortDomain: 'CS',        color: '#aab6f0', x: 130, y: 110 },
-    'closures':               { name: 'Closures',               domain: 'Python', shortDomain: 'CS',        color: '#aab6f0', x: 195, y: 80  },
-    'higher-order-functions': { name: 'Higher-order functions', domain: 'Python', shortDomain: 'CS',        color: '#aab6f0', x: 215, y: 160 },
-    'induction':              { name: 'Mathematical induction', domain: 'Mathematics', shortDomain: 'Math', color: '#d8a48f', x: 440, y: 100 },
-    'symmetry':               { name: 'Symmetry',               domain: 'Physics', shortDomain: 'Phys',     color: '#e3c486', x: 510, y: 220 },
-    'dimensional-analysis':   { name: 'Dimensional analysis',   domain: 'Physics', shortDomain: 'Phys',     color: '#e3c486', x: 530, y: 300 },
-    'bayes':                  { name: 'Bayesian update',        domain: 'Statistics', shortDomain: 'Stats', color: '#9fb5e6', x: 460, y: 380 },
-    'epistemology':           { name: 'Epistemology',           domain: 'Philosophy', shortDomain: 'Phil',  color: '#eaa39d', x: 170, y: 400 },
-    'predictive-processing':  { name: 'Predictive processing',  domain: 'Cognitive Science', shortDomain: 'CogSci', color: '#9fcaa6', x: 80,  y: 230 },
-    'metacognition':          { name: 'Metacognition',          domain: 'Cognitive Science', shortDomain: 'CogSci', color: '#9fcaa6', x: 110, y: 310 }
+    'recursion':              { name: 'Recursion',              domain: 'Python', shortDomain: 'Coding',        color: '#aab6f0', x: 130, y: 110 },
+    'closures':               { name: 'Closures',               domain: 'Python', shortDomain: 'Coding',        color: '#aab6f0', x: 195, y: 80  },
+    'higher-order-functions': { name: 'Higher-order functions', domain: 'Python', shortDomain: 'Coding',        color: '#aab6f0', x: 215, y: 160 },
+    'induction':              { name: 'Mathematical induction', domain: 'Mathematics', shortDomain: 'Maths', color: '#d8a48f', x: 440, y: 100 },
+    'symmetry':               { name: 'Symmetry',               domain: 'Physics', shortDomain: 'Physics',     color: '#e3c486', x: 510, y: 220 },
+    'dimensional-analysis':   { name: 'Dimensional analysis',   domain: 'Physics', shortDomain: 'Physics',     color: '#e3c486', x: 530, y: 300 },
+    'bayes':                  { name: 'Bayesian update',        domain: 'Statistics', shortDomain: 'Statistics', color: '#9fb5e6', x: 460, y: 380 },
+    'epistemology':           { name: 'Epistemology',           domain: 'Philosophy', shortDomain: 'Philosophy',  color: '#eaa39d', x: 170, y: 400 },
+    'predictive-processing':  { name: 'Predictive processing',  domain: 'Cognitive Science', shortDomain: 'Brain science', color: '#9fcaa6', x: 80,  y: 230 },
+    'metacognition':          { name: 'Metacognition',          domain: 'Cognitive Science', shortDomain: 'Brain science', color: '#9fcaa6', x: 110, y: 310 }
   };
 
+  var CONCEPT_PLAIN = {"recursion": "Solving a big problem by handing a smaller copy of it to yourself.", "closures": "A function that carries a backpack of remembered values.", "higher-order-functions": "Handing a job to a function, not just a value.", "induction": "The domino proof: show it for one, show each one knocks the next.", "symmetry": "When something looks the same after you turn or flip it, and the free answers that gives you.", "dimensional-analysis": "Checking units to guess the shape of an answer.", "bayes": "Updating a guess when a new clue arrives.", "epistemology": "What it means to really know something.", "predictive-processing": "Your brain as a guessing machine.", "metacognition": "Thinking about your own thinking, like how sure you should be."};
   var KG_EDGES = [
-    { a: 'recursion', b: 'induction', label: 'self-similar decomposition + base case' },
-    { a: 'recursion', b: 'closures', label: 'recursive functions close over their environment' },
-    { a: 'closures', b: 'higher-order-functions', label: 'lexical scope vs functions as values' },
-    { a: 'induction', b: 'symmetry', label: 'inductive step uses structural invariance' },
-    { a: 'symmetry', b: 'dimensional-analysis', label: 'units as equivalence classes under rescaling' },
-    { a: 'symmetry', b: 'epistemology', label: 'invariance across justification frames' },
-    { a: 'bayes', b: 'predictive-processing', label: 'Bayesian brain hypothesis' },
-    { a: 'bayes', b: 'metacognition', label: 'calibrated belief updating = metacognition' },
-    { a: 'predictive-processing', b: 'metacognition', label: 'monitoring prediction error' },
-    { a: 'metacognition', b: 'epistemology', label: 'justified belief about one\u2019s own beliefs' },
-    { a: 'higher-order-functions', b: 'predictive-processing', label: 'priors as functions over expectations' }
+    { a: 'recursion', b: 'induction', label: 'both shrink a problem until it is easy' },
+    { a: 'recursion', b: 'closures', label: 'both carry their own notes with them' },
+    { a: 'closures', b: 'higher-order-functions', label: 'actions you can pass around' },
+    { a: 'induction', b: 'symmetry', label: 'what stays the same as you move' },
+    { a: 'symmetry', b: 'dimensional-analysis', label: 'answers without the maths' },
+    { a: 'symmetry', b: 'epistemology', label: 'real means it survives a change of view' },
+    { a: 'bayes', b: 'predictive-processing', label: 'the brain as a guessing machine' },
+    { a: 'bayes', b: 'metacognition', label: 'how sure should you be?' },
+    { a: 'predictive-processing', b: 'metacognition', label: 'a confidence dial' },
+    { a: 'metacognition', b: 'epistemology', label: 'checking your own thinking' },
+    { a: 'higher-order-functions', b: 'predictive-processing', label: 'context in, expectation out' }
   ];
 
   var PROBLEMS = [
@@ -2571,15 +2570,12 @@ p, .narrative{ text-wrap:pretty; }
   ];
 
   var FORGE_POOL = [
-    'The binding problem in consciousness', 'Global workspace theory vs IIT predictions', 'Integrated information theory measurements',
-    'Predictive processing and active inference', 'The hard problem after Chalmers', 'Free energy principle as a unifier',
-    'Quantum cognition models', 'Jungian collective unconscious empirics', 'Mirror neurons reconsidered',
-    'Attention schema theory', 'Neural correlates of consciousness updates', 'Default mode network and self-model',
-    'Phenomenal binding without GWT', 'ADHD as predictive coding failure', 'Higher-order theories of consciousness',
-    'Buddhist phenomenology and 4E cognition', 'Information geometry of phenomenal space', 'Markov blankets and selfhood',
-    'Synaesthesia as window on integration', 'Topology of subjective time', 'Conscious AI: necessary conditions',
-    'Bayesian brain and prior priors', 'Anil Seth controlled hallucination', 'Tononi Phi critique and alternatives',
-    'Mary the colour scientist revisited'
+    'Why do we dream?', 'Can an AI be conscious?', 'Why does time fly when you are having fun?',
+    'Why is it so hard to start boring tasks?', 'How do habits form?', 'Why do some songs get stuck in your head?',
+    'Is colour the same for everyone?', 'Why do we forget most of what we read?', 'What is the self made of?',
+    'How does the brain predict what happens next?', 'Why do we procrastinate?', 'How do animals sense the world differently?',
+    'What makes an idea go viral?', 'Why do we find patterns in random things?', 'How does memory change each time we remember?',
+    'What would it take to learn anything faster?'
   ];
 
   function seedConcepts() {
@@ -3226,7 +3222,7 @@ p, .narrative{ text-wrap:pretty; }
     html += '<h3 class="rec-title" style="font-size: 22px;">Log <i>sleep</i></h3>';
     html += '<div class="field"><div class="field-label"><span class="field-label-text">Bedtime</span></div><input type="time" id="sleep-bedtime"></div>';
     html += '<div class="field"><div class="field-label"><span class="field-label-text">Wake time</span></div><input type="time" id="sleep-waketime"></div>';
-    html += '<div class="field"><div class="field-label"><span class="field-label-text">Subjective quality (1\u20135)</span></div><div class="chip-group">';
+    html += '<div class="field"><div class="field-label"><span class="field-label-text">How well did you sleep? (1 to 5)</span></div><div class="chip-group">';
     var q;
     for (q = 1; q <= 5; q++) {
       var sel = (sleepQualitySelected === q);
@@ -3796,6 +3792,7 @@ p, .narrative{ text-wrap:pretty; }
     html += `<div class="card concept-card" style="border:1px solid color-mix(in srgb, ${escapeHtml(meta.color)} 40%, transparent);">`;
     html += `<div class="rec-label">${escapeHtml(meta.shortDomain)} &middot; level ${c.difficultyTier} &middot; ${totalSess} session${(totalSess === 1 ? '' : 's')}</div>`;
     html += `<h3 class="rec-title" style="font-size: 22px;">${escapeHtml(meta.name)}</h3>`;
+    if (CONCEPT_PLAIN[conceptId]) html += `<p class="rec-body" style="margin:2px 0 10px;">${escapeHtml(CONCEPT_PLAIN[conceptId])}</p>`;
     html += '<div class="concept-stats">';
     html += `<div class="stat-cell"><div class="stat-k">Last session</div><div class="stat-v">${escapeHtml(lastSess)}</div></div>`;
     html += `<div class="stat-cell"><div class="stat-k">Next review</div><div class="stat-v">${escapeHtml(dueText)}</div></div>`;
@@ -3866,9 +3863,9 @@ p, .narrative{ text-wrap:pretty; }
     var html = '';
     html += '<div class="card">';
     html += svg;
-    html += '<p class="rec-mech" style="margin-top: 14px;">Node size scales with completed sessions; outer ring opacity tracks current difficulty tier. Edges encode authored structural analogies across domains.</p>';
+    html += '<p class="rec-body" style="margin-top: 14px;">Bigger dots are topics you have practised more. Lines join topics that work the same way underneath.</p>';
     html += '</div>';
-    html += '<h2 class="section-header">Cross-domain analogies</h2>';
+    html += '<h2 class="section-header">How your topics connect</h2>';
     html += '<div class="card">';
     var ei;
     for (ei = 0; ei < KG_EDGES.length; ei++) {
@@ -3878,7 +3875,7 @@ p, .narrative{ text-wrap:pretty; }
       if (!ma2 || !mb2) continue;
       html += '<div class="edge-row">';
       html += `<span class="edge-end" style="color: ${escapeHtml(ma2.color)};">${escapeHtml(ma2.name)}</span>`;
-      html += '<span class="edge-arrow">\u2194</span>';
+      html += '<span class="edge-arrow">and</span>';
       html += `<span class="edge-end" style="color: ${escapeHtml(mb2.color)};">${escapeHtml(mb2.name)}</span>`;
       html += `<div class="edge-label">${escapeHtml(ee.label)}</div>`;
       html += '</div>';
@@ -3928,7 +3925,7 @@ p, .narrative{ text-wrap:pretty; }
     }
     var ids = Object.keys(groups);
     if (ids.length === 0) {
-      shell.innerHTML = `<div class="card"><p class="rec-body">${(ledgerSearchQuery ? 'No syntheses match "' + escapeHtml(ledgerSearchQuery) + '".' : 'No syntheses captured yet. Complete S5 in a session to begin the compression library.')}</p></div>`;
+      shell.innerHTML = `<div class="card"><p class="rec-body">${(ledgerSearchQuery ? 'No syntheses match "' + escapeHtml(ledgerSearchQuery) + '".' : 'Nothing here yet. Your summaries from the end of each study session will collect here.')}</p></div>`;
       return;
     }
     ids.sort(function (a, b) {
@@ -4116,7 +4113,7 @@ p, .narrative{ text-wrap:pretty; }
     html += '<div class="rec-label">Problem</div>';
     html += `<h3 class="rec-title" style="font-size: 18px;">${escapeHtml(f.q)}</h3>`;
     html += `<p class="field-help">Answer in <strong>${escapeHtml(f.units)}</strong>.</p>`;
-    html += '<div class="field"><div class="field-label"><span class="field-label-text">Assumption chain</span></div><textarea class="attempt-input" id="fermi-assumptions"></textarea></div>';
+    html += '<div class="field"><div class="field-label"><span class="field-label-text">Your small guesses (one per line)</span></div><textarea class="attempt-input" id="fermi-assumptions"></textarea></div>';
     html += '<div class="field"><div class="field-label"><span class="field-label-text">Final estimate</span></div><input type="number" id="fermi-estimate" step="any"></div>';
     html += '<div class="btn-row"><button class="btn btn-primary" type="button" data-action="fermi-submit">Submit</button><button class="btn btn-ghost" type="button" data-action="fermi-skip">Different</button></div>';
     html += '<div id="fermi-feedback"></div></div>';
@@ -4186,7 +4183,7 @@ p, .narrative{ text-wrap:pretty; }
     for (i = 0; i < log.length; i++) if (log[i].hit) hits++;
     var hitRate = log.length > 0 ? (hits / log.length) * 100 : null;
     var rateCol = (hitRate === null) ? 'var(--muted)' : (Math.abs(hitRate - 90) <= 5 ? 'var(--teal)' : 'var(--gold)');
-    var html = '<div class="card"><div class="rec-label">Lifetime calibration</div>';
+    var html = '<div class="card"><div class="rec-label">Your score so far</div>';
     if (hitRate === null) html += '<h3 class="rec-title" style="font-size: 18px;">No attempts</h3>';
     else html += `<h3 class="rec-title" style="font-size: 18px; color: ${rateCol};">${hitRate.toFixed(1)}% (${hits}/${log.length})</h3>`;
     html += '</div><div class="card">';
@@ -4998,9 +4995,9 @@ p, .narrative{ text-wrap:pretty; }
       html += '</div>';
     } else {
       html += '<div class="card flow-status-card flow-status-off">';
-      html += '<div class="rec-label">Off cycle</div>';
-      html += '<h3 class="rec-title" style="font-size: 18px;">No active block</h3>';
-      html += `<p class="rec-body">Start a ${blockDuration}-minute block. FAB will hide for the duration if the configurable setting below is on.</p>`;
+      html += '<div class="rec-label">Not running</div>';
+      html += '<h3 class="rec-title" style="font-size: 18px;">Ready when you are</h3>';
+      html += `<p class="rec-body">Work for ${blockDuration} minutes, then take a 20-minute break. The app will tell you when.</p>`;
       // Check if a recently-ended block has no recovery yet
       var arr = state.flow.ultradian || [];
       var lastEnded = null;
@@ -5025,13 +5022,13 @@ p, .narrative{ text-wrap:pretty; }
     html += `<button type="button" class="chip ${(blockDuration === 90 ? 'selected' : '')}" data-action="ultradian-set-duration" data-value="90">90 minutes</button>`;
     html += `<button type="button" class="chip ${(blockDuration === 120 ? 'selected' : '')}" data-action="ultradian-set-duration" data-value="120">120 minutes</button>`;
     html += '</div>';
-    html += '<p class="field-help">90 is the canonical BRAC duration; 120 suits a flatter phasic profile or longer-form analytical work.</p>';
+    html += '<p class="field-help">90 minutes suits most people. Try 120 for long, deep tasks.</p>';
     html += '</div>';
-    html += '<div class="field"><div class="field-label"><span class="field-label-text">Hide FAB during active block</span></div>';
+    html += '<div class="field"><div class="field-label"><span class="field-label-text">Hide extra buttons while working</span></div>';
     html += '<div class="chip-group">';
     html += `<button type="button" class="chip ${(settings.hideFabDuringBlock ? 'selected' : '')}" data-action="ultradian-toggle-fab">${(settings.hideFabDuringBlock ? 'On' : 'Off')}</button>`;
     html += '</div>';
-    html += '<p class="field-help">When on, removes the quick-start FAB during a block to preserve single-task surface.</p>';
+    html += '<p class="field-help">Fewer things on screen, fewer distractions.</p>';
     html += '</div>';
     html += '</div>';
 
@@ -5109,12 +5106,12 @@ p, .narrative{ text-wrap:pretty; }
     var html = '';
     if (!nsdrRunning) {
       html += '<div class="card">';
-      html += '<div class="rec-label">20-minute guided NSDR &middot; five stages</div>';
-      html += '<h3 class="rec-title" style="font-size: 22px;">Non-sleep <i>deep rest</i></h3>';
-      html += '<p class="rec-body">A 20-minute guided protocol of five stages: body settling, breath observation, body scan, open awareness, gentle return. Lie down if possible. Eyes closed once started. An optional 200 Hz background tone is available.</p>';
+      html += '<div class="rec-label">20 minutes &middot; five parts</div>';
+      html += '<h3 class="rec-title" style="font-size: 22px;">Deep rest, without sleeping</h3>';
+      html += '<p class="rec-body">A calm voice guides you through five parts: settle your body, notice your breath, relax each part of your body, let your mind drift, then come back slowly. Lie down if you can and close your eyes once it starts. You can add a soft background hum.</p>';
       html += '<p class="rec-mech">Mechanism: Kjaer et al. (2002) reported ~65% increase in striatal dopamine release during yoga nidra in a small sample (n=8), which is suggestive but not established: the dopamine claim should be held lightly. Better-supported benefits: parasympathetic shift (reduced sympathetic dominance), reduced cortisol, and post-session memory consolidation. NSDR sits between deep rest and sleep; for many ADHD-architecture phenotypes it is a more reliable recovery tool than attempting to nap.</p>';
       html += '<div class="btn-row">';
-      html += '<button class="btn btn-primary" type="button" data-action="nsdr-start">Start NSDR</button>';
+      html += '<button class="btn btn-primary" type="button" data-action="nsdr-start">Start guided rest</button>';
       html += `<button class="btn" type="button" data-action="nsdr-toggle-tone">${(nsdrToneEnabled ? 'Background tone: on' : 'Background tone: off')}</button>`;
       html += '</div>';
       html += '</div>';
@@ -6191,10 +6188,10 @@ p, .narrative{ text-wrap:pretty; }
       <div id="forge-step">Structure-Mapping Forge</div>
       <div id="forge-phase-title">Map the deep structure</div>
     </div>
-    <div id="forge-score">systematicity<br><b id="forge-sys">n/a</b></div>
+    <div id="forge-score">deep matches<br><b id="forge-sys">none yet</b></div>
   </div>
   <div id="forge-hint"></div>
-  <button id="forge-close" type="button">Exit forge</button>
+  <button id="forge-close" type="button">Close</button>
   <div id="forge-panel"><div class="forge-card" id="forge-card"></div></div>
 </div>
 
@@ -6637,15 +6634,15 @@ p, .narrative{ text-wrap:pretty; }
   //  FLOW STEPS
   // ============================================================
   function goEncounter(){
-    STEP=0; setStep('01: Encounter','What an analogy actually is');
+    STEP=0; setStep('Step 1 of 6','What makes an analogy good');
     showPanel(
-      '<div class="eyebrow">Structure-Mapping Forge: Encounter</div>'+
-      '<h2>Analogy is a mapping of <i>relations</i>, not features</h2>'+
-      '<p>When you say an atom is <i>like</i> a solar system, the force of the analogy is not that both are round, or bright, or old. It is that the <b>system of relations</b> carries over: something central attracts something peripheral, the peripheral thing revolves, and the attraction <i>causes</i> the orbit. Swap sun→nucleus and planet→electron and every one of those relations still holds, which is why the analogy lets you <b>predict</b>.</p>'+
-      '<p>Gentner\u2019s structure-mapping theory calls this the <b>systematicity principle</b>: a good mapping preserves connected systems of relations, especially higher-order relations like causation, and ignores surface attributes, however vivid. "The sun is hot" is true and useless. It licenses no inference about the electron.</p>'+
-      '<p class="mech">This is the cut that separates good reasoning from pattern-matching: what a surface says versus whether its relational structure is load-bearing. Here you train that discrimination as a reflex, in a visual-spatial channel your verbal drills never touch.</p>'+
-      '<p>You get two structures. Map them yourself, before any instruction. You will be tempted by the surface. Good: the pull is the lesson.</p>'+
-      '<button class="forge-btn" id="fx-go">Enter the first mapping</button>'
+      '<div class="eyebrow">Mapping Forge</div>'+
+      '<h2>Good analogies copy how things work, not how they look</h2>'+
+      '<p>People compare an atom to a solar system. Not because both are round. Because the same thing happens in both: something in the middle <b>pulls</b>, and something smaller <b>goes around</b> it. That shared "how it works" is what makes the comparison useful.</p>'+
+      '<p>The looks (hot, yellow, big) don\u2019t carry over. The links between things (pulls, goes around, causes) do. Scientists call this matching the <b>structure</b>.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech">This is the cut that separates good reasoning from pattern-matching: what a surface says versus whether its relational structure is load-bearing. Here you train that discrimination as a reflex, in a visual-spatial channel your verbal drills never touch.</p></details>'+
+      '<p>You\u2019ll see two pictures. Match the parts yourself, before any explanation. The look-alike pairs will tempt you. That pull is exactly what you\u2019re learning to notice.</p>'+
+      '<button class="forge-btn" id="fx-go">Start</button>'
     );
     bindBtn('fx-go', function(){ hidePanel(); startObjPhase(); });
   }
@@ -6681,31 +6678,31 @@ p, .narrative{ text-wrap:pretty; }
   }
 
   function goReview(){
-    STEP=3; setStep('04: Instruction','Anchored to what you just did');
+    STEP=3; setStep('Step 3 of 6','How you did');
     var denom=scoreRel+scoreHi+surfaceHits+inconsistent;
     var sys=denom?Math.round(100*(scoreRel+scoreHi)/denom):0;
     var trapLine = surfaceHits>0
-      ? 'You reached for the <i>hot, yellow</i> attribute '+surfaceHits+' time'+(surfaceHits>1?'s':'')+'. That is the seduction structure-mapping is built to resist: the most salient feature is the least analogically useful.'
-      : 'You never once reached for the <i>hot, yellow</i> attribute. That restraint is the whole skill: you let salience go and tracked structure instead.';
+      ? 'You picked the look-alike (<b>hot, yellow</b>) '+surfaceHits+' time'+(surfaceHits>1?'s':'')+'. Totally normal: the most eye-catching feature is usually the least useful one.'
+      : 'You never went for the look-alike (<b>hot, yellow</b>). That is the whole skill: ignoring what stands out and following how it works.'
     var hiLine = scoreHi>0
-      ? 'And you caught the <b>higher-order</b> relation: <span style="color:#e3c486">attraction ⇒ orbit</span> mapping to the same causal structure in the atom. That is the map that actually transfers prediction: it is why Rutherford could reason about electrons at all.'
-      : 'You mapped the first-order relations but the <b>higher-order</b> one: the causal link <span style="color:#e3c486">attraction ⇒ orbit</span>, is where the real inferential power lives. Next round, hunt the 2° badge first.';
+      ? 'You also caught the big one: <b>the pull causes the orbit</b>. That cause-and-effect link is what lets an analogy predict new things.'
+      : 'You matched the simple links. The big one is cause and effect: <b>the pull causes the orbit</b>. Next round, look for that first.';
     showPanel(
-      '<div class="eyebrow">Instruction: systematicity = '+sys+'%</div>'+
-      '<h2>You mapped a <i>system</i>, not a resemblance</h2>'+
+      '<div class="eyebrow">Deep matches: '+sys+'%</div>'+
+      '<h2>You matched how it works, not how it looks</h2>'+
       '<p>'+trapLine+'</p>'+
       '<p>'+hiLine+'</p>'+
-      '<p class="mech">Mechanism: analogical transfer is predicted by the depth of relational overlap, not attribute overlap (Gentner &amp; Markman, 1997). Novices map on surface; experts map on structure. The Forge is a discrimination trainer: every rose flash is a suppressed surface pull, every gold burst a reinforced structural one. Productive failure applies: mapping before this instruction encodes the principle harder than reading it first would.</p>'+
-      '<button class="forge-btn" id="fx-form">See the formal skeleton</button>'
+      '<details class="why"><summary>Why this works</summary><p class="mech">Mechanism: analogical transfer is predicted by the depth of relational overlap, not attribute overlap (Gentner &amp; Markman, 1997). Novices map on surface; experts map on structure. The Forge is a discrimination trainer: every rose flash is a suppressed surface pull, every gold burst a reinforced structural one. Productive failure applies: mapping before this instruction encodes the principle harder than reading it first would.</p></details>'+
+      '<button class="forge-btn" id="fx-form">Next: the official way to write it</button>'
     );
     bindBtn('fx-form', goFormalise);
   }
 
   function goFormalise(){
-    setStep('04: Formalisation','Notation as relief');
+    setStep('Step 4 of 6','The official way to write it');
     showPanel(
       '<div class="eyebrow">Formalisation</div>'+
-      '<h2>Now the notation: for something you already feel</h2>'+
+      '<h2>The official way to write it</h2><p>You already get the idea. This is just how researchers write it down. Skim it.</p>'+
       '<p>Represent objects as arguments and relations as predicates. The mapping is a function m from base objects to target objects that <b>preserves predicate structure</b>:</p>'+
       '<div class="formula">ATTRACTS(sun, planet) &nbsp;⟼&nbsp; ATTRACTS( m(sun), m(planet) ) = ATTRACTS(nucleus, electron)<br><br>'+
       'Systematicity: prefer m that preserves<br>&nbsp;&nbsp;CAUSE[ ATTRACTS(a,b) , REVOLVES(b,a) ]<br>a relation whose arguments are themselves relations: a <b>higher-order</b> predicate.</p>'+
@@ -6719,20 +6716,20 @@ p, .narrative{ text-wrap:pretty; }
     STEP=4; // r-obj (second occurrence)
     // reuse obj phase machinery but FLOW index points to r-obj
     FLOW[4]='r-obj'; FLOW[5]='r-rel';
-    setStep('05, Variant, Objects','Pair the objects');
+    setStep('Step 5 of 6','Same idea, new costume: pair the parts');
   }
 
   function goSynthesis(){
-    STEP=6; setStep('07: Synthesis','Describe, connect, compress');
+    STEP=6; setStep('Step 6 of 6','Lock it in');
     showPanel(
       '<div class="eyebrow">Synthesis</div>'+
-      '<h2>Fuse it: three moves</h2>'+
+      '<h2>Lock it in</h2>'+
       '<p>You mapped water⟷current at the same structural depth as sun⟷atom. Pressure/voltage, resistance, and the higher-order ratio that <i>is</i> Ohm\u2019s law all carried across, because the relational system is shared even though every surface feature differs.</p>'+
-      '<span class="forge-syn-label">Describe: in one sentence, what makes a mapping structural rather than superficial?</span>'+
+      '<span class="forge-syn-label">Explain it: what makes an analogy deep instead of just a look-alike?</span>'+
       '<textarea id="syn1" placeholder="Your words."></textarea>'+
-      '<span class="forge-syn-label">Connect: name one analogy you rely on in your own field. Is it carried by relations or by surface resemblance?</span>'+
+      '<span class="forge-syn-label">Link it: think of a comparison you use often. Does it match how things work, or just how they look?</span>'+
       '<textarea id="syn2" placeholder="Be honest about which of your analogies are load-bearing."></textarea>'+
-      '<span class="forge-syn-label">Compress: the systematicity principle in ≤6 words.</span>'+
+      '<span class="forge-syn-label">One line: the idea in 6 words or fewer.</span>'+
       '<textarea id="syn3" placeholder="Six words."></textarea>'+
       '<button class="forge-btn gold" id="fx-resolve">Seal the session</button>'
     );
@@ -6743,18 +6740,18 @@ p, .narrative{ text-wrap:pretty; }
   }
 
   function goResolution(){
-    STEP=7; setStep('08: Resolution','The anchor');
+    STEP=7; setStep('Done','Nice work');
     var logs=readLog();
     var runs=logs.length;
     burstCenter();
     showPanel(
       '<div class="eyebrow">Resolution: run #'+runs+'</div>'+
-      '<h2>Structure held. <i>Surface fell away.</i></h2>'+
+      '<h2>You looked past the surface</h2>'+
       '<div class="forge-score-badge">'+ (sysEl?sysEl.textContent:'n/a') +'</div>'+
-      '<p>Final-round systematicity. Every gold burst was a reinforced structural map; every rose flash a surface pull you learned to drop. That discrimination, relation over resemblance, is the move any serious cross-domain thinking lives or dies on.</p>'+
-      '<p class="mech">The gold you just saw is reserved: it only fires at genuine structural insight and at this resolution. That scarcity is deliberate: a phasic-dopamine anchor tied to the one thing worth reinforcing, not to mere completion. Your run is logged to your longitudinal Forge dataset.</p>'+
+      '<p>Your final deep-match score. Each gold flash meant you matched how things work; each red flash was a look-alike you learned to skip. That habit is what lets you spot the same idea across different subjects.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech">The gold flash only appears for real insight, not for just finishing, so your brain links the reward to the right thing. Your round is saved to your progress.</p></details>'+
       '<button class="forge-btn" id="fx-again">Run again with a new pair</button>'+
-      '<button class="forge-btn ghost" id="fx-exit">Exit forge</button>'
+      '<button class="forge-btn ghost" id="fx-exit">Close</button>'
     );
     bindBtn('fx-again', function(){ roundIdx=0; resetRound(); STEP=0; hidePanel(); FLOW=['encounter','r-obj','r-rel','review','r-obj','r-rel','synthesis','resolution']; goEncounter(); });
     bindBtn('fx-exit', closeForge);
@@ -6808,10 +6805,10 @@ p, .narrative{ text-wrap:pretty; }
       '<div id="vault-hud" style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none;z-index:2;">'+
         '<div><div id="vault-step" style="font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+VI+';">Constellation Vault</div>'+
         '<div id="vault-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,3vw,26px);color:#f3efe7;margin-top:3px;">Hold the sky</div></div>'+
-        '<div id="vault-score" style="font-family:ui-monospace,monospace;font-size:13px;color:#a29e94;text-align:right;line-height:1.5;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">span <b id="vault-span" style="color:'+GO+';font-size:16px;">3</b><br><span id="vault-acc">n/a</span></div>'+
+        '<div id="vault-score" style="font-family:ui-monospace,monospace;font-size:13px;color:#a29e94;text-align:right;line-height:1.5;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">stars <b id="vault-span" style="color:'+GO+';font-size:16px;">3</b><br><span id="vault-acc">no score yet</span></div>'+
       '</div>'+
       '<div id="vault-hint" style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;max-width:min(720px,92vw);text-align:center;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#e0dbd1;background:rgba(25,26,24,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:12px 18px;backdrop-filter:blur(12px);"></div>'+
-      '<button id="vault-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Exit vault</button>'+
+      '<button id="vault-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(25,26,24,0.55);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button>'+
       '<div id="vault-panel" style="position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:24px;"><div class="forge-card" id="vault-card"></div></div>';
     document.body.appendChild(d);
   }
@@ -6891,7 +6888,7 @@ p, .narrative{ text-wrap:pretty; }
   function startRound(){
     hidePanel(); genRound(); roundN++;
     phase='show'; phaseT=performance.now();
-    setStep('round '+roundN, lvl.rot ? 'Memorise: you will rebuild it ROTATED 90° ⟳' : 'Memorise the constellation');
+    setStep('round '+roundN, lvl.rot ? 'Remember it. You will rebuild it turned a quarter turn' : 'Remember where the stars are');
     setHint('Hold '+lvl.nodes+' stars'+(lvl.edges?' <b>and their '+lvl.edges+' links</b>':'')+', '+(lvl.expo/1000).toFixed(1)+'s exposure'+(lvl.rot?', <i style="color:'+GO+'">rebuild rotated 90° clockwise</i>':''));
     el('vault-span').textContent=lvl.nodes;
     setTimeout(function(){ if(phase==='show'){ startMask(); } }, lvl.expo);
@@ -6900,13 +6897,13 @@ p, .narrative{ text-wrap:pretty; }
     phase='mask'; phaseT=performance.now();
     maskP=[]; for(var i=0;i<140;i++) maskP.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*9,vy:(Math.random()-0.5)*9,l:1});
     setTimeout(function(){ if(phase==='mask'){ phase='recall'; phaseT=performance.now();
-      setStep('recall','Rebuild it: tap to place stars');
+      setStep('recall','Tap where the stars were');
       setHint('Tap where each star was'+(lvl.rot?' <b>after a 90° clockwise rotation</b>':'')+'. Tap a placed star to remove it. Place all '+lvl.nodes+', then it locks in.');
     } }, 850);
   }
   function toEdgePhase(){
     phase='edges'; edgeSel=-1;
-    setStep('recall, links','Now the relations');
+    setStep('recall','Now tap which stars were linked');
     setHint('Tap two stars to draw a link between them. Recall the <b>'+lvl.edges+'</b> connection'+(lvl.edges>1?'s':'')+'. Links you draw: <span id="ve-count">0</span>/'+lvl.edges);
   }
   function scoreRound(){
@@ -6938,7 +6935,7 @@ p, .narrative{ text-wrap:pretty; }
     lastAcc=acc;
     el('vault-acc').textContent=Math.round(acc*100)+'% acc';
     if (acc>=0.999){ bigBurst(GO); } else if(acc>=0.7){ bigBurst(CY); } else { bigBurst(RO); }
-    setStep('result', acc>=0.999?'Perfect recall':'Truth revealed');
+    setStep('result', acc>=0.999?'Perfect':'Here is where they were');
     setHint((acc>=0.85?'<b style="color:'+GO+'">Escalating.</b> ':'')+(acc<0.5?'<i>Stepping down: edge of capability, not over it.</i> ':'')+
       'Gold rings = truth. Your placements: teal = hit, rose = miss. <button class="forge-btn" id="vx-next" style="display:block;margin:10px auto 0;padding:8px 18px;font-size:13px;">Next round</button>');
     var b=el('vx-next'); if(b) b.onclick=afterFeedback;
@@ -7079,75 +7076,75 @@ p, .narrative{ text-wrap:pretty; }
     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=rgba(p.c,p.l*0.9);ctx.fill(); } }
 
   /* ---------- panels ---------- */
-  function setStep(s,t){ el('vault-step').textContent='Constellation Vault, '+s; el('vault-title').textContent=t; }
+  function setStep(s,t){ el('vault-step').textContent='Constellation Vault \u00b7 '+s; el('vault-title').textContent=t; }
   function setHint(h){ hint.style.display='block'; hint.innerHTML=h; }
   function showPanel(h){ card.innerHTML=h; panel.style.display='flex'; hint.style.display='none'; }
   function hidePanel(){ panel.style.display='none'; }
   function bindBtn(id,fn){ var b=el(id); if(b) b.onclick=fn; }
 
   function goEncounter(){
-    setStep('encounter','The other half of working memory');
+    setStep('Step 1','Memory for shapes and places');
     showPanel(
-      '<div class="eyebrow" style="color:'+VI+'">Constellation Vault: Encounter</div>'+
-      '<h2>Your sketchpad is <i>untrained</i></h2>'+
-      '<p>Working memory is not one thing. Baddeley\u2019s architecture splits it: a <b>phonological loop</b> for verbal-acoustic material, and a <b>visuospatial sketchpad</b> for locations, shapes, and spatial relations: separable systems, doubly dissociated in lesion studies. Every drill in this system so far loads the loop. The sketchpad, the channel your structural intuition actually runs on, has been idle.</p>'+
-      '<p>Here a constellation flashes and dies. You rebuild it from nothing: <b>generation, not recognition</b>: the same asymmetry your whole session loop is built on. Raw span is ~4 items (Cowan), so past four stars the only way through is the expert move: <b>chunking</b>. Stop holding points; hold <i>shapes</i>. A triangle-plus-tail is one object, not five coordinates. Constellations are humanity\u2019s oldest chunking device: that is literally why the sky has bears and hunters in it.</p>'+
-      '<p>Then it escalates: rebuild <b>rotated 90\u00b0</b>: holding the representation while transforming it (Shepard\u2013Metzler: rotation time scales linearly with angle, proof the operation is analog, your <i>projection</i> primitive running live). Then <b>links</b>: recall not just where the stars were but which were bound, relational binding, hippocampal territory.</p>'+
-      '<p class="mech">A staircase keeps you at the edge: \u226585% escalates (stars to exposure to rotation to links), below 50% steps down. Errors mark the calibration point, not failure. The beat is already running: let it carry the floor.</p>'+
-      '<button class="forge-btn" id="vx-go">Open the vault</button>'
+      '<div class="eyebrow" style="color:'+VI+'">Constellation Vault</div>'+
+      '<h2>Train your memory for shapes and places</h2>'+
+      '<p>Your short-term memory has two parts: one for <b>words and sounds</b>, one for <b>shapes and places</b>. Most study only trains the first. This trains the second.</p>'+
+      '<p>A group of stars flashes for a moment, then disappears. Tap where they were. Most people can hold about 4 single points. The trick for more: <b>see a shape</b>, like "a triangle with a tail". One shape is easier to hold than five dots.</p>'+
+      '<p>Later it gets harder: you rebuild the stars <b>turned sideways</b>, then remember which stars were linked.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech">A staircase keeps you at the edge: \u226585% escalates (stars to exposure to rotation to links), below 50% steps down. Errors mark the calibration point, not failure. The beat is already running: let it carry the floor.</p></details>'+
+      '<button class="forge-btn" id="vx-go">Start</button>'
     );
     bindBtn('vx-go', startRound);
   }
   function goInstruction(){
-    setStep('instruction','Anchored to your three rounds');
+    setStep('Tip','A better way to remember');
     var accTxt = lastAcc!=null? Math.round(lastAcc*100)+'%' : 'n/a';
     showPanel(
       '<div class="eyebrow" style="color:'+VI+'">Instruction: last accuracy '+accTxt+'</div>'+
-      '<h2>Stop storing points. Store <i>one shape.</i></h2>'+
-      '<p>If you were holding stars as separate locations, you hit the span wall exactly where Cowan predicts. The fix is representational, not effortful: on exposure, immediately <b>name the gestalt</b>: \u201cflat triangle, one outrider low-left.\u201d One chunk, plus a correction vector. Recall then becomes <i>reconstruction from structure</i>, which is how your memory works everywhere else.</p>'+
-      '<p class="mech">Mechanism: chunking recodes items into a single higher-order object, freeing slots (Miller to Cowan; chess masters recall mid-game boards as ~5 chunks, not 25 pieces, and collapse to novice level on random boards, proving it\u2019s structure, not raw capacity). The grid lines are your anchor frame: boundary-vector coding: position is stored relative to edges, which is how hippocampal place fields do it.</p>'+
-      '<button class="forge-btn" id="vx-c">Continue: use the gestalt</button>'
+      '<h2>Stop remembering dots. Remember one shape.</h2>'+
+      '<p>If you tried to remember each star separately, you probably hit a wall around 4. Instead, the moment the stars appear, name the shape in your head: "flat triangle, one extra star low-left". Then rebuild from the shape.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech">Mechanism: chunking recodes items into a single higher-order object, freeing slots (Miller to Cowan; chess masters recall mid-game boards as ~5 chunks, not 25 pieces, and collapse to novice level on random boards, proving it\u2019s structure, not raw capacity). The grid lines are your anchor frame: boundary-vector coding: position is stored relative to edges, which is how hippocampal place fields do it.</p></details>'+
+      '<button class="forge-btn" id="vx-c">Try it</button>'
     );
     bindBtn('vx-c', startRound);
   }
   function goRotIntro(){
-    setStep('variant','Rotation unlocked');
+    setStep('Harder','Now turn it');
     showPanel(
       '<div class="eyebrow" style="color:'+GO+'">Variant: mental rotation</div>'+
-      '<h2>Now hold it <i>and turn it</i></h2>'+
-      '<p>From here, some rounds demand the constellation rebuilt <b>90\u00b0 clockwise about the screen centre</b>. You cannot do this point-by-point: you must rotate the chunk as a rigid object. This is the sketchpad\u2019s deepest operation: an analog transform on a held representation. Strategy: rotate the <i>named shape</i>, then re-place the outriers relative to it.</p>'+
-      '<p class="mech">Your \u201cflat triangle\u201d becomes a \u201ctall triangle\u201d: the chunk survives the transform; coordinates don\u2019t. That invariance-under-projection is the same move as recognising a structure across domains. Same primitive, different clothes.</p>'+
-      '<button class="forge-btn gold" id="vx-r">Rotate</button>'
+      '<h2>Now hold it and turn it</h2>'+
+      '<p>Some rounds now ask you to rebuild the stars turned a quarter turn clockwise. Turn the whole shape in your head, then place the extra stars around it. Your \u201cflat triangle\u201d becomes a \u201ctall triangle\u201d.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech">Your \u201cflat triangle\u201d becomes a \u201ctall triangle\u201d: the chunk survives the transform; coordinates don\u2019t. That invariance-under-projection is the same move as recognising a structure across domains. Same primitive, different clothes.</p></details>'+
+      '<button class="forge-btn gold" id="vx-r">Got it</button>'
     );
     bindBtn('vx-r', startRound);
   }
   function goSynthesis(){
-    setStep('synthesis','Describe, connect, compress');
+    setStep('Wrap up','Lock it in');
     showPanel(
-      '<div class="eyebrow" style="color:'+VI+'">Synthesis: 8 rounds banked</div>'+
-      '<h2>Seal the block</h2>'+
-      '<p>Current staircase position: <b>'+lvl.nodes+' stars, '+(lvl.expo/1000).toFixed(1)+'s, '+(lvl.rot?'rotation on':'no rotation')+', '+lvl.edges+' links</b>. That point <i>is</i> your measured visuospatial edge: it will move.</p>'+
-      '<span class="forge-syn-label">Describe: what changed in how you held the stars between round 1 and now?</span>'+
+      '<div class="eyebrow" style="color:'+VI+'">8 rounds done</div>'+
+      '<h2>Lock it in</h2>'+
+      '<p>Where you are now: <b>'+lvl.nodes+' stars, '+(lvl.expo/1000).toFixed(1)+'s, '+(lvl.rot?'turned':'not turned')+', '+lvl.edges+' linked</b>. This will move as you practise.</p>'+
+      '<span class="forge-syn-label">Explain it: how did you hold the stars at the start, and how now?</span>'+
       '<textarea id="vs1" placeholder="Points to shapes? Named chunks? Grid anchoring?"></textarea>'+
-      '<span class="forge-syn-label">Connect: where in your own work do you already rotate a structure to test its invariance?</span>'+
+      '<span class="forge-syn-label">Link it: where else do you turn something around in your head to check it?</span>'+
       '<textarea id="vs2" placeholder="Cross-domain mapping as rotation."></textarea>'+
-      '<span class="forge-syn-label">Compress: the chunking move in \u22645 words.</span>'+
+      '<span class="forge-syn-label">One line: the shape trick in 5 words or fewer.</span>'+
       '<textarea id="vs3" placeholder="Five words."></textarea>'+
-      '<button class="forge-btn gold" id="vx-seal">Seal</button>'+
+      '<button class="forge-btn gold" id="vx-seal">Save and finish</button>'+
       '<button class="forge-btn ghost" id="vx-more">Keep running rounds</button>'
     );
     bindBtn('vx-seal', function(){ logSyn(); goResolution(); });
     bindBtn('vx-more', startRound);
   }
   function goResolution(){
-    setStep('resolution','The anchor');
+    setStep('Done','Nice work');
     bigBurst(GO);
     showPanel(
       '<div class="eyebrow" style="color:'+GO+'">Resolution</div>'+
       '<h2>Span held: <span style="color:'+GO+'">'+lvl.nodes+'</span><i> at '+(lvl.expo/1000).toFixed(1)+'s'+(lvl.rot?', rotated':'')+(lvl.edges?', '+lvl.edges+' links':'')+'</i></h2>'+
-      '<p>That configuration is your logged visuospatial baseline. Every future block starts one notch below it and climbs: the staircase remembers so you don\u2019t have to. Sketchpad training transfers narrowly but <i>strategy</i> transfers wide: gestalt-naming and frame-anchoring are yours everywhere now.</p>'+
+      '<p>That is your current level. Next time you start one step below it and climb. The shape trick works everywhere, not just here.</p>'+
       '<button class="forge-btn" id="vx-again">New block</button>'+
-      '<button class="forge-btn ghost" id="vx-exit">Exit vault</button>'
+      '<button class="forge-btn ghost" id="vx-exit">Close</button>'
     );
     bindBtn('vx-again', function(){ roundN=0; startRound(); });
     bindBtn('vx-exit', closeVault);
@@ -7467,7 +7464,7 @@ p, .narrative{ text-wrap:pretty; }
       ctx.strokeStyle='rgba(255,255,255,0.07)';
       ctx.beginPath(); ctx.moveTo(Wp/2,8); ctx.lineTo(Wp/2,Hp-8); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(8,Hp/2); ctx.lineTo(Wp-8,Hp/2); ctx.stroke();
-      for (var i=1;i<=3;i++){ ctx.beginPath(); ctx.ellipse(Wp/2,Hp/2,(Wp/2-10)*i/3,(Hp/2-10)*i/3,0,0,6.2832);
+      for (var i=1;i<=3;i++){ ctx.beginPath(); ctx.ellipse(Wp/2,Hp/2,Math.max(1,(Wp/2-10)*i/3),Math.max(1,(Hp/2-10)*i/3),0,0,6.2832);
         ctx.strokeStyle='rgba(255,255,255,'+(0.06-i*0.012)+')'; ctx.stroke(); }
       // axis captions
       ctx.font='500 9.5px Inter, sans-serif'; ctx.fillStyle='rgba(160,175,200,0.7)';
@@ -7535,10 +7532,10 @@ p, .narrative{ text-wrap:pretty; }
         '<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 22px;pointer-events:none;z-index:2;">'+
           '<div><div id="echo-step" style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+GO+';">Rhythm Echo</div>'+
           '<div id="echo-title" style="font-family:var(--fS);font-weight:600;font-size:clamp(18px,3vw,26px);color:#f6f2ea;margin-top:3px;">Hear it. Become it.</div></div>'+
-          '<div style="font-family:var(--fS);font-size:13px;color:#a29e94;text-align:right;background:rgba(30,28,26,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">seq <b id="echo-len" style="color:'+GO+';font-size:16px;">3</b><br><span id="echo-acc">n/a</span></div>'+
+          '<div style="font-family:var(--fS);font-size:13px;color:#a29e94;text-align:right;background:rgba(30,28,26,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:9px 13px;backdrop-filter:blur(10px);">beats <b id="echo-len" style="color:'+GO+';font-size:16px;">3</b><br><span id="echo-acc">no score yet</span></div>'+
         '</div>'+
         '<div id="echo-hint" style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;max-width:min(680px,92vw);text-align:center;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#e6ddcf;background:rgba(30,28,26,0.65);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:12px 18px;backdrop-filter:blur(12px);"></div>'+
-        '<button id="echo-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(30,28,26,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Exit echo</button>'+
+        '<button id="echo-close" type="button" style="position:absolute;top:18px;right:22px;z-index:4;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(30,28,26,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button>'+
         '<div id="echo-panel" style="position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:24px;"><div class="forge-card" id="echo-card"></div></div>';
       document.body.appendChild(d);
     }
@@ -7577,7 +7574,7 @@ p, .narrative{ text-wrap:pretty; }
     }
     function playPattern(){
       phase='listen'; taps=[];
-      setStep('round '+roundN,'Listen: the sequence plays twice');
+      setStep('round '+roundN,'Listen. It plays twice');
       setHint(lvl.voices===2
         ? 'Two voices: <b style="color:'+CY+'">kick = left half</b>, <b style="color:'+VI+'">hat = right half</b>. It plays twice, then you strike it back.'
         : 'One voice. It plays twice: count-in first. Then the field is yours.');
@@ -7602,7 +7599,7 @@ p, .narrative{ text-wrap:pretty; }
     }
     function startEcho(){
       phase='echo'; taps=[]; t0=performance.now()+2*SLOT; // small runway
-      setStep('round '+roundN, structMode?'Strike ONLY the downbeats':'Now you: strike it back');
+      setStep('round '+roundN, structMode?'Tap only the strong beats':'Your turn: tap it back');
       setHint(structMode
         ? 'Synthesis: reproduce only the events landing on a <b>downbeat</b> (the strong pulse). Compression as performance: skeleton, not surface.'
         : (lvl.voices===2?'Tap <b style="color:'+CY+'">left = kick</b>, <b style="color:'+VI+'">right = hat</b>. Timing is everything.':'Tap anywhere. Match the timing you heard.'));
@@ -7637,7 +7634,7 @@ p, .narrative{ text-wrap:pretty; }
       lastAcc=acc;
       el('echo-acc').textContent=Math.round(acc*100)+'%'+(matched?': ±'+Math.round(errSum/matched)+'ms':'');
       ripples.push({x:W/2,y:H*0.46,r:20,max:340,c:acc>=0.9?GO:acc>=0.6?CY:RO,a:1});
-      setStep('result', acc>=0.9?'Locked in.':'Truth vs. your strikes');
+      setStep('result', acc>=0.9?'Spot on':'Your taps compared with the beat');
       setHint(renderTimeline(expected)+
         '<button class="forge-btn" id="ex-next" style="display:block;margin:12px auto 0;padding:8px 18px;font-size:13px;">Next</button>');
       var b=el('ex-next'); if(b) b.onclick=next;
@@ -7705,29 +7702,29 @@ p, .narrative{ text-wrap:pretty; }
     }
 
     /* ----- panels ----- */
-    function setStep(s,t){ el('echo-step').textContent='Rhythm Echo, '+s; el('echo-title').textContent=t; }
+    function setStep(s,t){ el('echo-step').textContent='Rhythm Echo \u00b7 '+s; el('echo-title').textContent=t; }
     function setHint(h){ el('echo-hint').style.display='block'; el('echo-hint').innerHTML=h; }
     function showPanel(h){ el('echo-card').innerHTML=h; el('echo-panel').style.display='flex'; el('echo-hint').style.display='none'; }
     function hidePanel(){ el('echo-panel').style.display='none'; }
     function goEncounter(){
-      setStep('encounter','The memory that lives in your hands');
+      setStep('Step 1','Memory in your hands');
       showPanel(
-        '<div class="eyebrow" style="color:'+GO+'">Rhythm Echo: Encounter</div>'+
-        '<h2>Procedural memory: <i>no words anywhere</i></h2>'+
-        '<p>Declarative memory knows <i>that</i>; procedural memory knows <i>how</i>: a separate system running on basal ganglia and cerebellum, spared in amnesia (H.M. improved daily at mirror-drawing while never remembering having done it). It is the system your verbal drills cannot reach, and this task speaks to it in its native language: <b>timed action</b>.</p>'+
-        '<p>A pattern plays twice. You strike it back on the field. Learning here happens as <b>motor chunking</b>: the basal ganglia fuse event-sequences into single fluid units, exactly as the sketchpad fused stars into shapes. Higher levels split into two voices, and your timing error in milliseconds is the score: dopamine signals are sensitive to errors in the expected timing of events, so tight timing feedback is a well-matched training signal.</p>'+
-        '<p class="mech">Nothing is written in this task: even synthesis is performed: you will compress a pattern by striking only its structural downbeats. Skeleton, not surface. Same move as the Forge, executed by the body.</p>'+
-        '<button class="forge-btn gold" id="ex-go">Drop the count-in</button>'
+        '<div class="eyebrow" style="color:'+GO+'">Rhythm Echo</div>'+
+        '<h2>Memory you do, not memory you say</h2>'+
+        '<p>Some memory is facts (Paris is in France). Some is <b>doing</b>: riding a bike, typing, a drum beat. That second kind lives in a different part of the brain, and words can\u2019t train it.</p>'+
+        '<p>A rhythm plays twice. Tap it back. The closer your timing, the higher your score. With practice, your brain joins the taps into one smooth move.</p>'+
+        '<details class="why"><summary>Why this works</summary><p class="mech">Nothing is written in this task: even synthesis is performed: you will compress a pattern by striking only its structural downbeats. Skeleton, not surface. Same move as the Forge, executed by the body.</p></details>'+
+        '<button class="forge-btn gold" id="ex-go">Start</button>'
       );
       var b=el('ex-go'); if(b) b.onclick=function(){ hidePanel(); roundN=1; gen(); playPattern(); };
     }
     function goStructIntro(){
-      setStep('synthesis','Compression, performed');
+      setStep('Last round','Only the strong beats');
       showPanel(
-        '<div class="eyebrow" style="color:'+GO+'">Synthesis: non-verbal</div>'+
-        '<h2>Strike only what <i>carries</i> the pattern</h2>'+
-        '<p>Any rhythm has a skeleton, the events on strong pulses, and ornament hanging off it. You will hear one more pattern, then reproduce <b>only the downbeat events</b>. This is the describe-connect-compress cycle executed by the motor system: to extract the skeleton you must have <i>parsed the structure</i>, not memorised the surface. Identical discrimination to relation-vs-attribute in the Forge: proof the move is domain-general.</p>'+
-        '<button class="forge-btn gold" id="ex-s">Hear it</button>'
+        '<div class="eyebrow" style="color:'+GO+'">Last round</div>'+
+        '<h2>Tap only the strong beats</h2>'+
+        '<p>Every rhythm has a few strong beats holding it up, and extra taps decorating it. You\u2019ll hear one more pattern. Tap <b>only the strong beats</b>. To do that, you have to feel the pattern, not just copy it.</p>'+
+        '<button class="forge-btn gold" id="ex-s">Play it</button>'
       );
       var b=el('ex-s'); if(b) b.onclick=function(){ hidePanel(); structMode=true; roundN++; gen(); playPattern(); };
     }
@@ -7758,74 +7755,85 @@ p, .narrative{ text-wrap:pretty; }
 
   /* ---- concepts + edges: harvested from the app's own graph, promoted to curriculum ---- */
   var NODES = {
-    'recursion':{name:'Recursion',dom:'CS',col:CY},
-    'closures':{name:'Closures',dom:'CS',col:CY},
-    'higher-order-functions':{name:'Higher-order fns',dom:'CS',col:CY},
-    'induction':{name:'Induction',dom:'Math',col:VI},
+    'recursion':{name:'Recursion',dom:'Computer science',col:CY},
+    'closures':{name:'Closures',dom:'Computer science',col:CY},
+    'higher-order-functions':{name:'Higher-order functions',dom:'Computer science',col:CY},
+    'induction':{name:'Induction',dom:'Maths',col:VI},
     'symmetry':{name:'Symmetry',dom:'Physics',col:GO},
     'dimensional-analysis':{name:'Dimensional analysis',dom:'Physics',col:GO},
-    'bayes':{name:'Bayesian update',dom:'Stats',col:BL},
+    'bayes':{name:'Bayesian update',dom:'Statistics',col:BL},
     'epistemology':{name:'Epistemology',dom:'Philosophy',col:PK},
-    'predictive-processing':{name:'Predictive processing',dom:'CogSci',col:GR},
-    'metacognition':{name:'Metacognition',dom:'CogSci',col:GR}
+    'predictive-processing':{name:'Predictive processing',dom:'Brain science',col:GR},
+    'metacognition':{name:'Metacognition',dom:'Brain science',col:GR}
   };
   // each edge carries the isomorphism lesson: the shared skeleton + the two surface instantiations
   var EDGES = [
-    { a:'recursion', b:'induction', label:'self-similar decomposition + base case',
-      skeleton:'A problem defined in terms of a smaller instance of itself, anchored by a floor.',
-      sa:'Recursion: factorial(n) = n·factorial(n−1), floored at factorial(1)=1. The function trusts a smaller copy of itself.',
-      sb:'Induction: prove P(k)→P(k+1), anchored by base case P(1). The proof trusts the truth of the smaller case.',
-      insight:'The recursive CASE and the inductive STEP are the same object: "assume the smaller solved, build the next." Base case = floor. This is why every recursive function is a constructive induction proof, and every induction proof is a recursive program: Curry\u2013Howard, felt before it is named.' },
-    { a:'recursion', b:'closures', label:'a function carrying its own environment',
-      skeleton:'Behaviour bundled with the state it needs to keep working across calls.',
-      sa:'Recursion: each call frame carries its own bound variables down the stack.',
-      sb:'Closure: an inner function captures and keeps alive the environment of its birth.',
-      insight:'Both are "state that survives the return." A recursive stack is closures in time; a closure is a stack frame that refused to die.' },
-    { a:'closures', b:'higher-order-functions', label:'functions as first-class values',
-      skeleton:'When behaviour becomes a value, it can be stored, passed, and returned.',
-      sa:'Closure: a function returned WITH its data, behaviour as a portable value.',
-      sb:'HOF: a function that takes/returns functions, behaviour as a parameter.',
-      insight:'A closure is the payload; a higher-order function is the delivery mechanism. Together they are objects wearing a different syntax.' },
-    { a:'induction', b:'symmetry', label:'invariance carried across a transformation',
-      skeleton:'Something is preserved as you move from one case to the next.',
-      sa:'Induction: the TRUTH of P is preserved under +1, invariant under successor.',
-      sb:'Symmetry: a quantity is preserved under a transformation of the system.',
-      insight:'Induction is symmetry in the domain of proof: the inductive step IS a symmetry of the truth-set under the successor map. Noether for logic.' },
-    { a:'symmetry', b:'dimensional-analysis', label:'units as equivalence classes under rescaling',
-      skeleton:'Physical law is invariant under a group of transformations; that invariance constrains the answer.',
-      sa:'Symmetry: laws unchanged under rotation/translation → conserved quantities (Noether).',
-      sb:'Dimensional analysis: laws unchanged under change of units → the functional form is forced (Buckingham π).',
-      insight:'Both extract answers from invariance WITHOUT solving equations. Rescaling units is a symmetry group; dimensional analysis is Noether\u2019s theorem for the scaling group. Taylor got the atomic yield this way.' },
-    { a:'symmetry', b:'epistemology', label:'invariance across justification frames',
-      skeleton:'What survives every allowed change of frame is what counts as real/justified.',
-      sa:'Symmetry: physical reality = what is frame-invariant.',
-      sb:'Epistemology: objective knowledge = what is invariant across observers\u2019 justifications.',
-      insight:'"Objectivity" is a symmetry demand: a belief is objective to the degree it is invariant under the group of rational reframings. Physics and epistemology run the same invariance test.' },
-    { a:'bayes', b:'predictive-processing', label:'the brain as a Bayesian update engine',
-      skeleton:'A prior meets evidence; the mismatch drives the update.',
-      sa:'Bayes: posterior ∝ prior × likelihood, evidence reweights belief.',
-      sb:'Predictive processing: the cortex predicts input; prediction ERROR updates the generative model.',
-      insight:'Prediction error IS the likelihood term made physical. The brain is not doing Bayes as metaphor: on the free-energy view, perception approximates the very update you just derived. A strong claim, still debated.' },
-    { a:'bayes', b:'metacognition', label:'calibration as second-order belief',
-      skeleton:'Holding a belief ABOUT the reliability of your beliefs.',
-      sa:'Bayes: a well-calibrated posterior tracks true frequencies.',
+    { a:'recursion', b:'induction', label:'Shrink it until it is easy',
+      skeleton:'Both solve a big problem by trusting a slightly smaller version of the same problem, and both need a starting point at the bottom.',
+      sa:'Recursion (code): to get 5!, multiply 5 by 4!. Keep shrinking until you hit 1, which you just know.',
+      sb:'Induction (maths): show it works for 1. Show that if it works for one number, it works for the next. Done, forever.',
+      insight:'They are the same idea pointing in opposite directions. Recursion climbs down to the bottom step. Induction climbs up from it. Every recursive program is secretly a proof, and every induction proof is secretly a program.',
+      deep:'In logic this is the Curry\u2013Howard correspondence: proofs and programs are the same kind of object.' },
+    { a:'recursion', b:'closures', label:'Carrying what you need with you',
+      skeleton:'Both keep a little backpack of information alive while the work continues.',
+      sa:'Recursion: every time the function calls itself, that call keeps its own notes until it finishes.',
+      sb:'Closure: a function remembers the variables from where it was made, even after that place is gone.',
+      insight:'Both are about memory that outlives the moment it was created. A stack of recursive calls is like a pile of backpacks waiting to be opened; a closure is one backpack you carry around.',
+      deep:'Technically: recursive calls keep stack frames; a closure is a stack frame that survives after its function returns.' },
+    { a:'closures', b:'higher-order-functions', label:'Actions you can pass around',
+      skeleton:'When an action becomes a thing, you can store it, hand it over, and give it back.',
+      sa:'Closure: a function packaged with the data it needs, ready to travel.',
+      sb:'Higher-order function: a tool that takes an action as input, like a coffee machine taking a pod.',
+      insight:'The closure is the pod; the higher-order function is the machine. Put them together and you can build almost anything that object-oriented code builds, just written differently.',
+      deep:'This is why closures plus higher-order functions can express objects: data and behaviour bundled together.' },
+    { a:'induction', b:'symmetry', label:'What stays the same as you move',
+      skeleton:'Something holds true every time you take one step.',
+      sa:'Induction: truth carries over from each number to the next, like a domino passing on the fall.',
+      sb:'Symmetry: some quantity stays exactly the same when you rotate, shift or flip the system.',
+      insight:'Induction is symmetry for proofs. \"Add one\" is the step, and the truth does not change when you take it, just like a ball looks the same when you rotate it.',
+      deep:'Formally, the inductive step says the set of true statements is invariant under the successor map, a symmetry of the number line.' },
+    { a:'symmetry', b:'dimensional-analysis', label:'Answers without the maths',
+      skeleton:'If a law must stay true when you change your point of view, that limits what the answer can be.',
+      sa:'Symmetry: physics laws are the same here and there, today and tomorrow. That is why energy is conserved.',
+      sb:'Units: physics laws cannot care whether you measure in metres or feet. That forces the shape of the formula.',
+      insight:'Both get answers for free, without solving equations. Changing units is just another change of point of view. That is how G. I. Taylor worked out the energy of the first atomic bomb from photos.',
+      deep:'Noether\u2019s theorem links symmetries to conserved quantities; the Buckingham \u03c0 theorem does the same job for changes of units.' },
+    { a:'symmetry', b:'epistemology', label:'Real means it survives a change of view',
+      skeleton:'Whatever stays the same from every fair point of view is what we call real, or justified.',
+      sa:'Physics: something is real if every observer agrees on it, however they move.',
+      sb:'Knowledge: a belief is objective if it holds up for anyone who reasons fairly, not just you.',
+      insight:'\"Objective\" is a symmetry test. Physics and philosophy ask the same question: does it still hold when someone else looks at it?',
+      deep:'Objectivity as invariance under the group of admissible reframings.' },
+    { a:'bayes', b:'predictive-processing', label:'The brain as a guessing machine',
+      skeleton:'A guess meets a clue. The gap between them changes the guess.',
+      sa:'Bayes: start with how likely you thought something was, see a clue, update.',
+      sb:'Your brain: predicts what you will see and hear. The surprise updates its picture of the world.',
+      insight:'The brain\u2019s surprise signal may be doing what the clue does in Bayes\u2019 rule. On this view, seeing is a kind of updating. A strong claim, still debated by scientists.',
+      deep:'Free-energy view: prediction error plays the role of the likelihood term in a Bayesian update.' },
+    { a:'bayes', b:'metacognition', label:'How sure should you be?',
+      skeleton:'Having a belief about how good your beliefs are.',
+      sa:'Bayes: good guesses match reality. Say 70% sure, be right 7 times in 10.',
       sb:'Metacognition: knowing how much to trust your own judgement.',
-      insight:'Calibration is metacognition made quantitative: a Brier score is the price of miscalibrated self-knowledge. To be Bayesian about yourself is to be metacognitive.' },
-    { a:'predictive-processing', b:'metacognition', label:'monitoring the prediction error',
-      skeleton:'A system that watches its own error signal to decide how to act.',
-      sa:'Predictive processing: precision-weighting decides how much error to trust.',
-      sb:'Metacognition: confidence decides how much to act on a judgement.',
-      insight:'Precision-weighting IS metacognition at the neural level: the brain\u2019s confidence knob. Your felt certainty is the precision on a prediction error.' },
-    { a:'metacognition', b:'epistemology', label:'justified belief about one\u2019s own beliefs',
-      skeleton:'Applying the standard of justification reflexively, to yourself.',
-      sa:'Metacognition: monitoring and controlling your own cognition.',
-      sb:'Epistemology: the theory of what makes belief justified.',
-      insight:'Metacognition is epistemology turned inward and made operational: you become both the knower and the object of the knowledge-standard.' },
-    { a:'higher-order-functions', b:'predictive-processing', label:'priors as functions over expectations',
-      skeleton:'A rule that takes a situation and returns an expectation: behaviour parameterised by context.',
-      sa:'HOF: a function that, given a function, returns tailored behaviour.',
-      sb:'Predictive processing: a prior is a function from context to predicted input.',
-      insight:'A generative model is a higher-order function over sensory expectations: context in, prediction out. The brain composes priors the way you compose functions.' }
+      insight:'Being well calibrated is self-knowledge you can measure. If you are often wrong when you feel sure, that gap is a number, and you can shrink it.',
+      deep:'The Brier score measures calibration: the cost of miscalibrated confidence.' },
+    { a:'predictive-processing', b:'metacognition', label:'A confidence dial',
+      skeleton:'A system that watches its own mistakes to decide what to do.',
+      sa:'Brain: decides how much to trust each surprise, a blurry glimpse less, a loud bang more.',
+      sb:'Metacognition: your feeling of confidence decides whether you act on a thought.',
+      insight:'Your feeling of being sure may be the brain\u2019s trust dial, made conscious.',
+      deep:'Precision-weighting of prediction errors as a neural basis of confidence.' },
+    { a:'metacognition', b:'epistemology', label:'Checking your own thinking',
+      skeleton:'Using the rules for good beliefs on yourself.',
+      sa:'Metacognition: noticing and steering your own thinking.',
+      sb:'Epistemology: the study of what makes a belief good.',
+      insight:'Metacognition is philosophy of knowledge put to work on yourself. You become both the judge and the one being judged.',
+      deep:'Reflexive application of standards of justification.' },
+    { a:'higher-order-functions', b:'predictive-processing', label:'Context in, expectation out',
+      skeleton:'A rule that takes a situation and gives back what to expect.',
+      sa:'Higher-order function: give it an action, get back a new, tailored action.',
+      sb:'Brain: give it a situation (a kitchen), get back what to expect (a fridge, not a whale).',
+      insight:'Your expectations work like functions: plug in the context, get a prediction. The brain builds expectations out of smaller ones the way code builds functions out of smaller ones.',
+      deep:'A generative model as a higher-order function over sensory expectations.' }
   ];
 
   /* ---- launcher (top-ish, under Guide) ---- */
@@ -7944,7 +7952,7 @@ p, .narrative{ text-wrap:pretty; }
       ctx.font='600 12.5px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#efebe3';
       ctx.fillText(nd.name, p.x, p.y+26);
       ctx.font='500 9.5px Inter, sans-serif'; ctx.fillStyle=rgba(nd.col,0.7);
-      ctx.fillText(nd.dom.toUpperCase(), p.x, p.y-16);
+      ctx.fillText(nd.dom, p.x, p.y-16);
     });
   }
 
@@ -7978,16 +7986,16 @@ p, .narrative{ text-wrap:pretty; }
     var card=el('atlas-card'), panel=el('atlas-panel');
     // STAGE 1: two structures, no skeleton yet, detect it
     card.innerHTML=
-      (fromResonance==='ignite'?'<div class="eyebrow" style="color:'+GO+'">Today\u2019s edge: your entry point for the day</div>':fromResonance?'<div class="eyebrow" style="color:'+PK+'">Resonance: surfaced for your state</div>':'<div class="eyebrow" style="color:'+CY+'">Connection: detect the isomorphism</div>')+
+      (fromResonance==='ignite'?'<div class="eyebrow" style="color:'+GO+'">Today\u2019s link</div>':fromResonance?'<div class="eyebrow" style="color:'+PK+'">Picked for how you feel today</div>':'<div class="eyebrow" style="color:'+CY+'">Connection: detect the isomorphism</div>')+
       '<h2 style="font-family:var(--fS);">'+A.name+' and '+B.name+'</h2>'+
-      '<p style="color:#cbc6bc;">Two surfaces from <b style="color:'+rgba(A.col,1)+'">'+A.dom+'</b> and <b style="color:'+rgba(B.col,1)+'">'+B.dom+'</b>. Before you read the link: <b>find the shared skeleton yourself</b>. This is the move the whole system exists to train, and it is the one that actually feels good: not generating from blank, but <i>spotting the same shape twice</i>.</p>'+
+      '<p style="color:#cbc6bc;">Two ideas, one from <b style="color:'+rgba(A.col,1)+'">'+A.dom+'</b> and one from <b style="color:'+rgba(B.col,1)+'">'+B.dom+'</b>. Before you see the answer, <b>guess what they have in common</b>. Spotting the same idea in two different places is the skill this trains.</p>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;">'+
-        '<div style="border:1px solid '+rgba(A.col,0.4)+';border-radius:12px;padding:14px;background:'+rgba(A.col,0.05)+';"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+rgba(A.col,0.9)+';margin-bottom:8px;">'+A.dom.toUpperCase()+'</div><div style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#e7e2d8;">'+e.sa+'</div></div>'+
-        '<div style="border:1px solid '+rgba(B.col,0.4)+';border-radius:12px;padding:14px;background:'+rgba(B.col,0.05)+';"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+rgba(B.col,0.9)+';margin-bottom:8px;">'+B.dom.toUpperCase()+'</div><div style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#e7e2d8;">'+e.sb+'</div></div>'+
+        '<div style="border:1px solid '+rgba(A.col,0.4)+';border-radius:12px;padding:14px;background:'+rgba(A.col,0.05)+';"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+rgba(A.col,0.9)+';margin-bottom:8px;">'+A.dom+'</div><div style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#e7e2d8;">'+e.sa+'</div></div>'+
+        '<div style="border:1px solid '+rgba(B.col,0.4)+';border-radius:12px;padding:14px;background:'+rgba(B.col,0.05)+';"><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+rgba(B.col,0.9)+';margin-bottom:8px;">'+B.dom+'</div><div style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#e7e2d8;">'+e.sb+'</div></div>'+
       '</div>'+
-      '<div class="forge-syn-label" style="margin-top:4px;">What is the ONE structure both of these instantiate? Name it in your own words: a wrong guess sharpens the reveal.</div>'+
-      '<textarea id="atlas-guess" placeholder="The shared skeleton is\u2026" style="width:100%;min-height:64px;margin-top:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.16);border-radius:10px;color:#e7e2d8;font-family:Inter,sans-serif;font-size:14px;padding:11px;"></textarea>'+
-      '<div class="gc-row" style="margin-top:16px;"><button class="forge-btn gold" id="atlas-reveal">Reveal the skeleton</button><button class="forge-btn ghost" id="atlas-back">Back to map</button></div>';
+      '<div class="forge-syn-label" style="margin-top:4px;">What do these two have in common? A wrong guess is fine: it makes the answer stick.</div>'+
+      '<textarea id="atlas-guess" placeholder="They both\u2026" style="width:100%;min-height:64px;margin-top:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.16);border-radius:10px;color:#e7e2d8;font-family:Inter,sans-serif;font-size:14px;padding:11px;"></textarea>'+
+      '<div class="gc-row" style="margin-top:16px;"><button class="forge-btn gold" id="atlas-reveal">Show the answer</button><button class="forge-btn ghost" id="atlas-back">Back to map</button></div>';
     panel.style.display='flex';
     el('atlas-reveal').onclick=function(){ revealEdge(e, fromResonance); };
     el('atlas-back').onclick=function(){ panel.style.display='none'; phase='map'; };
@@ -7996,15 +8004,15 @@ p, .narrative{ text-wrap:pretty; }
     var A=NODES[e.a], B=NODES[e.b], card=el('atlas-card');
     // STAGE 2: the skeleton + the deep insight
     card.innerHTML=
-      '<div class="eyebrow" style="color:'+GO+'">The shared skeleton</div>'+
+      '<div class="eyebrow" style="color:'+GO+'">What they share</div>'+
       '<h2 style="font-family:var(--fS);">'+esc(e.label)+'</h2>'+
       '<div class="formula" style="color:#f3efe7;border-color:'+rgba(GO,0.3)+';background:'+rgba(GO,0.06)+';font-family:Inter,sans-serif;font-size:14px;line-height:1.6;">'+e.skeleton+'</div>'+
       '<p style="color:#dbe4ef;line-height:1.68;">'+e.insight+'</p>'+
-      '<p class="mech" style="border-color:'+rgba(CY,0.4)+';">Why this is the point: your dopamine fires on the <i>arrival</i> of structure, not the grind toward it. Entering through the edge means the reward: "it\u2019s the same shape": lands first, and pulls you into the two domains it joins. That is the engine this whole system is built to run on.</p>'+
+      '<details class="why"><summary>For the curious</summary><p class="mech" style="border-color:'+rgba(CY,0.4)+';">'+esc(e.deep||'')+' Seeing the link first, then the details, makes learning feel like a reward instead of a grind.</p></details>'+
       '<div class="gc-row" style="margin-top:16px;">'+
-        '<button class="forge-btn" id="atlas-lock">Lock it in \u2713</button>'+
-        '<button class="forge-btn ghost" id="atlas-next">Another resonance</button>'+
-        '<button class="forge-btn ghost" id="atlas-deeper">Go deeper: both concepts</button>'+
+        '<button class="forge-btn" id="atlas-lock">Got it</button>'+
+        '<button class="forge-btn ghost" id="atlas-next">Next link</button>'+
+        '<button class="forge-btn ghost" id="atlas-deeper">Learn both topics</button>'+
       '</div>';
     el('atlas-lock').onclick=function(){ lockEdge(e); el('atlas-panel').style.display='none'; phase='map'; };
     el('atlas-next').onclick=function(){ lockEdge(e); var nx=nextUnresolved(e); if(nx) openEdge(nx); else { el('atlas-panel').style.display='none'; phase='map'; } };
@@ -8185,12 +8193,12 @@ p, .narrative{ text-wrap:pretty; }
     try{ sessionStorage.setItem('am_field_enc','1'); }catch(e){}
     var panel=el('field-panel'), card=el('field-card');
     card.innerHTML=
-      '<div class="eyebrow" style="color:'+VI+'">Superposition Field: Encounter</div>'+
-      '<h2 style="font-family:var(--fS);">Parallel hypotheses are a <i>feature</i></h2>'+
-      '<p style="color:#cbc6bc;line-height:1.68;">Collapsing to one answer too early is the failure mode of most reasoning. A quantum system holds amplitude across states until measurement forces collapse; a strong thinker holds <b>weighted competing hypotheses</b> until evidence earns the collapse. This Field makes that literal. Each open question in your program is a superposition: clouds of interpretation, each with an amplitude that sums to one.</p>'+
-      '<p style="color:#cbc6bc;line-height:1.68;">Your uncertainty over a question has an exact size: <b>Shannon entropy</b>, in bits. Three equal hypotheses = 1.58 bits of not-knowing. Deep work is not \u201cstudying\u201d: it is <b>discharging bits</b>: feeding evidence that concentrates amplitude and drops entropy. That number is the measurable output this whole system was built to produce.</p>'+
-      '<p class="mech" style="border-color:'+rgba(VI,0.4)+';">And collapse is <b>anti-fragile</b> (Taleb): the Field resists it. A hypothesis only becomes the answer by dominating AND surviving a deliberate attempt to break it. Survivors don\u2019t just win: they gain amplitude <i>from</i> the stress. What doesn\u2019t kill the hypothesis makes it heavier.</p>'+
-      '<button class="forge-btn" id="field-enc-go" style="background:linear-gradient(90deg,'+VI+',#cbb6ff);">Enter the field</button>';
+      '<div class="eyebrow" style="color:'+VI+'">Superposition Field</div>'+
+      '<h2 style="font-family:var(--fS);">Don\u2019t pick an answer too early</h2>'+
+      '<p style="color:#cbc6bc;line-height:1.68;">Big questions usually have several possible answers. Good thinkers keep a few in play and let the evidence decide, instead of grabbing the first one that sounds right.</p>'+
+      '<p style="color:#cbc6bc;line-height:1.68;">Here, each question has a few possible answers. You give each one a weight: how likely you think it is. Each time you find evidence, you adjust the weights. The <b>openness</b> number shows how undecided you still are. It drops as one answer pulls ahead.</p>'+
+      '<details class="why"><summary>Why this works</summary><p class="mech" style="border-color:'+rgba(VI,0.4)+';">Before you accept an answer, you try hard to break it. If it survives your best attack, you can trust it more. Researchers measure how undecided you are in bits (Shannon entropy): three equally likely answers is 1.58 bits.</p></details>'+
+      '<button class="forge-btn" id="field-enc-go" style="background:linear-gradient(90deg,'+VI+',#cbb6ff);">Start</button>';
     panel.style.display='flex';
     el('field-enc-go').onclick=function(){ panel.style.display='none'; };
   }
@@ -8198,10 +8206,10 @@ p, .narrative{ text-wrap:pretty; }
   /* ---- list view ---- */
   function renderList(){
     phase='list'; cur=null;
-    el('field-title').textContent='Your open questions, held in parallel';
+    el('field-title').textContent='Your open questions';
     var totalH=0, totalMax=0;
     DATA.forEach(function(Q){ normalize(Q.hyps); totalH+=entropy(Q.hyps); totalMax+=maxEntropy(Q.hyps); });
-    setMeter('field entropy', totalH.toFixed(2)+' bits', 'of '+totalMax.toFixed(2)+' max');
+    setMeter('still open', (totalMax?Math.round(100*totalH/totalMax):0)+'%', 'across all questions');
     var ui=el('field-ui');
     var html='<div style="display:grid;gap:12px;max-width:820px;margin:0 auto;">';
     DATA.forEach(function(Q,i){
@@ -8209,12 +8217,12 @@ p, .narrative{ text-wrap:pretty; }
       html+='<div class="card fq" data-i="'+i+'" style="cursor:pointer;padding:16px 18px;">'+
         '<div style="display:flex;justify-content:space-between;gap:14px;align-items:baseline;">'+
           '<div style="font-family:var(--fS);font-weight:600;font-size:18px;color:#f3efe7;line-height:1.3;">'+esc(Q.q)+'</div>'+
-          '<div style="font-family:var(--fS);font-size:13px;color:'+(frac>0.85?RO:frac>0.55?GO:CY)+';white-space:nowrap;">'+H.toFixed(2)+' bits</div>'+
+          '<div style="font-family:var(--fS);font-size:13px;color:'+(frac>0.85?RO:frac>0.55?GO:CY)+';white-space:nowrap;">'+Math.round(frac*100)+'% open</div>'+
         '</div>'+
         '<div style="display:flex;height:7px;border-radius:99px;overflow:hidden;margin-top:11px;background:rgba(255,255,255,0.05);">';
       Q.hyps.forEach(function(hp,k){ html+='<div style="width:'+(hp.p*100)+'%;background:'+PALETTE[k%PALETTE.length]+';"></div>'; });
       html+='</div>'+
-        '<div style="font-family:Inter,sans-serif;font-size:13px;color:#a29e94;margin-top:7px;"><span class="fq-del" data-d="'+i+'" title="Delete question" style="float:right;cursor:pointer;color:#77736b;padding:0 4px;">\u2715</span>'+Q.hyps.length+' live hypotheses, '+(frac>0.85?'near-uniform: wide open':frac<0.4?'concentrating: nearing collapse':'in tension')+': tap to work</div>'+
+        '<div style="font-family:Inter,sans-serif;font-size:13px;color:#a29e94;margin-top:7px;"><span class="fq-del" data-d="'+i+'" title="Delete question" style="float:right;cursor:pointer;color:#77736b;padding:0 4px;">\u2715</span>'+Q.hyps.length+' possible answers, '+(frac>0.85?'still wide open':frac<0.4?'one is pulling ahead':'some leaning')+'. Tap to work on it</div>'+
       '</div>';
     });
     html+='</div>'+
@@ -8247,7 +8255,7 @@ p, .narrative{ text-wrap:pretty; }
   function renderQUI(){
     var H=entropy(cur.hyps), Hm=maxEntropy(cur.hyps);
     var discharged=Math.max(0, sessionStartH-H);
-    setMeter('entropy', H.toFixed(2)+' bits', '\u2193 '+discharged.toFixed(2)+' discharged this session');
+    setMeter('still open', (Hm?Math.round(100*H/Hm):0)+'%', discharged>0.005?'less undecided than when you started':'add evidence to narrow it down');
     var ui=el('field-ui');
     var dom=cur.hyps.reduce(function(a,b){return b.p>a.p?b:a;}, cur.hyps[0]);
     var canCollapse = dom.p>=0.6;
@@ -8256,7 +8264,7 @@ p, .narrative{ text-wrap:pretty; }
         '<div style="font-family:var(--fS);font-weight:600;font-size:18px;color:#f3efe7;">'+esc(cur.q)+'</div>'+
         '<button class="forge-btn ghost" id="fq-back" style="padding:7px 14px;font-size:13px;white-space:nowrap;">All questions</button>'+
       '</div>'+
-      '<div style="font-family:Inter,sans-serif;font-size:13px;color:#a29e94;margin-bottom:12px;">Assign amplitude with the sliders. Feed <b style="color:'+GR+'">evidence for</b> or <b style="color:'+RO+'">against</b>: the field redistributes and entropy moves. Collapse stays locked until one hypothesis passes 60% <i>and</i> survives a break-attempt.</div>'+
+      '<div style="font-family:Inter,sans-serif;font-size:13px;color:#a29e94;margin-bottom:12px;">Move the sliders to show how likely each answer feels. Found something new? Tap <b style="color:'+GR+'">evidence for</b> or <b style="color:'+RO+'">against</b>. You can only settle on an answer once it passes 60% <b>and</b> survives your best attempt to prove it wrong.</div>'+
       '<div style="display:grid;gap:10px;">';
     cur.hyps.forEach(function(hp,k){
       var c=PALETTE[k%PALETTE.length];
@@ -8274,8 +8282,8 @@ p, .narrative{ text-wrap:pretty; }
     });
     html+='</div>'+
       '<div style="display:flex;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap;">'+
-        '<button class="forge-btn ghost" id="fq-addhyp">+ Add a hypothesis</button>'+
-        '<button class="forge-btn'+(canCollapse?' gold':' ghost')+'" id="fq-collapse"'+(canCollapse?'':' style="opacity:.5;"')+'>'+(canCollapse?'Attempt collapse':'Collapse locked (need \u226560%)')+'</button>'+
+        '<button class="forge-btn ghost" id="fq-addhyp">+ Add an answer</button>'+
+        '<button class="forge-btn'+(canCollapse?' gold':' ghost')+'" id="fq-collapse"'+(canCollapse?'':' style="opacity:.5;"')+'>'+(canCollapse?'Settle on this answer':'Settle on an answer (needs 60%)')+'</button>'+
       '</div></div>';
     ui.innerHTML=html;
     el('fq-back').onclick=function(){ save(DATA); renderList(); };
@@ -8301,14 +8309,14 @@ p, .narrative{ text-wrap:pretty; }
     // anti-fragile: a break-attempt. If it survives (dominates clearly), it strengthens.
     var card=el('field-card'), panel=el('field-panel');
     card.innerHTML=
-      '<div class="eyebrow" style="color:'+GO+'">Collapse: the break-attempt</div>'+
-      '<h2 style="font-family:var(--fS);">Try to <i>break</i> it before you keep it</h2>'+
-      '<p style="color:#cbc6bc;">Leading hypothesis: <b style="color:'+GO+'">'+esc(dom.t)+'</b> at '+Math.round(dom.p*100)+'%. Anti-fragility demands stress before acceptance. State the strongest evidence or argument that would <b>falsify</b> it. If it still stands after you have tried hard to refute it, it collapses and gains amplitude from surviving.</p>'+
+      '<div class="eyebrow" style="color:'+GO+'">Before you decide</div>'+
+      '<h2 style="font-family:var(--fS);">Try to break it before you keep it</h2>'+
+      '<p style="color:#cbc6bc;">Leading answer: <b style="color:'+GO+'">'+esc(dom.t)+'</b> at '+Math.round(dom.p*100)+'%. Before you keep it, write the strongest reason it could be wrong. If it still stands, it wins.</p>'+
       '<div class="forge-syn-label">The strongest case AGAINST the leading hypothesis:</div>'+
       '<textarea id="fq-break" placeholder="What would have to be true for this to be wrong? Is any of it actually true?" style="width:100%;min-height:88px;margin-top:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.16);border-radius:10px;color:#e7e2d8;font-family:Inter,sans-serif;font-size:14px;padding:11px;"></textarea>'+
       '<div class="gc-row" style="margin-top:16px;">'+
-        '<button class="forge-btn gold" id="fq-survived">It survived: collapse &amp; strengthen</button>'+
-        '<button class="forge-btn ghost" id="fq-broke">It broke: stay in superposition</button>'+
+        '<button class="forge-btn gold" id="fq-survived">It still stands: keep it</button>'+
+        '<button class="forge-btn ghost" id="fq-broke">It broke: keep looking</button>'+
       '</div>';
     panel.style.display='flex';
     el('fq-survived').onclick=function(){
@@ -8406,11 +8414,11 @@ p, .narrative{ text-wrap:pretty; }
 
   /* ---- primitive registry (seed set; extensible) ---- */
   var PRIMS=[
-    { id:'fibre',       name:'Fibre',       col:CY, gloss:'a strand of structure running through layers' },
-    { id:'flow',        name:'Flow',        col:BL, gloss:'directed movement through a space of states' },
-    { id:'projection',  name:'Projection',  col:VI, gloss:'a shadow cast from higher structure to lower' },
-    { id:'fixed-point', name:'Fixed-point', col:GO, gloss:'what a transformation cannot move' },
-    { id:'equilibrium', name:'Equilibrium', col:GR, gloss:'opposing flows in balance' }
+    { id:'fibre',       name:'Fibre',       col:CY, gloss:'one thread running through many layers, like a theme through every chapter of a book' },
+    { id:'flow',        name:'Flow',        col:BL, gloss:'steady movement from one state to the next, like water downhill or a mood shifting' },
+    { id:'projection',  name:'Projection',  col:VI, gloss:'a simpler view of something complex, like a shadow or a map of a city' },
+    { id:'fixed-point', name:'Fixed-point', col:GO, gloss:'the one thing that stays put when everything changes, like the centre of a spinning wheel' },
+    { id:'equilibrium', name:'Equilibrium', col:GR, gloss:'two pushes cancelling out, like a tug of war at a standstill' }
   ];
   function loadSig(){ try{ var r=localStorage.getItem('am_sigils'); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
   function saveSig(d){ try{ localStorage.setItem('am_sigils', JSON.stringify(d)); }catch(e){} }
@@ -8499,17 +8507,17 @@ p, .narrative{ text-wrap:pretty; }
       t.innerHTML='<canvas width="180" height="150" style="width:180px;height:150px;"></canvas>'+
         '<div style="font-family:var(--fS);font-weight:600;font-size:16px;color:#f2ede2;margin-top:6px;">'+p.name+'</div>'+
         '<div style="font-family:Inter,sans-serif;font-size:13px;color:#9aa6b7;margin-top:3px;line-height:1.4;">'+p.gloss+'</div>'+
-        '<div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+(has?p.col:'#77736b')+';margin-top:8px;">'+(has?'DRAWN: tap to redraw':'UNDRAWN: tap to draw')+'</div>';
+        '<div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;color:'+(has?p.col:'#77736b')+';margin-top:8px;">'+(has?'Drawn. Tap to redraw':'Not drawn yet. Tap to draw')+'</div>';
       t.onclick=function(){ startDraw(p); };
       body.appendChild(t);
       tiles.push({p:p, cv:t.querySelector('canvas'), phase:Math.random()*4});
     });
     var add=document.createElement('div');
     add.style.cssText='width:210px;min-height:220px;border:1px dashed rgba(255,255,255,0.22);border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#a29e94;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;';
-    add.textContent='+ NEW PRIMITIVE';
+    add.textContent='+ Add your own idea';
     add.onclick=function(){
-      var n=prompt('Name the new primitive:'); if(!n) return;
-      var g=prompt('One-line gloss (what it IS, structurally):')||'';
+      var n=prompt('Name the idea:'); if(!n) return;
+      var g=prompt('Describe it in one line, with an everyday example:')||'';
       PRIMS.push({id:'p-'+Date.now(), name:n, col:[CY,VI,GO,BL,GR,RO][PRIMS.length%6], gloss:g});
       renderGallery();
     };
@@ -8538,7 +8546,7 @@ p, .narrative{ text-wrap:pretty; }
     el('sigil-draw').style.display='flex';
     el('sigil-draw-head').textContent=p.name;
     el('sigil-draw-head').style.color=p.col;
-    el('sigil-draw-gloss').textContent=p.gloss+': draw the shape this primitive IS. One breath, few strokes.';
+    el('sigil-draw-gloss').textContent=p.gloss+'. Draw a tiny symbol for it. A few strokes is plenty.';
     pad=el('sigil-pad'); pctx=pad.getContext('2d');
     var s=Math.min(innerWidth-60, innerHeight-260, 460);
     PW=s; PH=Math.round(s*0.82);
@@ -9055,7 +9063,7 @@ p, .narrative{ text-wrap:pretty; }
       d.innerHTML='<div style="display:flex;justify-content:space-between;padding:18px 22px;position:sticky;top:0;z-index:2;background:linear-gradient(180deg,rgba(4,8,6,0.95),transparent);">'+
         '<div><div style="font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+GR+';">Progress &amp; privacy</div>'+
         '<div style="font-family:var(--fS);font-weight:600;font-size:clamp(19px,2.8vw,26px);color:#f0f6f2;margin-top:2px;">Your data stays yours</div></div>'+
-        '<button id="prog-close" type="button" style="align-self:flex-start;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(14,22,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">exit ✕</button></div>'+
+        '<button id="prog-close" type="button" style="align-self:flex-start;font-family:var(--fS);font-size:13px;letter-spacing:0.005em;text-transform:none;color:#a29e94;background:rgba(14,22,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 14px;cursor:pointer;">Close</button></div>'+
         '<div id="prog-body" style="max-width:820px;margin:0 auto;padding:4px 22px 44px;display:grid;gap:14px;"></div>'+
         '<input type="file" id="prog-file" accept=".amb,.json,application/json" style="display:none;">';
       document.body.appendChild(d);
@@ -9074,11 +9082,11 @@ p, .narrative{ text-wrap:pretty; }
     if (notice) h+='<div class="card" style="border-color:'+GO+';"><p class="rec-body" style="margin:0;">'+esc(notice)+'</p></div>';
     h+='<div class="card"><div class="rec-label">Check-in, '+(S.first?'since '+new Date(S.first).toLocaleDateString():'no activity yet')+'</div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px;">'+
-      tile('Active days / 30',S.active30,GR)+tile('State check-ins',S.diag)+tile('Learning sessions',S.sessions)+tile('Drill attempts',S.practiceN)+
-      tile('Best spatial span',S.bestSpan||'n/a',VI)+tile('Best rhythm',S.bestEcho?S.bestEcho+'%':'n/a',GO)+tile('Forge runs',S.forgeRuns,CY)+
-      tile('Atlas edges',S.atlas+' / 11',CY)+tile('Open uncertainty',localStorage.getItem('am_field')?S.bitsNow.toFixed(2)+' bits':'n/a',VI)+tile('Sigils drawn',S.sigils,GO)+tile('Captured ideas',S.inbox,RO)+'</div>'+
+      tile('Active days / 30',S.active30,GR)+tile('Check-ins',S.diag)+tile('Learning sessions',S.sessions)+tile('Drills done',S.practiceN)+
+      tile('Best shape memory',S.bestSpan||'n/a',VI)+tile('Best rhythm score',S.bestEcho?S.bestEcho+'%':'n/a',GO)+tile('Mapping rounds',S.forgeRuns,CY)+
+      tile('Links learned',S.atlas+' / 11',CY)+tile('Open questions',localStorage.getItem('am_field')?'tracking':'none yet',VI)+tile('Symbols drawn',S.sigils,GO)+tile('Thoughts saved',S.inbox,RO)+'</div>'+
       '<p class="rec-mech">Active days counts days with any activity, not a streak. Missing days costs nothing here; consistency is measured, never punished.</p>'+
-      '<div class="btn-row"><button class="btn btn-primary" type="button" id="prog-nuc">Full trend readout</button></div></div>';
+      '<div class="btn-row"><button class="btn btn-primary" type="button" id="prog-nuc">See your charts</button></div></div>';
     h+='<div class="card"><div class="rec-label">Take your progress anywhere</div>'+
       '<p class="rec-body">There are no accounts. To move to another device, or to keep a safety copy, save a backup file and open it on the other device. With a passphrase it is encrypted (AES-256); without one it is plain JSON.</p>'+
       '<p class="rec-body" style="font-size:13px;color:'+(since===null?RO:since>7?GO:GR)+';">'+(since===null?'No backup yet.':'Last backup '+(since===0?'today':since+' day'+(since===1?'':'s')+' ago')+(meta.encrypted?' (encrypted).':'.'))+'</p>'+
@@ -9380,7 +9388,11 @@ p, .narrative{ text-wrap:pretty; }
    '90-minute rhythm':'A work timer: 90 minutes on, 20 minutes rest',
    'Guided rest':'20 minutes of guided rest to reset',
    'Quiet room':'Too much noise, light or buzz? 3 minutes to calm down',
-   'Flow guide':'How all the parts fit together',
+   'Mapping Forge':'Match how things work, not how they look',
+   'Constellation Vault':'A memory game for shapes and places',
+   'Rhythm Echo':'Tap rhythms back to train hands-on memory',
+   'Progress & privacy':'Back up your data and see what is stored',
+   'How it works':'The whole app in four steps',
    'Privacy & data':'Where your data lives and how to back it up'};
   var S={'Session':'Start here','Knowledge':'What you have learned','Modules':'Tools','Practices':'Practice','System':'Rest and help'};
   function run(){
@@ -9402,8 +9414,8 @@ p, .narrative{ text-wrap:pretty; }
 
 <script>
 (function(){
-  function wrap(root){ (root||document).querySelectorAll('p.rec-mech').forEach(function(p){
-    if(p.closest('details')) return; var t=p.textContent.trim(); if(!/^Mechanism/.test(t)) return;
+  function wrap(root){ (root||document).querySelectorAll('p.rec-mech, .view p.mech, .practice-shell p.rec-mech').forEach(function(p){
+    if(p.closest('details')) return; var t=p.textContent.trim(); if(!/^Mechanism|et al\.|\(\D[^)]*\d{4}[a-z]?\)|\b(19|20)\d{2}\)/.test(t)) return;
     var d=document.createElement('details'); d.className='why'; d.innerHTML='<summary>Why this works</summary>';
     p.parentNode.insertBefore(d,p); p.innerHTML=p.innerHTML.replace(/^\s*Mechanism:\s*/,''); d.appendChild(p); }); }
   function boot(){ wrap(); if(window.MutationObserver){ var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(wrap,80); }).observe(document.body,{childList:true,subtree:true}); } }
@@ -9703,6 +9715,18 @@ p, .narrative{ text-wrap:pretty; }
     el.classList.add('on'); try{ el.querySelector('.main').focus({preventScroll:true}); }catch(e){}
     try{ if(navigator.vibrate) navigator.vibrate([30,60,30]); }catch(e){}
   };
+})();
+</script>
+
+<script>
+(function(){
+  function upd(){ var el=document.getElementById('am-dx-last'); if(!el||!window.__amLastDxTs) return; var t=window.__amLastDxTs();
+    if(!t){ el.textContent='No check-ins yet.'; return; }
+    var m=Math.round((Date.now()-t)/60000), txt=m<2?'just now':m<60?m+' minutes ago':m<1440?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago';
+    var lab=''; try{ var st=window.__amState&&window.__amState(); if(st&&st.label){ lab={flow:' You were ready.',mid:' You were steady.',deplete:' You were running low.',dysreg:' You were overloaded.'}[st.label]||''; } }catch(e){}
+    el.textContent='Last check-in: '+txt+'.'+lab; }
+  document.addEventListener('click', function(){ setTimeout(upd,120); }, true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',upd); else upd();
 })();
 </script>
 </body>
