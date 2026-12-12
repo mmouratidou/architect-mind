@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme:dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -206,7 +206,7 @@ input[type="text"]:focus, input[type="password"]:focus, textarea:focus { outline
 
 /* CHIPS */
 .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-family: inherit; font-size: 14px; background: var(--surface-3); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius); padding: 10px 16px; min-height: 44px; cursor: pointer; transition: all 0.15s ease; user-select: none; display: inline-flex; align-items: center; }
+.chip { font-family: inherit; font-size: 14px; background: var(--surface-3); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius); padding: 10px 16px; min-height: 44px; cursor: pointer; transition:background-color,border-color,color,opacity,transform,box-shadow 0.15s ease; user-select: none; display: inline-flex; align-items: center; }
 .chip:hover { border-color: var(--border-hi); color: var(--text-bright); }
 .chip.selected { border-color: var(--teal); color: var(--teal); background: linear-gradient(135deg, rgba(170,182,240,0.10), rgba(216,164,143,0.05)); box-shadow: none; }
 
@@ -229,7 +229,7 @@ input[type="text"]:focus, input[type="password"]:focus, textarea:focus { outline
 .concept-badge .tier { color: var(--teal); font-weight: 600; letter-spacing:0.005em; }
 .concept-badge .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; box-shadow: none; }
 .phase-progress { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.phase-step { display: inline-flex; align-items: center; gap: 6px; font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-3); transition: all 0.18s ease; }
+.phase-step { display: inline-flex; align-items: center; gap: 6px; font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-3); transition:background-color,border-color,color,opacity,transform,box-shadow 0.18s ease; }
 .phase-step.done { color: var(--purple); border-color: rgba(216,164,143,0.30); background: linear-gradient(135deg, rgba(216,164,143,0.10), transparent); }
 .phase-step.active { color: var(--teal); border-color: var(--teal); background: linear-gradient(135deg, rgba(170,182,240,0.14), transparent); box-shadow: none; }
 .phase-label { font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; color: var(--teal); margin-bottom: 8px; }
@@ -306,7 +306,7 @@ textarea.attempt-input { min-height: 100px; resize: vertical; font-family: inher
 .hist-easy { background: var(--gold); }
 .hist-n { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; font-size: 13px; }
 .kg-svg { width: 100%; height: auto; display: block; background: radial-gradient(ellipse at center, rgba(170,182,240,0.05), transparent 70%); border-radius: var(--radius); }
-.kg-node circle { transition: all 0.18s ease; }
+.kg-node circle { transition:background-color,border-color,color,opacity,transform,box-shadow 0.18s ease; }
 .kg-node:hover circle { fill-opacity: 0.35; }
 .kg-node:active circle { fill-opacity: 0.45; }
 .kg-node text { user-select: none; }
@@ -323,7 +323,7 @@ textarea.attempt-input { min-height: 100px; resize: vertical; font-family: inher
 .ledger-search-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
 .ledger-search-bar input { flex: 1; }
 .tab-bar { display: flex; gap: 4px; background: var(--surface-3); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 4px; }
-.tab-btn { flex: 1; background: transparent; border: none; color: var(--muted); font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; padding: 8px 10px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease; min-height: 36px; }
+.tab-btn { flex: 1; background: transparent; border: none; color: var(--muted); font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; padding: 8px 10px; border-radius: 999px; cursor: pointer; transition:background-color,border-color,color,opacity,transform,box-shadow 0.18s ease; min-height: 36px; }
 .tab-btn.active { background: linear-gradient(135deg, rgba(170,182,240,0.16), rgba(216,164,143,0.10)); color: var(--text-bright); box-shadow: none; }
 .tab-btn:hover:not(.active) { color: var(--text); }
 .tag-pill { display: inline-block; background: rgba(216,164,143,0.14); border: 1px solid rgba(216,164,143,0.30); border-radius: 999px; padding: 1px 8px; font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; color: var(--purple); }
@@ -380,7 +380,7 @@ input[type="time"]:focus, input[type="number"]:focus { outline: none; border-col
 .flow-elapsed .flow-of { color: var(--muted); font-size: 18px; font-weight: 500; }
 .flow-elapsed.warn { color: var(--gold); }
 .flow-elapsed.over { color: var(--error); }
-.flow-check-btn { background: var(--surface-3); border: 1px solid var(--purple); color: var(--purple); font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; padding: 6px 12px; min-height: 36px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease; }
+.flow-check-btn { background: var(--surface-3); border: 1px solid var(--purple); color: var(--purple); font-family:var(--fS); font-size: 13px; letter-spacing:0.005em; text-transform:none; padding: 6px 12px; min-height: 36px; border-radius: 999px; cursor: pointer; transition:background-color,border-color,color,opacity,transform,box-shadow 0.15s ease; }
 .flow-check-btn:hover { background: rgba(216,164,143,0.14); color: var(--text-bright); box-shadow: none; }
 .nsdr-stage { background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .nsdr-stage.active { border-color: var(--teal); background: linear-gradient(135deg, rgba(170,182,240,0.10), transparent 70%); color: var(--text-bright); box-shadow: none; }
@@ -972,6 +972,13 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
 #atlas-count, #field-meter{ margin-right:96px; }
 #atlas-close, #field-close, #sigil-close, #nuc-close, [id$="-overlay"] button[id$="-close"]{ font:500 14px Inter, system-ui, sans-serif !important; color:var(--text, #f3efe7) !important; background:var(--surface, #15161a) !important; border:1px solid var(--border-hi, rgba(255,255,255,.16)) !important; border-radius:999px !important; padding:10px 16px !important; }
 [id$="-overlay"] .forge-card{ background:var(--surface, #15161a) !important; border:1px solid var(--border, rgba(255,255,255,.1)) !important; box-shadow:none !important; }
+
+/* web interface guidelines pass */
+:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+button, [role="button"], .nav-item, .chip, .amf-opt, .amq-opt{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+#am-flow, #am-quiet, #sidebar, [id$="-overlay"]{ overscroll-behavior:contain; }
+.view-title, .phase-title, .rec-title, #amf-title{ text-wrap:balance; }
+p, .narrative{ text-wrap:pretty; }
 /* ---------- living night scene + state orb ---------- */
 .sky{ position:relative; height:clamp(280px, 44vh, 470px); border-radius:20px; overflow:hidden; margin:4px 0 22px; background:#0c0e15; border:1px solid var(--border); isolation:isolate; }
 .sky canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
@@ -2793,6 +2800,12 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if (state.sessions.length > 500) state.sessions = state.sessions.slice(-500);
 
     state.activeSession = null;
+    try {
+      var wkAgo = Date.now() - 7 * 86400000, days = {};
+      state.sessions.forEach(function (x) { if (x.completedAt > wkAgo) days[new Date(x.completedAt).toDateString()] = 1; });
+      var cname = (state.concepts[conceptId] && state.concepts[conceptId].name) || 'this topic';
+      setTimeout(function () { if (window.AMWin) window.AMWin({ topic: cname, days: Object.keys(days).length, total: state.sessions.length, mins: Math.max(1, Math.round(durationMs / 60000)) }); }, 350);
+    } catch (e) {}
 
     /* Batch 5 Component 4: Post-Deep-Work Recovery routing, only fires when duration > 40 min */
     var durationMin = Math.floor(durationMs / 60000);
@@ -3010,7 +3023,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   function phaseS1(problem, as) {
     var out = '';
     var attemptCount = (as.attempts || []).length;
-    var canCompare = attemptCount >= 3;
+    var canCompare = attemptCount >= 1;
     var traction = problem.traction || 'blank';
     out += '<div class="phase-label">Step 2 of 7: Try it yourself</div><p class="phase-why">Have a go before you see the answer. A wrong guess is fine; it makes the real answer stick.</p>';
     out += '<div class="phase-title">Your turn</div>';
@@ -3029,12 +3042,12 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
       out += '<div class="attempts-list">';
       var i;
       for (i = 0; i < as.attempts.length; i++) {
-        out += `<div class="attempt-item"><span class="attempt-num">Attempt ${(i + 1)}</span>${escapeHtml(as.attempts[i])}</div>`;
+        out += `<div class="attempt-item"><span class="attempt-num">Try ${(i + 1)}</span>${escapeHtml(as.attempts[i])}</div>`;
       }
       out += '</div>';
     }
     var countCls = canCompare ? 'count-met' : '';
-    out += `<div class="attempt-counter">Tries so far: <span class="${countCls}">${attemptCount} of 3. After 3 tries you can see the answer.</span></div>`;
+    out += `<div class="attempt-counter"><span class="${countCls}">${attemptCount ? 'Nice, that counts. See the answer whenever you like, or try again.' : 'One try is enough. Even one word.'}</span></div>`;
     out += '<div class="btn-row">';
     out += '<button class="btn" type="button" data-action="submit-attempt">Save this try</button>';
     if (as.hintsRevealed < 3) {
@@ -3043,7 +3056,7 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     if (canCompare) {
       out += '<button class="btn btn-primary" type="button" data-action="advance-phase" data-to="2">See the answer</button>';
     } else {
-      out += `<button class="btn btn-primary" type="button" disabled aria-disabled="true">See the answer (after 3 tries)</button>`;
+      out += '<button class="btn btn-ghost" type="button" data-action="advance-phase" data-to="2">I\'m stuck, show me</button>';
     }
     out += '</div>';
     out += whyBox('Productive failure: attempting before instruction produces deeper, more transferable encoding than instructed-first delivery, even when the attempts are entirely wrong (Kapur, transfer effect g ~ 0.36, rising to 0.58 at high design fidelity). Hints escalate from open question to explicit answer; each hint protects more of the generation signal than the next would.');
@@ -3957,22 +3970,22 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
      PRACTICE HUB
      ============================================================ */
   var PRACTICE_MODULES = [
-    { id: 'feynman',              route: 'practice-feynman',              name: 'Feynman Protocol',          line: 'Explain a concept in plain language. Find your gaps.',                        accent: '#aab6f0' },
-    { id: 'fermi',                route: 'practice-fermi',                name: 'Fermi Estimation',          line: 'Order-of-magnitude reasoning from first principles.',                         accent: '#e3c486' },
-    { id: 'calibration',          route: 'practice-calibration',          name: 'Calibration Drill',         line: '90% confidence intervals. Lifetime hit rate.',                                accent: '#9fb5e6' },
-    { id: 'adversarial',          route: 'practice-adversarial',          name: 'Adversarial Question',      line: 'Strongest counter, falsifier, cost-of-being-wrong.',                          accent: '#d8a48f' },
-    { id: 'articulation',         route: 'practice-articulation',         name: 'Articulation Drill',        line: '90-second structured answer to an open prompt.',                              accent: '#eaa39d' },
-    { id: 'pattern',              route: 'practice-pattern',              name: 'Pattern Recognition',       line: 'Pick the next item; learn the generating rule.',                                            accent: '#9fcaa6' },
-    { id: 'fallacies',            route: 'practice-fallacies',            name: 'Logical Fallacies',         line: 'Identify the fallacy in a real-world argument.',                              accent: '#ffb37b' },
-    { id: 'nback',                route: 'practice-nback',                name: 'Dual N-Back',               line: 'Working memory: visual + auditory.',                                          accent: '#c8b3ff' },
-    { id: 'timePerception',       route: 'practice-time-perception',      name: 'Time Perception',           line: 'Estimate elapsed duration without a clock.',                                  accent: '#ffa080' },
-    { id: 'sourceEval',           route: 'practice-source-eval',          name: 'Source Evaluation',         line: 'Rate credibility from source metadata.',                                      accent: '#80c8ff' },
-    { id: 'statLit',              route: 'practice-stat-lit',             name: 'Statistical Literacy',      line: 'Identify the statistical error.',                                             accent: '#ffcc66' },
-    { id: 'woopDrill',            route: 'practice-woop',                 name: 'WOOP Drill',                line: 'Wish, Outcome, Obstacle, Plan.',                                              accent: '#a3e0c2' },
-    { id: 'questionConstruction', route: 'practice-question',             name: 'Question Construction',     line: 'Five question types about a topic.',                                          accent: '#d8a3ff' },
-    { id: 'teachToLearn',         route: 'practice-teach',                name: 'Teach to Learn',            line: 'Explain a concept to a chosen audience.',                                     accent: '#ffe080' },
-    { id: 'affectLabel',          route: 'practice-affect',               name: 'Affect Labelling',          line: 'Four taps: family, precise word, body, intensity.',                                                 accent: '#ff80b3' },
-    { id: 'interoception',        route: 'practice-interoception',        name: 'Interoception',             line: 'Heartbeat counting (Schandry).',                                              accent: '#ff9999' },
+    { id: 'feynman',              route: 'practice-feynman',              name: 'Explain It Simply',          line: 'Explain a topic as if to a friend. The gaps show up fast.',                        accent: '#aab6f0' },
+    { id: 'fermi',                route: 'practice-fermi',                name: 'Smart Guessing',          line: 'Guess big numbers by breaking them into small ones. How many piano tuners in Paris?',                         accent: '#e3c486' },
+    { id: 'calibration',          route: 'practice-calibration',          name: 'How Sure Are You?',         line: 'Give a range you are 90% sure about. See if your confidence matches reality.',                                accent: '#9fb5e6' },
+    { id: 'adversarial',          route: 'practice-adversarial',          name: 'Argue Against Yourself',      line: 'Find the best case against your own idea.',                          accent: '#d8a48f' },
+    { id: 'articulation',         route: 'practice-articulation',         name: 'Say It in 90 Seconds',        line: 'Answer an open question out loud or in writing, with a simple structure.',                              accent: '#eaa39d' },
+    { id: 'pattern',              route: 'practice-pattern',              name: 'Spot the Pattern',       line: 'Pick what comes next, then figure out the rule.',                                            accent: '#9fcaa6' },
+    { id: 'fallacies',            route: 'practice-fallacies',            name: 'Spot the Bad Argument',         line: 'Find the trick in a real-world argument.',                              accent: '#ffb37b' },
+    { id: 'nback',                route: 'practice-nback',                name: 'Memory Workout',               line: 'Remember what you saw and heard a few steps back.',                                          accent: '#c8b3ff' },
+    { id: 'timePerception',       route: 'practice-time-perception',      name: 'Time Sense',           line: 'Guess how much time passed, without a clock.',                                  accent: '#ffa080' },
+    { id: 'sourceEval',           route: 'practice-source-eval',          name: 'Can You Trust It?',         line: 'Decide how trustworthy a source looks.',                                      accent: '#80c8ff' },
+    { id: 'statLit',              route: 'practice-stat-lit',             name: 'Spot the Number Trick',      line: 'Find the mistake in a statistic.',                                             accent: '#ffcc66' },
+    { id: 'woopDrill',            route: 'practice-woop',                 name: 'Wish to Plan',                line: 'Wish, best outcome, what is in the way, and your plan.',                                              accent: '#a3e0c2' },
+    { id: 'questionConstruction', route: 'practice-question',             name: 'Ask Better Questions',     line: 'Write five kinds of question about one topic.',                                          accent: '#d8a3ff' },
+    { id: 'teachToLearn',         route: 'practice-teach',                name: 'Teach It',            line: 'Explain a topic to a 10-year-old, an expert, or anyone you pick.',                                     accent: '#ffe080' },
+    { id: 'affectLabel',          route: 'practice-affect',               name: 'Name the Feeling',          line: 'Four taps: the kind of feeling, the exact word, where you feel it, how strong.',                                                 accent: '#ff80b3' },
+    { id: 'interoception',        route: 'practice-interoception',        name: 'Feel Your Heartbeat',             line: 'Count your heartbeats without touching your pulse. Trains body awareness.',                                              accent: '#ff9999' },
     { id: 'linguisticDiversity',  route: 'practice-linguistic',           name: 'Linguistic Diversity',      line: 'Ten synonyms in 60 seconds.',                                                 accent: '#99ffd0' },
     { id: 'genCompression',       route: 'practice-compression',          name: 'Generative Compression',    line: 'Compress a passage to 50%, 25%, 10%, 5%.',                                    accent: '#c8c8ff' }
   ];
@@ -3986,20 +3999,26 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
     function cardFor(m) {
       var logCount = (state.practices && state.practices[m.id]) ? state.practices[m.id].length : 0;
       var h = '<div class="practice-card" style="border-left-color: ' + escapeHtml(m.accent) + ';">';
-      h += '<div class="rec-label" style="color: ' + escapeHtml(m.accent) + ';">' + logCount + ' attempt' + (logCount === 1 ? '' : 's') + '</div>';
+      h += '<div class="rec-label" style="color: ' + escapeHtml(m.accent) + ';">' + (logCount ? 'Done ' + logCount + (logCount === 1 ? ' time' : ' times') : 'New') + (PRACTICE_WRITING[m.id] ? ' &middot; writing' : ' &middot; tap only') + '</div>';
       h += '<h3 class="rec-title" style="font-size: 18px;">' + escapeHtml(m.name) + '</h3>';
       h += '<p class="rec-body" style="font-size: 14px; margin: 6px 0 12px;">' + escapeHtml(m.line) + '</p>';
-      h += '<button class="btn btn-primary" type="button" data-route="' + escapeHtml(m.route) + '">Open</button></div>';
+      h += '<button class="btn btn-primary" type="button" data-route="' + escapeHtml(m.route) + '">Start</button></div>';
       return h;
     }
-    var tap = '', wri = '', i;
-    for (i = 0; i < PRACTICE_MODULES.length; i++) {
-      var m = PRACTICE_MODULES[i];
-      if (PRACTICE_RETIRED[m.id]) continue;
-      if (PRACTICE_WRITING[m.id]) wri += cardFor(m); else tap += cardFor(m);
-    }
-    var html = '<h2 class="section-header" style="margin-top:0;">Interactive drills &middot; tap, no writing</h2><div class="practice-grid">' + tap + '</div>';
-    html += '<h2 class="section-header">Writing drills &middot; for when you want to articulate</h2><div class="practice-grid">' + wri + '</div>';
+    var live = PRACTICE_MODULES.filter(function (m) { return !PRACTICE_RETIRED[m.id]; });
+    function count(m) { return (state.practices && state.practices[m.id]) ? state.practices[m.id].length : 0; }
+    var dxs = state.diagnostics || [], last = dxs.length ? dxs[dxs.length - 1] : null;
+    var lowFocus = last && (last.wm <= 40 || last.arousal >= 82);
+    var day = Math.floor(Date.now() / 86400000);
+    var taps = live.filter(function (m) { return !PRACTICE_WRITING[m.id]; }).sort(function (x, y) { return count(x) - count(y) || ((x.id.length * 7 + day) % 5) - ((y.id.length * 7 + day) % 5); });
+    var writes = live.filter(function (m) { return PRACTICE_WRITING[m.id]; }).sort(function (x, y) { return count(x) - count(y); });
+    var picks = lowFocus ? taps.slice(0, 3) : taps.slice(0, 2).concat(writes.slice(0, 1));
+    var pickIds = picks.map(function (m) { return m.id; });
+    var rest = live.filter(function (m) { return pickIds.indexOf(m.id) < 0; });
+    var html = '<h2 class="section-header" style="margin-top:0;">For you today</h2>';
+    html += '<p class="rec-body" style="margin:-4px 0 14px;">' + (lowFocus ? 'Three tap-only drills, since focus is low. No writing.' : 'Pick one. Each takes about five minutes.') + '</p>';
+    html += '<div class="practice-grid">' + picks.map(cardFor).join('') + '</div>';
+    html += '<details class="why am-all-drills"><summary>All drills (' + rest.length + ' more)</summary><div class="practice-grid" style="margin-top:12px;">' + rest.map(cardFor).join('') + '</div></details>';
     shell.innerHTML = html;
   }
 
@@ -7170,8 +7189,8 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   st.textContent=
   '#guide-shade{position:fixed;inset:0;z-index:9400;display:none;}'+
   '#guide-shade.on{display:block;}'+
-  '#guide-ring{position:absolute;border-radius:14px;border:2px solid '+CY+';box-shadow:none;transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;}'+
-  '#guide-card{position:absolute;max-width:min(400px,88vw);background:linear-gradient(180deg,rgba(31,32,29,0.97),rgba(22,23,21,0.97));border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6);transition:all .45s cubic-bezier(.2,.8,.2,1);}'+
+  '#guide-ring{position:absolute;border-radius:14px;border:2px solid '+CY+';box-shadow:none;transition:background-color,border-color,color,opacity,transform,box-shadow .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;}'+
+  '#guide-card{position:absolute;max-width:min(400px,88vw);background:linear-gradient(180deg,rgba(31,32,29,0.97),rgba(22,23,21,0.97));border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.6);transition:background-color,border-color,color,opacity,transform,box-shadow .45s cubic-bezier(.2,.8,.2,1);}'+
   '#guide-card .gc-step{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:0.005em;text-transform:none;color:'+CY+';margin-bottom:7px;}'+
   '#guide-card h3{font-family:var(--fS);font-weight:600;font-size:18px;color:#f3efe7;margin:0 0 8px;}'+
   '#guide-card p{font-family:Inter,sans-serif;font-size:14px;line-height:1.6;color:#cbc6bc;margin:0 0 14px;}'+
@@ -9648,6 +9667,42 @@ html.amf-open, html.amf-open body{ overflow:hidden; }
   }
   function boot(){ tidy(); if(window.MutationObserver){ var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(tidy,80); }).observe(document.body,{childList:true,subtree:true}); } }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+<style>
+#am-win{position:fixed;inset:0;z-index:9800;display:none;align-items:center;justify-content:center;background:rgba(6,7,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#am-win.on{display:flex;animation:amwIn .35s ease both}
+@keyframes amwIn{from{opacity:0}to{opacity:1}}
+.amw-card{width:min(420px,88vw);padding:30px 26px 24px;border-radius:24px;background:var(--surface,#16171b);border:1px solid var(--border,rgba(255,255,255,.1));text-align:center;color:var(--text,#f3efe7);font-family:Inter,system-ui,sans-serif}
+.amw-moon{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#fff8e8,#e9dcc2 55%,#c9b48f);box-shadow:0 0 0 0 rgba(255,240,210,.5);animation:amwGlow 1.6s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes amwGlow{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(255,240,210,.55)}60%{transform:scale(1.04)}100%{transform:scale(1);box-shadow:0 0 70px 18px rgba(255,240,210,.18)}}
+.amw-card h2{margin:0 0 8px;font:600 26px/1.2 Inter,sans-serif;letter-spacing:-.02em}
+.amw-card p{margin:0;color:var(--muted,#b9b4aa);font-size:16px;line-height:1.5}
+.amw-week{display:flex;justify-content:center;gap:8px;margin:18px 0 6px}
+.amw-week span{width:12px;height:12px;border-radius:50%;background:rgba(243,239,231,.14)}
+.amw-week span.on{background:var(--teal,#c9a98f)}
+.amw-row{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.amw-row button{min-height:46px;padding:0 20px;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--border-hi,rgba(255,255,255,.18));background:transparent;color:var(--text,#f3efe7)}
+.amw-row button.main{background:var(--teal,#c9a98f);color:#16120e;border-color:transparent}
+@media (prefers-reduced-motion:reduce){.amw-moon{animation:none;box-shadow:0 0 60px 14px rgba(255,240,210,.16)}}
+</style>
+<script>
+(function(){
+  var LINES=['Your brain just built something new.','One more topic, a little clearer.','That counts. Seriously.','Done is better than perfect. And this is done.'];
+  window.AMWin=function(o){
+    var el=document.getElementById('am-win');
+    if(!el){ el=document.createElement('div'); el.id='am-win'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','amw-h'); document.body.appendChild(el);
+      el.addEventListener('click',function(e){ var b=e.target.closest('[data-w]'); if(e.target===el||b){ el.classList.remove('on'); if(b&&b.getAttribute('data-w')==='calm'&&window.AMQuiet) window.AMQuiet.open(); } });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') el.classList.remove('on'); }); }
+    var dots=''; for(var i=0;i<7;i++) dots+='<span class="'+(i<Math.min(7,o.days)?'on':'')+'"></span>';
+    var line=LINES[(o.total||0)%LINES.length];
+    el.innerHTML='<div class="amw-card"><div class="amw-moon" aria-hidden="true"></div><h2 id="amw-h">Session done</h2><p>'+line+' '+o.mins+' minute'+(o.mins===1?'':'s')+' on '+String(o.topic).replace(/[<>&]/g,'')+'.</p>'+
+      '<div class="amw-week" aria-hidden="true">'+dots+'</div><p style="font-size:14px">'+o.days+' of the last 7 days you showed up. Missed days don’t reset anything.</p>'+
+      '<div class="amw-row"><button class="main" data-w="ok">Nice</button><button data-w="calm">Take a 3-minute break</button></div></div>';
+    el.classList.add('on'); try{ el.querySelector('.main').focus({preventScroll:true}); }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([30,60,30]); }catch(e){}
+  };
 })();
 </script>
 </body>
